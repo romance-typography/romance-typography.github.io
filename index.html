@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Romance of Typography — 김태형</title>
-<meta name="description" content="김태형 A5 책 제본 『Romance of Typography』 두 가지 디자인 버전을 실제 책처럼 넘겨 보는 웹 뷰어">
+<meta name="description" content="김태형 A5 책 제본 『Romance of Typography』 두 가지 디자인 버전을 실제 책처럼 넘겨 보고 360도로 돌려 보는 웹 뷰어">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light;--ink:#111;--sub:#6b6b6b;--line:#e6e6e6;--bg:#fff;--soft:#f6f6f6}
@@ -32,6 +32,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 .tb:hover{background:var(--soft)}
 .tb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tb[aria-pressed=false] .on,.tb[aria-pressed=true] .off{display:none}
+#b3d[aria-pressed=true]{background:var(--ink);color:#fff}
 .tb::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;translate:-50% -3px;white-space:nowrap;font-size:12px;font-weight:500;color:#fff;background:var(--ink);padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s,translate .15s}
 .tb:hover::after,.tb:focus-visible::after{opacity:1;translate:-50% 0}
 body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
@@ -40,6 +41,7 @@ body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
 <header class="head">
   <div class="mark"><b>Romance of Typography</b><button id="edLabel" title="다른 버전 보기">Version 1</button><span class="vdots" id="vdots" aria-hidden="true"></span></div>
   <nav class="tools">
+    <button class="tb" id="b3d" data-tip="360° 돌려 보기" aria-label="360도 돌려 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V21"/></svg></button>
     <button class="tb" id="bShelf" data-tip="처음으로" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="1"/><rect x="13.5" y="4" width="7" height="16" rx="1"/></svg></button>
     <button class="tb" id="bIdx" data-tip="차례" aria-label="차례"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
     <button class="tb" id="bZoom" data-tip="크게 보기" aria-label="크게 보기"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>
@@ -65,6 +67,20 @@ body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
 #vtoast{position:fixed;left:50%;top:84px;z-index:6;translate:-50% -6px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,translate .3s}
 #vtoast.on{opacity:1;translate:-50% 0}
 #vtoast span{font-weight:400;color:var(--sub);margin-left:6px}
+.gizmo{position:fixed;right:18px;bottom:18px;z-index:6;display:none;justify-items:center;gap:6px;padding:10px 10px 8px;border-radius:18px;background:rgba(255,255,255,.9);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.v3d .gizmo{display:grid;animation:fade .3s}
+body.v3d .vtab,body.v3d .vdots{display:none}
+#gz{width:112px;height:112px;display:block;overflow:visible}
+#gz g{cursor:pointer}
+#gz g:hover circle{stroke:#111;stroke-width:1.6}
+#gz text{font:700 9px/1 "Pretendard Variable",Pretendard,Inter,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.gzb{display:flex;gap:2px}
+.gzb button{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--ink)}
+.gzb button:hover{background:var(--soft)}
+.gzb button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gzb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.v3d canvas#gl{cursor:grab}body.v3d canvas#gl:active{cursor:grabbing}
+@media(max-width:620px){.gizmo{right:10px;bottom:84px;padding:6px}#gz{width:84px;height:84px}}
 .vdots{display:inline-flex;gap:5px;align-self:center;margin-left:2px}
 .vdots i{width:6px;height:6px;border-radius:3px;background:#d4d4d4;transition:width .3s,background .3s}
 .vdots i.on{width:16px;background:var(--ink)}
@@ -94,6 +110,14 @@ canvas#gl.pan{cursor:grab}canvas#gl.panning{cursor:grabbing}
 </footer>
 <div class="hint off" id="hint"><svg viewBox="0 0 30 14"><path d="M6 2 1.5 7 6 12M24 2l4.5 5L24 12M2 7h26"/></svg><span id="hintTxt">트랙패드를 좌우로 밀면 다른 버전으로 넘어갑니다</span></div>
 <div id="vtoast" aria-live="polite"></div>
+<div class="gizmo" id="gizmo" role="group" aria-label="시점 기즈모">
+  <svg id="gz" viewBox="0 0 100 100" aria-hidden="false"></svg>
+  <div class="gzb">
+    <button id="bAuto" aria-pressed="false" title="자동 회전" aria-label="자동 회전"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></button>
+    <button id="bHome" title="처음 시점" aria-label="처음 시점으로"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button>
+    <button id="bExit3d" title="읽기 모드로" aria-label="읽기 모드로 돌아가기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
 <button class="vtab l" id="vtabL" hidden></button><button class="vtab r" id="vtabR" hidden></button>
 
 <style>
@@ -191,8 +215,10 @@ button.bk:focus-visible{outline:none}
 <div id="bload" aria-live="polite"><i><u id="bbar"></u></i><span>책을 펼치는 중</span></div>
 <div class="fail" id="fail">이 기기에서는 3D 보기를 지원하지 않습니다.</div>
 
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import * as THREE from './lib/three.module.min.js';
+import * as THREE from 'three';
+import {OrbitControls} from './lib/OrbitControls.js';
 {
 const $=id=>document.getElementById(id);
 const narrowQ=()=>innerWidth/innerHeight<0.85;
@@ -568,11 +594,12 @@ const onBook=p=>p&&Math.abs(p.z)<=H/2+0.08&&Math.abs(p.x)<=W+0.08;
 let down=null,dragLf=null;
 const acs=x=>Math.acos(clamp(x/W,-1,1));
 canvas.addEventListener('pointerdown',e=>{
-  snd.unlock();
+  snd.unlock();if(view3d)return;
   const p=toBook(e);down={x:e.clientX,y:e.clientY,t:now(),p,pan:!onBook(p)&&!!BK&&!narrowQ()};
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove',e=>{
+  if(view3d)return;
   par.tx=(e.clientX/innerWidth-.5)*2;par.ty=(e.clientY/innerHeight-.5)*2;
   const p=toBook(e);
   if(down&&down.pan){
@@ -612,7 +639,7 @@ canvas.addEventListener('pointermove',e=>{
   }
 });
 function endPointer(e){
-  if(!down)return;
+  if(!down||view3d){down=null;return}
   if(down.pan){
     canvas.classList.remove('panning');
     if(down.panning){const dx=e.clientX-down.x;if(Math.abs(dx)>innerWidth*.08)switchVersion(dx<0?1:-1);else slideT=0}
@@ -722,7 +749,7 @@ $('bZoom').onclick=()=>BK&&openZoom();
 $('zm').onclick=e=>{const z=$('zm'),r=z.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top+z.scrollTop)/Math.max(1,z.scrollHeight);z.classList.toggle('big');z.scrollTop=fy*z.scrollHeight-r.height/2;z.scrollLeft=fx*z.scrollWidth-r.width/2};
 
 addEventListener('keydown',e=>{
-  if(e.key==='Escape')return closeAll();
+  if(e.key==='Escape'){if(!document.querySelector('.ov.open')&&view3d)return setView3d(false);return closeAll()}
   if(document.querySelector('.ov.open')||document.body.classList.contains('shelf')||!BK)return;
   snd.unlock();
   if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stepFwd();hideHint()}
@@ -731,6 +758,73 @@ addEventListener('keydown',e=>{
   else if(e.key==='z'||e.key==='Z')openZoom();
 });
 
+/* ---------- 360° view: orbit camera, viewport grid and axis gizmo ---------- */
+const orbit=new OrbitControls(camera,canvas);
+orbit.enabled=false;orbit.enableDamping=true;orbit.dampingFactor=.08;orbit.minDistance=1.3;orbit.maxDistance=14;orbit.rotateSpeed=.85;orbit.zoomSpeed=.9;orbit.autoRotateSpeed=1.8;orbit.screenSpacePanning=true;
+orbit.target.set(0,.03,0);
+const grid=new THREE.GridHelper(14,56,0xc9c9c9,0xe9e9e9);grid.position.y=-.002;grid.material.transparent=true;grid.material.opacity=0;grid.material.depthWrite=false;grid.visible=false;scene.add(grid);
+let view3d=false,camTw=null;
+const BOOK_C=new THREE.Vector3(0,.03,0);
+function tweenCam(toPos,toTgt,dur,done){
+  const ft=orbit.target.clone(),s0=new THREE.Spherical().setFromVector3(camera.position.clone().sub(ft)),s1=new THREE.Spherical().setFromVector3(toPos.clone().sub(toTgt));
+  let dth=s1.theta-s0.theta;if(dth>PI)dth-=2*PI;if(dth<-PI)dth+=2*PI;
+  camTw={ft,tt:toTgt.clone(),s0,dth,s1,t0:now(),dur,done};
+}
+const _sp=new THREE.Spherical(),_v=new THREE.Vector3();
+function stepTween(t){
+  const w=camTw,k=clamp((t-w.t0)/w.dur,0,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  orbit.target.lerpVectors(w.ft,w.tt,e);
+  _sp.set(w.s0.radius+(w.s1.radius-w.s0.radius)*e,w.s0.phi+(w.s1.phi-w.s0.phi)*e,w.s0.theta+w.dth*e);
+  camera.position.copy(orbit.target).add(_v.setFromSpherical(_sp));camera.lookAt(orbit.target);
+  if(k>=1){camTw=null;w.done&&w.done()}
+}
+function readingPose(){frameGoal();return{p:new THREE.Vector3(camG.x,camG.y+camDG*Math.cos(TILT),camG.z+camDG*Math.sin(TILT)),t:new THREE.Vector3(camG.x,0,camG.z)}}
+function threeQuarter(){const d=camDG*.92,az=-.62,el=.62;return BOOK_C.clone().add(new THREE.Vector3(Math.sin(az)*Math.cos(el)*d,Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d))}
+function setView3d(on,instant){
+  if(on===view3d||(on&&!BK))return;
+  view3d=on;document.body.classList.toggle('v3d',on);$('b3d').setAttribute('aria-pressed',on);
+  for(const lf of leaves)lf.hover=0;canvas.style.cursor='';
+  orbit.enabled=false;orbit.autoRotate=false;$('bAuto').setAttribute('aria-pressed',false);
+  if(on){
+    const rp=readingPose();orbit.target.copy(rp.t);
+    tweenCam(threeQuarter(),BOOK_C,1.1,()=>{orbit.enabled=view3d});
+    showHint(innerWidth>620?'드래그로 돌리고 스크롤로 확대해 보세요 · 오른쪽 아래 축을 누르면 그 방향에서 봅니다':'한 손가락으로 돌리고 두 손가락으로 확대해 보세요',6500);
+  }else{
+    hideHint();
+    if(instant){camTw=null;return}
+    const rp=readingPose();tweenCam(rp.p,rp.t,.9);
+  }
+}
+$('b3d').onclick=()=>setView3d(!view3d);
+$('bExit3d').onclick=()=>setView3d(false);
+$('bHome').onclick=()=>{if(!view3d)return;orbit.enabled=false;tweenCam(threeQuarter(),BOOK_C,.8,()=>{orbit.enabled=view3d})};
+$('bAuto').onclick=()=>{orbit.autoRotate=!orbit.autoRotate;$('bAuto').setAttribute('aria-pressed',orbit.autoRotate)};
+/* axis gizmo: X red, Y green, Z blue; positive ends labelled, click any end to look from that side */
+const AX=[
+  {v:[1,0,0],c:'#e5484d',l:'X',tip:'오른쪽에서 (책 앞마구리)'},{v:[-1,0,0],c:'#e5484d',tip:'왼쪽에서 (책등)'},
+  {v:[0,1,0],c:'#30a46c',l:'Y',tip:'위에서 (읽는 시점)'},{v:[0,-1,0],c:'#30a46c',tip:'아래에서 (책 밑면)'},
+  {v:[0,0,1],c:'#3e63dd',l:'Z',tip:'앞에서 (책 아래쪽 단면)'},{v:[0,0,-1],c:'#3e63dd',tip:'뒤에서 (책 위쪽 단면)'}];
+const gz=$('gz'),NS='http://www.w3.org/2000/svg';
+const gzBg=document.createElementNS(NS,'circle');gzBg.setAttribute('cx',50);gzBg.setAttribute('cy',50);gzBg.setAttribute('r',46);gzBg.setAttribute('fill','rgba(0,0,0,.035)');gz.appendChild(gzBg);
+const gzLines=AX.map(a=>{const l=document.createElementNS(NS,'line');l.setAttribute('stroke',a.c);l.setAttribute('stroke-width',a.l?2.4:0);l.setAttribute('stroke-linecap','round');l.setAttribute('x1',50);l.setAttribute('y1',50);gz.appendChild(l);return l});
+const gzNodes=AX.map((a,i)=>{
+  const g=document.createElementNS(NS,'g');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',a.tip);
+  const tt=document.createElementNS(NS,'title');tt.textContent=a.tip;g.appendChild(tt);
+  const c=document.createElementNS(NS,'circle');c.setAttribute('r',a.l?9:7);c.setAttribute('fill',a.l?a.c:'#fff');c.setAttribute('stroke',a.c);c.setAttribute('stroke-width',a.l?0:1.8);g.appendChild(c);
+  if(a.l){const t=document.createElementNS(NS,'text');t.textContent=a.l;g.appendChild(t)}
+  const go=()=>{if(!view3d)return;orbit.enabled=false;orbit.autoRotate=false;$('bAuto').setAttribute('aria-pressed',false);
+    const d=camera.position.distanceTo(orbit.target),dir=new THREE.Vector3(...a.v);if(Math.abs(dir.y)>.5)dir.z=.0008;
+    tweenCam(BOOK_C.clone().add(dir.normalize().multiplyScalar(d)),BOOK_C,.7,()=>{orbit.enabled=view3d})};
+  g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  gz.appendChild(g);return g});
+const _q=new THREE.Quaternion();
+function drawGizmo(){
+  _q.copy(camera.quaternion).invert();
+  const pts=AX.map((a,i)=>{const p=new THREE.Vector3(...a.v).applyQuaternion(_q);return{i,x:50+p.x*34,y:50-p.y*34,z:p.z}});
+  pts.forEach(p=>{gzLines[p.i].setAttribute('x2',p.x);gzLines[p.i].setAttribute('y2',p.y);gzNodes[p.i].setAttribute('transform',`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);gzNodes[p.i].style.opacity=p.z<-.2&&!AX[p.i].l?.55:1});
+  pts.sort((a,b)=>a.z-b.z).forEach(p=>{gz.appendChild(gzLines[p.i]);gz.appendChild(gzNodes[p.i])});
+}
+
 /* ---------- resize & loop ---------- */
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();frameGoal()}
 addEventListener('resize',resize);resize();
@@ -738,7 +832,10 @@ let last=now();
 function loop(){
   const t=now(),dt=Math.min(.05,t-last);last=t;
   tickLeaves(t,dt);
-  frameGoal();placeCam(dt);
+  frameGoal();
+  if(camTw)stepTween(t);else if(view3d)orbit.update();else placeCam(dt);
+  grid.material.opacity+=((view3d&&camera.position.y>.05?1:0)-grid.material.opacity)*(1-Math.exp(-8*dt));grid.visible=grid.material.opacity>.01;
+  if(view3d)drawGizmo();
   if(bookG.visible)slideX+=(slideT-slideX)*(1-Math.exp(-(down&&down.panning||wg.acc&&!wg.fired?22:9)*dt));
   if(leaves.length){const a=leaves[0].th/PI,b=leaves[L-1].th/PI,e=x=>x*x*(3-2*x);bookG.position.x=-W/2*(1-e(a))+W/2*e(b)+slideX}
   aoMesh.visible=bookG.visible;
@@ -784,6 +881,7 @@ function loadBook(id,keep){
 let hashGuard=false;
 function setHash(h){hashGuard=true;location.hash=h;setTimeout(()=>hashGuard=false,0)}
 function showShelf(){
+  setView3d(false,true);
   closeAll();hideHint();document.body.classList.add('shelf');$('shelf').classList.add('open');
   document.querySelectorAll('.bk').forEach(b=>b.classList.remove('pick'));
 }
@@ -824,7 +922,7 @@ function switchVersion(dir){
 /* a trackpad swipe arrives as many wheel events plus momentum; treat it as one gesture until it goes quiet */
 const wg={acc:0,fired:false,t:0,h:0};
 addEventListener('wheel',e=>{
-  if(document.body.classList.contains('shelf')||document.querySelector('.ov.open')||!BK)return;
+  if(view3d||document.body.classList.contains('shelf')||document.querySelector('.ov.open')||!BK)return;
   const n=performance.now();
   if(n-wg.t>350){wg.acc=0;wg.fired=false}
   wg.t=n;
@@ -862,7 +960,7 @@ mgr.onLoad=()=>{
 };
 route();
 loop();
-window.__book={leaves,next,prev,goTo,cur,flipLeaf,PI,openBook,showShelf,loadBook};
+window.__book={leaves,next,prev,goTo,cur,flipLeaf,PI,openBook,showShelf,loadBook,setView3d,camera,orbit};
 }
 </script>
 </body>
