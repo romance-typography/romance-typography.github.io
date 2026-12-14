@@ -222,18 +222,57 @@ button.bk:focus-visible{outline:none}
 .bk.soon{opacity:.5;cursor:default}
 .bk.soon .ph{position:absolute;inset:8%;display:grid;place-items:center;border:1px dashed #b9bfcc;font-size:14px;color:#7a8296}
 @media(max-width:620px){.books{--cw:max(110px,min(42vw,calc((100dvh - 360px)/1.42)));gap:18px}.bk b{font-size:15px}.bk small{font-size:11px}.bk .go{height:32px;padding:0 12px;font-size:12px}}
+/* library: every shelf slot shares one rhythm — index · cover on a tinted plinth · title · meta — so items read as separate without drawn lines */
+.lib{max-width:1240px;margin:0 auto;padding:clamp(28px,6vh,72px) clamp(18px,4vw,48px) 80px}
+.lh{margin-bottom:clamp(28px,5vh,56px)}
+.lh .eyebrow{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.lh h1{margin:0;font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.lh .by{margin:12px 0 0;font-size:14px;color:var(--sub)}
+.shelfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(14px,2vw,24px) clamp(14px,2vw,24px)}
+.slot{position:relative;display:grid;grid-template-rows:auto auto auto;gap:0;text-align:left;border-radius:18px;padding:12px 12px 16px;transition:background .25s}
+.slot .pl{position:relative;display:grid;place-items:center;aspect-ratio:4/4.6;border-radius:12px;background:#f3f3f1;overflow:hidden;transition:background .3s}
+.slot:nth-child(4n+2) .pl{background:#f0f1f3}.slot:nth-child(4n+3) .pl{background:#f4f2ef}.slot:nth-child(4n+4) .pl{background:#eff2f0}
+.slot .no{position:absolute;left:14px;top:12px;z-index:2;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#9a9a9a}
+.slot .kind{position:absolute;right:12px;top:10px;z-index:2;font-size:11px;font-weight:600;color:#8a8a8a;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.75)}
+.slot .cv{position:relative;width:58%;aspect-ratio:148/210;transition:transform .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.14)) drop-shadow(0 12px 18px rgba(0,0,0,.14))}
+.slot .cv::before{content:"";position:absolute;inset:1px -3px -3px 1px;background:linear-gradient(90deg,transparent 96%,#ecebe7 96%,#d6d3cd),linear-gradient(0deg,#dcd9d3 0 3px,transparent 3px);border-radius:0 2px 2px 0}
+.slot .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#e8ebf2}
+.slot .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.12) 1.4%,rgba(0,0,0,.05) 3%,transparent 6%)}
+.slot .tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;padding:14px 4px 0}
+.slot .tx b{font-size:15px;font-weight:650;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .tx em{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;color:var(--sub);align-self:center}
+.slot .tx small{grid-column:1/-1;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.slot:hover,button.slot:focus-visible{background:#fafafa;outline:none}
+button.slot:hover .cv,button.slot:focus-visible .cv{transform:translateY(-6px) rotate(-1.2deg)}
+.slot.pick .cv{transform:scale(1.05) translateY(-8px)}
+.slot .del{position:absolute;right:20px;bottom:20px;z-index:3;height:28px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--sub);opacity:0;transition:opacity .2s,background .2s,color .2s}
+.slot:hover .del,.slot:focus-within .del,.slot .del.ask{opacity:1}
+.slot .del:hover{background:#f1f1f1;color:var(--ink)}
+.slot .del.ask{background:#d9342b;color:#fff}
+.slot.add .pl{background:transparent;background-image:radial-gradient(circle,#cfcfcf 1.2px,transparent 1.4px);background-size:14px 14px}
+.slot.add .plus{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .3s}
+.slot.add .plus svg{width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+button.slot.add:hover .plus{transform:scale(1.08) rotate(90deg)}
+.slot.add.drag .pl{background-color:#f3f5fb}
+.slot.busy{pointer-events:none}
+.slot.busy .pl{background:#f3f3f1}
+.slot .prog{display:grid;justify-items:center;gap:10px;font-size:12px;color:var(--sub);text-align:center;padding:0 16px}
+.slot .prog i{display:block;width:120px;height:3px;border-radius:3px;background:#e2e2e2;overflow:hidden}.slot .prog u{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.slot .err{color:#c0392b}
 #bload{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:10;display:grid;justify-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s;font-size:12px;color:var(--sub)}
 #bload.on{opacity:1}
 #bload i{display:block;width:120px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}#bload i u{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
 </style>
-<section id="shelf" aria-label="버전 선택">
-  <div class="sh-in">
-    <header>
+<section id="shelf" aria-label="라이브러리">
+  <div class="lib">
+    <header class="lh">
+      <p class="eyebrow">Library</p>
       <h1>Romance of Typography</h1>
-      <p class="by">김태형 · A5 책 제본 · 두 가지 디자인 버전</p>
+      <p class="by">김태형 · A5 책 제본 시안 보관함 — <span id="libCount"></span></p>
     </header>
-    <div class="books" id="shelfRow"></div>
+    <div class="shelfgrid" id="shelfRow"></div>
   </div>
+  <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden>
 </section>
 <div id="bload" aria-live="polite"><i><u id="bbar"></u></i><span>책을 펼치는 중</span></div>
 <div class="fail" id="fail">이 기기에서는 3D 보기를 지원하지 않습니다.</div>
@@ -257,6 +296,9 @@ const BOOKS=[
   {id:'v2',tag:'Version 2',short:'Ver. 2',name:'버전 2',ed:'수정 디자인',base:'books/v2/',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
 ];
 let BK=null,L=0;
+/* where a page image lives: built-in books are folders of webp; uploaded books keep blob URLs in memory */
+const U=(b,dir,k)=>b.files?(dir==='t'?(b.files.t[k]||b.files.p[k]):(b.files.p[k]||b.files.t[k]))||BLANK:`${b.base}${dir}/${k}.webp`;
+const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
 /* binding presets: gutter = how much the pages curve up into the spine; cover stiffness; board overhang */
 const BINDS=[
   {id:'perfect',name:'무선 제본',en:'Perfect binding',desc:'책등을 접착제로 붙인 단행본 방식',gutter:1,stiff:.86,over:0},
@@ -397,7 +439,7 @@ function want(k,lvl=1,ld){
   const e=hi[k]||(hi[k]={lvl:-1,t:null,want:-1});
   if(e.lvl>=lvl||e.want>=lvl)return;
   e.want=lvl;
-  const t=(ld||lateLoader).load(`${BK.base}${DIRS[lvl]}/${k}.webp`,()=>{
+  const t=(ld||lateLoader).load(U(BK,DIRS[lvl],k),()=>{
     if(hi[k]!==e||lvl<=e.lvl){t.dispose();return}
     const old=e.t;e.t=t;e.lvl=lvl;reapply(k);if(old)old.dispose();
   });
@@ -811,7 +853,7 @@ function hideHint(){$('hint').classList.add('off')}
 const open=id=>{$(id).classList.add('open');$(id).querySelector('[data-close]').focus()};
 const closeAll=()=>{document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));canvas.focus()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
-const thumbImg=k=>k==='innerB'?`<i class="blank"></i>`:k==='innerF'?`<img src="${BK.base}t/flap.webp" alt="" style="width:${Math.round(118*.7048)}px;object-fit:cover;object-position:left;background:${endpaperColor}">`:`<img src="${BK.base}t/${imgKey(k)}.webp" alt="" loading="lazy" ${/^\d/.test(k)?'class="ink"':''}>`;
+const thumbImg=k=>k==='innerB'?`<i class="blank"></i>`:k==='innerF'?`<img src="${U(BK,'t','flap')}" alt="" style="width:${Math.round(118*.7048)}px;object-fit:cover;object-position:left;background:${endpaperColor}">`:`<img src="${U(BK,'t',imgKey(k))}" alt="" loading="lazy" ${/^\d/.test(k)?'class="ink"':''}>`;
 function buildGrid(){
   $('idxBook').textContent=BK.tag;
   $('grid').innerHTML=Array.from({length:L+1},(_,c)=>{const s=spread(c);return`<button class="sp" data-c="${c}"><div class="th">${s.map(thumbImg).join('')}</div><b>${s.map(fname).join(' · ')}</b><span>${s.map(kname).join(' · ')}</span></button>`}).join('');
@@ -821,7 +863,7 @@ $('bIdx').onclick=()=>{const c=cur();document.querySelectorAll('.sp').forEach(b=
 function openZoom(){
   const ks=visibleKeys();
   $('zm').className='zm';
-  $('zm').innerHTML=`<div class="pp ${ks.length<2?'one':''}">${ks.map(k=>k==='innerB'?`<img src="${BK.base}z/04.webp" alt="면지" style="filter:brightness(1.2) contrast(.2)">`:`<img src="${BK.base}z/${imgKey(k)}.webp" alt="${kname(k)}" ${k==='innerF'?`style="background:${endpaperColor};width:auto"`:/^\d/.test(k)?'class="ink"':''}>`).join('')}</div>`;
+  $('zm').innerHTML=`<div class="pp ${ks.length<2?'one':''}">${ks.map(k=>k==='innerB'?`<img src="${U(BK,'z',pad(BK.first+1))}" alt="면지" style="filter:brightness(1.2) contrast(.2)">`:`<img src="${U(BK,'z',imgKey(k))}" alt="${kname(k)}" ${k==='innerF'?`style="background:${endpaperColor};width:auto"`:/^\d/.test(k)?'class="ink"':''}>`).join('')}</div>`;
   $('ztl').textContent=`${BK.tag} — `+ks.map(fname).join(' · ');open('ovZoom');
 }
 $('bZoom').onclick=()=>BK&&openZoom();
@@ -950,9 +992,9 @@ function loadBook(id,keep){
   const m=new THREE.LoadingManager(),ld=new THREE.TextureLoader(m);
   m.onProgress=(u,a,b)=>{$('bbar').style.width=(a/b*100)+'%'};
   const keys=['cover','flap','back'];for(let n=BK.first;n<=BK.last;n++)keys.push(pad(n));
-  for(const k of keys){const t=ld.load(`${BK.base}t/${k}.webp`);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANISO;thumbs[k]=t}
+  for(const k of keys){const t=ld.load(U(BK,'t',k));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANISO;thumbs[k]=t}
   innerFtex=innerFrom(null);
-  const fi=new Image();fi.onload=()=>{if(tok!==bookTok)return;innerFtex=innerFrom(fi);applyTex(leaves[0])};fi.src=`${BK.base}${DIRS[1]}/flap.webp`;
+  const fi=new Image();fi.onload=()=>{if(tok!==bookTok)return;innerFtex=innerFrom(fi);applyTex(leaves[0])};fi.src=U(BK,DIRS[1],'flap');
   buildMeshes();applyBinding();
   const c=Math.min(keepC,L);
   for(const lf of leaves){const t=lf.i<c?PI:0;lf.th=lf.target=t;lf.dirty=true}
@@ -973,7 +1015,7 @@ function setHash(h){hashGuard=true;location.hash=h;setTimeout(()=>hashGuard=fals
 function showShelf(){
   setView3d(false,true);setPanel(false);
   closeAll();hideHint();document.body.classList.add('shelf');$('shelf').classList.add('open');
-  document.querySelectorAll('.bk').forEach(b=>b.classList.remove('pick'));
+  document.querySelectorAll('.slot').forEach(b=>b.classList.remove('pick'));
 }
 function openBook(id,keep){
   if(!BOOKS.find(b=>b.id===id&&b.ready))return;
@@ -987,13 +1029,91 @@ function openBook(id,keep){
 }
 let hinted=false;
 const track=$('shelfRow');
-track.innerHTML=BOOKS.map((b,i)=>b.ready?
-  `<button class="bk" data-id="${b.id}" aria-label="${b.tag} 펼쳐 보기"><span class="cv"><span class="inner"><img src="${b.base}p/flap.webp" alt=""></span><span class="front"><img src="${b.base}p/cover.webp" alt="${b.tag} 표지"><i class="sh"></i></span></span><b>${b.tag}</b><span class="nm">${b.name} · ${b.ed}</span><small>${b.spec}</small><span class="go">펼쳐 보기 →</span></button>`:
-  `<div class="bk soon" aria-disabled="true"><span class="cv"><span class="front"><span class="ph">준비 중</span></span></span><b>${b.tag}</b><span class="nm">${b.name} · ${b.ed}</span><small>파일이 준비되면 이 자리에 놓입니다</small></div>`).join('');
+/* uploaded books live in this browser's IndexedDB as page images rendered from the PDF */
+const DB={db:null,
+  open(){return this.db||(this.db=new Promise((ok,no)=>{const r=indexedDB.open('rot-library',1);r.onupgradeneeded=()=>r.result.createObjectStore('books',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+  async all(){const d=await this.open();return new Promise((ok,no)=>{const q=d.transaction('books').objectStore('books').getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>no(q.error)})},
+  async put(v){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('books','readwrite');t.objectStore('books').put(v);t.oncomplete=ok;t.onerror=()=>no(t.error)})},
+  async del(id){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('books','readwrite');t.objectStore('books').delete(id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}};
+function hydrate(rec){
+  const files={p:{},t:{}};
+  for(const k in rec.pages){files.p[k]=URL.createObjectURL(rec.pages[k].p);files.t[k]=URL.createObjectURL(rec.pages[k].t)}
+  const d=new Date(rec.created);
+  return{id:rec.id,tag:rec.name,short:rec.name,name:'내 시안',ed:`${d.getMonth()+1}월 ${d.getDate()}일 추가`,first:3,last:2+rec.inner,spec:`PDF ${rec.src} · 내지 ${rec.inner}쪽`,ready:true,files,user:true,created:rec.created};
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function renderShelf(){
+  const rb=BOOKS.filter(b=>b.ready);
+  $('libCount').textContent=`시안 ${rb.length}권`;
+  track.innerHTML=rb.map((b,i)=>`<button class="slot" data-id="${b.id}" aria-label="${esc(b.tag)} 펼쳐 보기"><span class="pl"><span class="no">${pad(i+1)}</span><span class="kind">${b.user?'업로드':'원본'}</span><span class="cv"><img src="${U(b,'p','cover')}" alt="" loading="lazy"></span></span><span class="tx"><b>${esc(b.tag)}</b><em>${(b.last-b.first+1)}p</em><small>${esc(b.name)} · ${esc(b.ed)}</small></span>${b.user?`<span class="del" role="button" tabindex="0" data-del="${b.id}">삭제</span>`:''}</button>`).join('')+
+  `<button class="slot add" id="addSlot" aria-label="PDF로 새 책 만들기"><span class="pl"><span class="no">${pad(rb.length+1)}</span><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="tx"><b>새 시안 추가</b><em>PDF</em><small>PDF를 올리면 바로 책으로 만들어집니다</small></span></button>`;
+}
 track.onclick=e=>{
-  const b=e.target.closest('button.bk');if(!b)return;
+  const d=e.target.closest('[data-del]');
+  if(d){e.stopPropagation();
+    if(!d.classList.contains('ask')){d.classList.add('ask');d.textContent='한 번 더 누르면 삭제';clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('ask');d.textContent='삭제'},2600);return}
+    removeBook(d.dataset.del);return}
+  const a=e.target.closest('#addSlot');if(a){$('pdfIn').click();return}
+  const b=e.target.closest('button.slot');if(!b||b.classList.contains('busy'))return;
   snd.unlock();b.classList.add('pick');setTimeout(()=>openBook(b.dataset.id,false),360);
 };
+track.addEventListener('dragover',e=>{const a=e.target.closest('#addSlot');if(!a)return;e.preventDefault();a.classList.add('drag')});
+track.addEventListener('dragleave',e=>{const a=e.target.closest('#addSlot');if(a)a.classList.remove('drag')});
+track.addEventListener('drop',e=>{const a=e.target.closest('#addSlot');if(!a)return;e.preventDefault();a.classList.remove('drag');const f=[...e.dataTransfer.files].find(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));if(f)addPdf(f)});
+$('pdfIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addPdf(f)};
+async function removeBook(id){
+  const i=BOOKS.findIndex(b=>b.id===id);if(i<0)return;
+  const b=BOOKS[i];
+  if(BK===b){BK=null}
+  BOOKS.splice(i,1);
+  for(const g of ['p','t'])for(const k in b.files[g])URL.revokeObjectURL(b.files[g][k]);
+  try{await DB.del(id)}catch(e){}
+  renderShelf();
+}
+/* PDF → book: cover first, back cover last, a narrow page becomes the flap, blank inner-cover pages are dropped */
+let pdfjs=null;
+async function addPdf(file){
+  const add=$('addSlot');add.classList.add('busy');
+  add.querySelector('.pl').innerHTML=`<span class="prog"><i><u></u></i><span>PDF 여는 중</span></span>`;
+  const bar=add.querySelector('u'),msg=add.querySelector('.prog span');
+  try{
+    if(!pdfjs){pdfjs=await import('./lib/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./lib/pdfjs/pdf.worker.min.mjs',location.href).href}
+    const doc=await pdfjs.getDocument({data:await file.arrayBuffer(),cMapUrl:'./lib/pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'./lib/pdfjs/standard_fonts/'}).promise;
+    const N=doc.numPages,pages=[];
+    for(let n=1;n<=N;n++){const pg=await doc.getPage(n);const v=pg.getViewport({scale:1});pages.push({n,pg,w:v.width,h:v.height})}
+    const ws=pages.map(p=>p.w).sort((a,b)=>a-b),med=ws[Math.floor(ws.length/2)];
+    const flapP=pages.find(p=>p.w<med*.72&&pages.length>2);
+    let reg=pages.filter(p=>p!==flapP);
+    const render=async(p,width)=>{const v=p.pg.getViewport({scale:width/p.w});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.pg.render({canvasContext:x,viewport:v}).promise;return c};
+    const blank=async p=>{const c=await render(p,48),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let m=0;for(let i=0;i<d.length;i+=4)m=Math.max(m,255-Math.min(d[i],d[i+1],d[i+2]));return m<14};
+    const cover=reg[0],back=reg.length>1?reg[reg.length-1]:null;
+    let inner=reg.slice(1,reg.length>1?-1:1);
+    if(inner.length&&await blank(inner[0]))inner.shift();
+    if(inner.length&&await blank(inner[inner.length-1]))inner.pop();
+    const list=[['cover',cover],['back',back],['flap',flapP]];
+    const nIn=inner.length+(inner.length%2);
+    for(let i=0;i<nIn;i++)list.push([pad(3+i),inner[i]||null]);
+    const toBlob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+    const white=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);return c};
+    const big=mobile?1100:1700,rec={id:'u'+Date.now().toString(36),name:file.name.replace(/\.pdf$/i,'').replace(/_/g,' ').trim()||'새 시안',created:Date.now(),src:`${N}쪽`,inner:nIn,pages:{}};
+    let done=0;
+    for(const [k,p] of list){
+      msg.textContent=`책으로 만드는 중 ${++done}/${list.length}`;bar.style.width=(done/list.length*100)+'%';
+      if(!p&&k==='flap')continue;
+      const fw=k==='flap'&&p?Math.round(big*p.w/med):big;
+      const c=p?await render(p,fw):white(big,Math.round(big*210/148));
+      const t=document.createElement('canvas');t.width=Math.round(240*c.width/big);t.height=Math.round(t.width*c.height/c.width);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+      rec.pages[k]={p:await toBlob(c),t:await toBlob(t)};
+    }
+    if(!rec.pages.back){const c=white(big,Math.round(big*210/148));rec.pages.back={p:await toBlob(c),t:await toBlob(c)}}
+    if(!rec.pages.flap){const c=document.createElement('canvas');c.width=8;c.height=12;const x=c.getContext('2d');x.fillStyle=endpaperColor;x.fillRect(0,0,8,12);const b=await toBlob(c);rec.pages.flap={p:b,t:b}}
+    try{await DB.put(rec)}catch(e){console.warn('saving failed',e)}
+    const nb=hydrate(rec);BOOKS.push(nb);renderShelf();
+    const el=track.querySelector(`[data-id="${nb.id}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'nearest'});el.classList.add('pick');setTimeout(()=>el.classList.remove('pick'),700)}
+  }catch(err){
+    console.error(err);msg.textContent='이 PDF를 읽지 못했습니다';msg.classList.add('err');setTimeout(renderShelf,2600);
+  }
+}
 /* switch versions on the same spread: horizontal trackpad swipe, header label, or V key */
 let slideT=0,slideX=0,switching=false;
 const readyB=()=>BOOKS.filter(b=>b.ready);
@@ -1032,7 +1152,7 @@ function syncVersionUI(){
   $('vdots').innerHTML=rb.map((b,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
   for(const [id,dir] of [['vtabL',-1],['vtabR',1]]){
     const el=$(id),nb=neighbour(dir);el.hidden=!nb;
-    if(nb){el.innerHTML=`<svg viewBox="0 0 16 16"><path d="${dir<0?'M10 3 5 8l5 5':'M6 3l5 5-5 5'}"/></svg><img src="${nb.base}t/cover.webp" alt=""><span class="lab"><b>${nb.tag}</b><small>${nb.ed}</small></span>`;el.setAttribute('aria-label',`${nb.tag} 보기`)}
+    if(nb){el.innerHTML=`<svg viewBox="0 0 16 16"><path d="${dir<0?'M10 3 5 8l5 5':'M6 3l5 5-5 5'}"/></svg><img src="${U(nb,'t','cover')}" alt=""><span class="lab"><b>${nb.tag}</b><small>${nb.ed}</small></span>`;el.setAttribute('aria-label',`${nb.tag} 보기`)}
   }
 }
 $('vtabL').onclick=()=>switchVersion(-1);$('vtabR').onclick=()=>switchVersion(1);
@@ -1044,6 +1164,8 @@ function route(){
   if(BOOKS.some(b=>b.id===h&&b.ready))openBook(h,false);else showShelf();
 }
 addEventListener('hashchange',route);
+renderShelf();
+DB.all().then(rs=>{rs.sort((a,b)=>a.created-b.created).forEach(r=>{if(!BOOKS.some(b=>b.id===r.id))BOOKS.push(hydrate(r))});renderShelf();if(location.hash.slice(1).startsWith('u'))route()}).catch(()=>{});
 mgr.onLoad=()=>{
   frameGoal();camT.copy(camG);camD=camDG;
   $('load').style.opacity=0;setTimeout(()=>$('load').remove(),1200);
