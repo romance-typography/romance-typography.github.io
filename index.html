@@ -45,7 +45,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 .tb::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;translate:-50% -3px;white-space:nowrap;font-size:12px;font-weight:500;color:#fff;background:var(--ink);padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s,translate .15s}
 .tb:hover::after,.tb:focus-visible::after{opacity:1;translate:-50% 0}
 body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
-@media(max-width:620px){.back span{display:none}.back{padding:0 8px}.tools .sep{width:4px}#bZoom{display:none}.head{padding:12px 12px}.mark{flex-direction:column;gap:0}.mark button{margin:0 -8px}#bFull,#bSnd{display:none}.tb::after{display:none}}
+@media(max-width:620px){.mark>b{display:none}.mark{flex-direction:row!important;align-items:center}.back span{display:none}.back{padding:0 8px}.tools .sep{width:4px}#bZoom{display:none}.head{padding:12px 12px}.mark{flex-direction:column;gap:0}.mark button{margin:0 -8px}#bFull,#bSnd{display:none}.tb::after{display:none}}
 </style>
 <header class="head">
   <div class="mark"><button class="back" id="bShelf" aria-label="라이브러리로 돌아가기"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span>라이브러리</span></button><b>Romance of Typography</b><button id="edLabel" title="다른 버전 보기">Version 1</button><span class="vdots" id="vdots" aria-hidden="true"></span></div>
@@ -182,14 +182,20 @@ canvas#gl.pan{cursor:grab}canvas#gl.panning{cursor:grabbing}
 .sp b{font-size:14px;font-weight:600}
 .sp span{font-size:12px;color:var(--sub);margin-top:-6px}
 .sp.cur b{text-decoration:underline 2px;text-underline-offset:4px}
-.zm{overflow:auto;padding:24px 16px 32px;text-align:center;cursor:zoom-in;background:var(--soft)}
-.zm.big{cursor:zoom-out}
-.zm .pp{display:inline-flex;margin:0 auto;background:#f7efdd;box-shadow:0 2px 6px rgba(0,0,0,.08),0 20px 50px rgba(0,0,0,.12)}
-.zm .pp img.ink{mix-blend-mode:multiply}
-.zm img{height:calc(100dvh - 130px);display:block}
-.zm.big img{height:auto;width:min(1400px,48vw)}
-.zm.big .one img{width:min(1400px,96vw)}
-@media(max-width:700px){.zm img{height:auto;width:46vw}.zm .one img{width:92vw}.zm.big img{width:96vw}.zm.big .pp{flex-direction:column}}
+.zm{overflow:auto;padding:24px 16px 96px;background:var(--soft);touch-action:pan-x pan-y;cursor:zoom-in;text-align:center}
+.zm .pp{display:inline-flex;margin:0 auto;box-shadow:0 2px 6px rgba(0,0,0,.08),0 20px 50px rgba(0,0,0,.12);text-align:left}
+.zc{position:relative;flex:none;background:#fbf3e2;overflow:hidden}
+.zc.ep{background:#eef0f5}
+.zc img,.zc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zc canvas{opacity:0;transition:opacity .3s}.zc canvas.on{opacity:1}
+.zbar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04)}
+.zbar button{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;font-size:14px;font-weight:600}
+.zbar button:hover{background:var(--soft)}.zbar button:disabled{opacity:.3}
+.zbar button.txt{width:auto;padding:0 16px}
+.zbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.zbar b{min-width:54px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.zq{font-size:12px;font-weight:600;color:var(--sub);padding:0 10px 0 12px;white-space:nowrap}
+.zq.on{color:#1a7f37}.zq.on::before{content:"● ";font-size:9px;vertical-align:2px}
 .x{width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
 .x:hover{background:var(--soft)}
 .x svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none}
@@ -200,8 +206,9 @@ canvas#gl.pan{cursor:grab}canvas#gl.panning{cursor:grabbing}
   <div class="grid" id="grid"></div>
 </div>
 <div class="ov" id="ovZoom" role="dialog" aria-label="크게 보기">
-  <div class="ovh"><div><h2 id="ztl">Detail</h2><p>눌러서 확대 · 다시 눌러 축소</p></div><button class="x" data-close aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
+  <div class="ovh"><div><h2 id="ztl">Detail</h2><p>두 번 눌러 확대 · 두 손가락이나 ⌘/Ctrl+스크롤로 자유롭게</p></div><button class="x" data-close aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
   <div class="zm" id="zm"></div>
+  <div class="zbar"><span class="zq" id="zq">이미지</span><button id="zOut" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="zpct">100%</b><button id="zIn" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button><button id="zFit" class="txt">맞춤</button></div>
 </div>
 
 <style>
@@ -351,6 +358,67 @@ button.bk:focus-visible{outline:none}
 .toast.on{opacity:1;translate:-50% 0}
 @media(max-width:760px){.edbody{grid-template-columns:1fr;overflow:auto}.edside,.edpages{overflow:visible}.etiles{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.etile .ops{opacity:1;translate:0 0}.ovh p{display:none}}
 
+/* in-place editor: a bottom sheet under the open spread */
+body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{display:none!important}
+.sheet{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:9;width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 120px);overflow:auto;padding:14px 16px 16px;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.05);animation:up .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{translate:-50% 20px;opacity:0}}
+.sheet.busy{pointer-events:none}.sheet.busy #esBody{opacity:.4}
+.sheet.busy::after{content:"불러오는 중…";position:absolute;left:50%;top:58%;translate:-50% -50%;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ttl{display:flex;align-items:baseline;gap:8px;min-width:0}
+.ttl b{font-size:15px;font-weight:700;white-space:nowrap}
+.ttl span{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl .saved{color:#1a7f37;font-weight:600;opacity:0;transition:opacity .3s}.ttl .saved.on{opacity:1}
+.shb{display:flex;gap:6px;flex:none}
+.sbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:#f2f2f1;font-size:14px;font-weight:600;white-space:nowrap}
+.sbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sbtn:hover{background:#e8e8e7}.sbtn:disabled{opacity:.35}
+.sbtn[aria-expanded=true]{background:var(--ink);color:#fff}
+.sbtn.pri{background:var(--ink);color:#fff;padding:0 20px}
+.esInfo{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;margin-bottom:12px;border-radius:14px;background:#f7f7f6}
+.esInfo[hidden]{display:none}
+.esInfo .wide{grid-column:1/-1}
+.fld{display:grid;gap:5px}.fld span{font-size:12px;font-weight:600;color:var(--sub)}
+.fld input,.fld select{width:100%;height:44px;padding:0 12px;border-radius:10px;border:1.5px solid transparent;background:#fff;font:inherit;font-size:15px;color:var(--ink);box-shadow:0 0 0 1px #e4e4e4}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--ink);box-shadow:none}
+.pgrow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:stretch}
+.nav{border-radius:14px;background:#f2f2f1;display:grid;place-items:center}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav.r svg{transform:scaleX(-1)}.nav:disabled{opacity:.3}
+.pgs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.pgsel{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:14px;background:#f7f7f6;border:2px solid transparent;text-align:left;transition:background .2s,border-color .2s}
+.pgsel:hover{background:#efefee}
+.pgsel[aria-pressed=true]{border-color:#2f6bff;background:#f1f5ff}
+.pgsel .pt{flex:none;width:44px;aspect-ratio:148/210;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);overflow:hidden;display:grid;place-items:center}
+.pgsel .pt.flap img{width:47%}.pgsel .pt img{width:100%;height:100%;object-fit:cover}
+.pgsel .pt .ep{width:100%;height:100%;background:#eef0f5}
+.pl2{display:grid;min-width:0}.pl2 small{font-size:12px;color:var(--sub)}.pl2 b{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.pgsel[aria-pressed=true] small{color:#2f6bff;font-weight:600}
+.acts5,.acts3,.acts1{display:grid;gap:8px;margin-top:12px}
+.acts5{grid-template-columns:repeat(5,1fr)}.acts3{grid-template-columns:repeat(3,1fr)}.acts1{grid-template-columns:1fr}
+.bigbtn{display:grid;justify-items:center;align-content:center;gap:6px;min-height:68px;padding:8px 4px;border-radius:14px;background:#f2f2f1;font-size:14px;font-weight:600;transition:background .2s,transform .1s}
+.acts1 .bigbtn{grid-auto-flow:column;gap:10px;min-height:56px}
+.bigbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bigbtn:hover{background:#e7e7e6}.bigbtn:active{transform:scale(.97)}
+.bigbtn:disabled{opacity:.3}
+.bigbtn.warn{color:#c0392b}.bigbtn.warn:hover{background:#fdecea}
+.bigbtn.pri{background:var(--ink);color:#fff}
+.bigbtn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #e2e2e2}
+.ask{margin:14px 2px 0;font-size:14px;font-weight:600;color:var(--ink)}
+.protect{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:6px 2px}
+.protect b{display:block;font-size:16px}.protect span{display:block;margin-top:3px;font-size:13px;color:var(--sub)}
+.protect .bigbtn,.acts1 .bigbtn{display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;padding:0 18px}
+@media(max-width:620px){
+  .sheet{width:100%;bottom:0;border-radius:20px 20px 0 0;padding:12px 12px max(12px,env(safe-area-inset-bottom))}
+  .sbtn{padding:0 12px;font-size:13px}.sbtn svg{display:none}
+  .ttl span{display:none}
+  .pgrow{grid-template-columns:36px minmax(0,1fr) 36px;gap:6px}
+  .pgsel{gap:8px;padding:6px}.pgsel .pt{width:34px}.pl2 b{font-size:15px}
+  .acts5{grid-template-columns:repeat(5,1fr);gap:6px}.bigbtn{font-size:12px;min-height:64px}
+  .protect{grid-template-columns:1fr}
+}
+
+body.editing .toast{bottom:auto;top:72px}
 #bload{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:10;display:grid;justify-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s;font-size:12px;color:var(--sub)}
 #bload.on{opacity:1}
 #bload i{display:block;width:120px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}#bload i u{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
@@ -379,32 +447,21 @@ button.bk:focus-visible{outline:none}
   <div class="dropzone" id="dropZone" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5"/></svg><b>여기에 PDF를 놓으세요</b><span>놓는 즉시 새 시안 책으로 만들어집니다</span></div></div>
   <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden>
 </section>
-<div class="ov" id="ovEdit" role="dialog" aria-label="시안 편집">
-  <div class="ovh"><div><h2>시안 편집 <span id="edName" class="edn"></span></h2><p>쪽을 끌어 순서를 바꾸고, 쪽 위에 마우스를 올리면 교체 · 삭제할 수 있습니다</p></div>
-    <div class="edact"><span class="dirty" id="edDirty">저장하지 않은 변경</span><button class="btn ghost" id="edCancel" data-close>취소</button><button class="btn pri" id="edSave">저장</button></div></div>
-  <div class="edbody">
-    <aside class="edside">
-      <label class="fld"><span>제목</span><input id="fName" maxlength="60" autocomplete="off"></label>
-      <label class="fld"><span>메모</span><textarea id="fMemo" rows="3" maxlength="200" placeholder="이 시안에서 바꾼 점을 적어 두세요"></textarea></label>
-      <div class="two">
-        <label class="fld"><span>표지 종이</span><input id="fCover" maxlength="40" placeholder="블루펄 200g"></label>
-        <label class="fld"><span>내지 종이</span><input id="fInner" maxlength="40" placeholder="미색 모조 100g"></label>
-      </div>
-      <label class="fld"><span>열 때 기본 제본</span><select id="fBind"></select></label>
-      <div class="edtools">
-        <p class="cap">쪽 더하기</p>
-        <button class="btn" id="edAddFile"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>PDF · 이미지로 쪽 추가</button>
-        <button class="btn" id="edAddBlank"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="1"/></svg>빈 쪽 추가</button>
-        <p class="cap">통째로 바꾸기</p>
-        <button class="btn" id="edReplaceAll"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>새 PDF로 전체 교체</button>
-      </div>
-      <p class="edstat" id="edStat"></p>
-    </aside>
-    <div class="edpages" id="edPages"></div>
+<section class="sheet" id="edSheet" hidden aria-label="페이지 편집">
+  <div class="shh">
+    <div class="ttl"><b>편집 중</b><span id="esName"></span><span class="saved" id="esSave">저장됨</span></div>
+    <div class="shb"><button class="sbtn" id="esInfoBtn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg>정보</button><button class="sbtn" id="esUndo" disabled><svg viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H14a5.5 5.5 0 0 1 0 11h-2"/></svg>되돌리기</button><button class="sbtn pri" id="esDone">완료</button></div>
   </div>
-  <input type="file" id="edFile" accept="application/pdf,.pdf,image/*" hidden>
-  <div class="busy" id="edBusy"><i><u></u></i><span>처리 중</span></div>
-</div>
+  <div class="esInfo" id="esInfo" hidden>
+    <label class="fld wide"><span>제목</span><input id="iName" maxlength="60" autocomplete="off"></label>
+    <label class="fld wide"><span>메모</span><input id="iMemo" maxlength="200" placeholder="이 시안에서 바꾼 점"></label>
+    <label class="fld"><span>표지 종이</span><input id="iCover" maxlength="40" placeholder="블루펄 200g"></label>
+    <label class="fld"><span>내지 종이</span><input id="iInner" maxlength="40" placeholder="미색 모조 100g"></label>
+    <label class="fld wide"><span>열 때 기본 제본</span><select id="iBind"></select></label>
+  </div>
+  <div id="esBody"></div>
+  <input type="file" id="esFile" hidden>
+</section>
 <div class="toast" id="toast" role="status"></div>
 
 <div id="ctip" aria-hidden="true"></div>
@@ -426,8 +483,8 @@ const W=1.48,H=2.10,T=0.0042,ROOT=0.0022;
 const pad=n=>String(n).padStart(2,'0');
 /* Each edition lives in books/<id>/ with p,m,h,z,t folders: cover, flap, back, and inner pages first..last */
 const BOOKS=[
-  {id:'v1',tag:'Version 1',short:'Ver. 1',name:'버전 1',ed:'최종본',base:'books/v1/',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
-  {id:'v2',tag:'Version 2',short:'Ver. 2',name:'버전 2',ed:'수정 디자인',base:'books/v2/',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
+  {id:'v1',tag:'Version 1',short:'Ver. 1',name:'버전 1',ed:'최종본',base:'books/v1/',pdf:'books/v1/book.pdf',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
+  {id:'v2',tag:'Version 2',short:'Ver. 2',name:'버전 2',ed:'수정 디자인',base:'books/v2/',pdf:'books/v2/book.pdf',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
 ];
 let BK=null,L=0;
 /* where a page image lives: built-in books are folders of webp; uploaded books keep blob URLs in memory */
@@ -647,55 +704,111 @@ function buildMeshes(){
     bookG.add(lf.fm,lf.bm);applyTex(lf);
   }
 }
-/* binding hardware: staples, threads, spines, coils, rings and posts */
-const metal=new THREE.MeshStandardMaterial({color:0xc4c8ce,metalness:.9,roughness:.32});
-const wire=new THREE.MeshStandardMaterial({color:0x2b2d31,metalness:.75,roughness:.35});
-const thread=new THREE.MeshStandardMaterial({color:0xe9dfca,roughness:.9});
-const signat=new THREE.MeshStandardMaterial({color:0xf3ead6,roughness:.95});
-const cloth=new THREE.MeshStandardMaterial({color:0x2d3f78,roughness:.75,side:THREE.DoubleSide});
-const staples=new THREE.Group();
-for(const zz of [-.27,.27]){const m=new THREE.Mesh(new THREE.BoxGeometry(.006,.003,.15),metal);m.position.set(.002,0,zz*H);m.castShadow=true;staples.add(m)}
-bookG.add(staples);
-const coil=new THREE.Group(),spineG=new THREE.Group(),posts=new THREE.Group();bookG.add(coil,spineG,posts);
+/* binding hardware, modelled at real scale (1mm = 0.01): staples, sewn signatures, boards, coils, rings and screw posts */
+const chrome=new THREE.MeshStandardMaterial({color:0xd9dde2,metalness:1,roughness:.22});
+const blackWire=new THREE.MeshStandardMaterial({color:0x1c1d20,metalness:.6,roughness:.38});
+const threadM=new THREE.MeshStandardMaterial({color:0xb8322b,roughness:.85});
+const sigM=[0xf4ecd9,0xf1e8d4,0xf5eedd].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide}));
+const cloth=new THREE.MeshStandardMaterial({color:0x2d3f78,roughness:.7,side:THREE.DoubleSide});
+const hidden=new THREE.MeshBasicMaterial({visible:false});
+const hwG=new THREE.Group(),spineG=new THREE.Group(),boards=new THREE.Group();bookG.add(hwG,spineG,boards);
 const clearG=g=>{g.traverse(o=>{if(o.geometry)o.geometry.dispose()});g.clear()};
-function buildCoil(kind){
-  clearG(coil);const top=zr(0);
-  if(kind==='binder'){
-    const R=top/2+.07,tg=new THREE.TorusGeometry(R,.011,12,48);
-    for(const z of [-.36,0,.36]){const m=new THREE.Mesh(tg,metal);m.position.set(-.02,top/2,z*H);m.castShadow=true;coil.add(m)}
-    return;
-  }
-  const twin=kind==='wireo',R=Math.max(.04,top/2+.03),n=twin?17:24,tg=new THREE.TorusGeometry(R,twin?.0042:.0055,8,32),mat=twin?metal:wire;
-  for(let k=0;k<n;k++){const z=(k/(n-1)-.5)*H*.92;
-    for(const dz of twin?[-.009,.009]:[0]){const m=new THREE.Mesh(tg,mat);m.position.set(-.012,top/2,z+dz);m.castShadow=true;coil.add(m)}}
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+function tubeAlong(pts,r,mat,seg){const c=new THREE.CatmullRomCurve3(pts,false,'catmullrom',.05);const m=new THREE.Mesh(new THREE.TubeGeometry(c,seg||pts.length*8,r,8,false),mat);m.castShadow=true;return m}
+class Helix extends THREE.Curve{
+  constructor(cx,cy,R,z0,z1,turns){super();Object.assign(this,{cx,cy,R,z0,z1,turns})}
+  getPoint(t,o=new THREE.Vector3()){const a=t*Math.PI*2*this.turns;return o.set(this.cx+this.R*Math.cos(a),this.cy+this.R*Math.sin(a),this.z0+(this.z1-this.z0)*t)}
 }
-function buildSpine(kind){
-  clearG(spineG);const top=zr(0),hh=H+(BC.over?.09:0);
-  if(kind==='flat'){const m=new THREE.Mesh(new THREE.BoxGeometry(.014,top+.02,hh),cloth);m.position.set(-.007,top/2,0);m.castShadow=true;spineG.add(m)}
-  if(kind==='round'){const r=top/2+.012,m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hh,28,1,true,Math.PI,Math.PI),cloth);m.rotation.x=Math.PI/2;m.position.set(0,top/2,0);m.castShadow=true;spineG.add(m)}
-  if(kind==='threads'){
-    /* exposed signatures: cream folds with kettle stitches running through them */
-    const sig=Math.max(3,Math.round(L/3)),blk=new THREE.Mesh(new THREE.BoxGeometry(.003,top,H*.995),signat);blk.position.set(-.0016,top/2,0);spineG.add(blk);
-    const sg=new THREE.BoxGeometry(.0016,.0016,.05);
-    for(let j=0;j<sig;j++){const y=(j+.5)/sig*top;for(const z of [-.42,-.21,0,.21,.42]){const m=new THREE.Mesh(sg,thread);m.position.set(-.0034,y,z*H);spineG.add(m)}}
-    for(const z of [-.42,.42]){const m=new THREE.Mesh(new THREE.BoxGeometry(.0016,top*.96,.0016),thread);m.position.set(-.0034,top/2,z*H);spineG.add(m)}
+const HOLE=.04;
+/* height of the shut cover above the table at distance x from the spine */
+function coverY(x){const lf=leaves[0];if(!lf)return zr(0);const p=lf.geo.attributes.position.array,row=(NZ>>1)*(NX+1)*3;let best=1e9,y=zr(0);for(let i=0;i<=NX;i++){const k=row+i*3,d=Math.abs(p[k]-x);if(d<best){best=d;y=p[k+1]}}return y} /* punched holes sit 4mm in from the spine */
+function coilFrame(){const top=zr(0),R=Math.max(top/2+.022,.05);return{top,R,cx:HOLE-R,cy:Math.max(top/2,R-.004)}}
+function buildSpiral(){
+  const {R,cx,cy}=coilFrame(),turns=Math.round(H*.92/.0635);
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new Helix(cx,cy,R,-H*.46,H*.46,turns),turns*28,.0048,8,false),blackWire);m.castShadow=true;hwG.add(m);
+}
+function buildWireO(){
+  const {R,cx,cy}=coilFrame(),n=Math.round(H*.92/.0847),gap=.011;
+  const ring=new THREE.TorusGeometry(R,.0036,8,56,Math.PI*1.86),bridge=new THREE.CylinderGeometry(.0036,.0036,gap,8);
+  for(let k=0;k<n;k++){
+    const z=(k/(n-1)-.5)*H*.92;
+    for(const dz of [-gap/2,gap/2]){const m=new THREE.Mesh(ring,chrome);m.position.set(cx,cy,z+dz);m.rotation.z=Math.PI*1.07;m.castShadow=true;hwG.add(m)}
+    /* the hairpin that joins each twin pair at the back */
+    const b=new THREE.Mesh(bridge,chrome);b.rotation.x=Math.PI/2;b.position.set(cx-R,cy,z);hwG.add(b);
+  }
+}
+function buildBinder(){
+  const top=zr(0),R=Math.max(top/2+.05,.075),cx=HOLE-R,cy=Math.max(top/2,R-.006);
+  const ring=new THREE.TorusGeometry(R,.0085,14,72),hinge=new THREE.CylinderGeometry(.0105,.0105,.022,16);
+  const plate=new THREE.Mesh(new THREE.BoxGeometry(.016,.05,H*.86),chrome);plate.position.set(cx-R-.006,cy,0);plate.castShadow=true;hwG.add(plate);
+  for(const z of [-.36,0,.36]){
+    const m=new THREE.Mesh(ring,chrome);m.position.set(cx,cy,z*H);m.castShadow=true;hwG.add(m);
+    const h=new THREE.Mesh(hinge,chrome);h.position.set(cx-R,cy,z*H);hwG.add(h);
   }
 }
 function buildPosts(){
-  clearG(posts);const top=zr(0);
-  const cg=new THREE.CylinderGeometry(.009,.009,top+.012,20),hg=new THREE.CylinderGeometry(.024,.024,.004,32);
+  const x=.05,top=coverY(x)+T*.5;
+  const head=new THREE.LatheGeometry([[0,0],[.021,0],[.023,.0012],[.022,.0034],[.016,.0046],[0,.005]].map(([a,b])=>new THREE.Vector2(a,b)),40);
+  const slot=new THREE.BoxGeometry(.028,.0024,.0034),shaft=new THREE.CylinderGeometry(.0075,.0075,top+.004,20);
+  const dark=new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.6});
   for(const z of [-.3,.3]){
-    const c=new THREE.Mesh(cg,metal);c.position.set(.045,top/2,z*H);posts.add(c);
-    for(const y of [-.001,top+.004]){const h=new THREE.Mesh(hg,metal);h.position.set(.045,y,z*H);h.castShadow=true;posts.add(h)}
+    const s=new THREE.Mesh(shaft,chrome);s.position.set(x,top/2,z*H);hwG.add(s);
+    for(const up of [1,-1]){
+      const g=new THREE.Group(),h=new THREE.Mesh(head,chrome),sl=new THREE.Mesh(slot,dark);h.castShadow=true;sl.position.y=.0046;sl.rotation.y=.6;g.add(h,sl);
+      g.position.set(x,up>0?top+.0008:-.0002,z*H);if(up<0)g.scale.y=-1;hwG.add(g);
+    }
   }
 }
-/* spine-side hardware only makes sense while the book is shut; mirror it when shut from the back */
+function buildStaples(){
+  const ym=ROOT+T*1.32*(L/2)+.001;
+  for(const zc of [-.27,.27]){
+    const z0=zc*H-.06,z1=zc*H+.06;
+    hwG.add(tubeAlong([V3(.008,ym,z0+.022),V3(.0035,ym,z0+.003),V3(-.0005,ym,z0),V3(-.003,ym,z0+.004),V3(-.003,ym,(z0+z1)/2),V3(-.003,ym,z1-.004),V3(-.0005,ym,z1),V3(.0035,ym,z1-.003),V3(.008,ym,z1-.022)],.0017,chrome,80));
+  }
+}
+function buildSewn(){
+  /* exposed spine: rounded signature folds with the sewing thread crossing between them */
+  const top=coverY(0),n=Math.max(4,Math.round((BK.last-BK.first+1)/8)),h=top/n,r=h/2;
+  for(let j=0;j<n;j++){
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,H*.992,20,1,true,Math.PI,Math.PI),sigM[j%3]);m.rotation.x=Math.PI/2;m.position.set(0,(j+.5)*h,0);m.castShadow=true;spineG.add(m);
+  }
+  const st=[-.44,-.15,.15,.44];
+  for(const zs of st){
+    const z=zs*H,pts=[];
+    for(let j=0;j<n;j++){const y=(j+.5)*h;pts.push(V3(-r*.55,y-h*.42,z),V3(-r-.0012,y,z),V3(-r*.55,y+h*.42,z))}
+    spineG.add(tubeAlong(pts,.0011,threadM,n*24));
+    for(let j=0;j<n;j++){const y=(j+.5)*h;spineG.add(tubeAlong([V3(-r*.9,y,z-.018),V3(-r-.0012,y,z),V3(-r*.9,y,z+.018)],.001,threadM,16))}
+  }
+}
+function buildHardSpine(kind){
+  const top=coverY(0)+.04,hh=H+.09;
+  if(kind==='flat'){const m=new THREE.Mesh(new THREE.BoxGeometry(.02,top,hh),cloth);m.position.set(-.01,top/2-.02,0);m.castShadow=true;spineG.add(m)}
+  else{const r=top/2+.004,m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hh,40,1,true,Math.PI,Math.PI),cloth);m.rotation.x=Math.PI/2;m.position.set(.006,top/2-.02,0);m.castShadow=true;spineG.add(m);
+    /* the groove (joint) where the board hinges */
+    const g=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,hh,10),cloth);g.rotation.x=Math.PI/2;g.position.set(.014,top-.016,0);spineG.add(g)}
+}
+/* hardcover boards: 2mm thick edges that follow the cover leaves */
+const BOARD=.022;
+function buildBoards(){for(const s of [0,1]){const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),[cloth,hidden,hidden,hidden,cloth,cloth]);m.castShadow=true;m.userData.leaf=s?L-1:0;boards.add(m)}}
+const _p0=new THREE.Vector3(),_p1=new THREE.Vector3();
+function updBoards(){
+  for(const m of boards.children){
+    const lf=leaves[m.userData.leaf];if(!lf)continue;
+    const p=lf.geo.attributes.position.array,row=(NZ>>1)*(NX+1)*3,k0=row+Math.round(NX*.25)*3,k1=row+NX*3;
+    _p0.set(p[k0],p[k0+1],0);_p1.set(p[k1],p[k1+1],0);
+    const a=Math.atan2(_p1.y-_p0.y,_p1.x-_p0.x),len=(lf.w||W),sgn=m.userData.leaf===0?-1:1,nx=-Math.sin(a)*sgn,ny=Math.cos(a)*sgn;
+    const ox=p[k1]-Math.cos(a)*len/2,oy=p[k1+1]-Math.sin(a)*len/2;
+    m.scale.set(len,BOARD,lf.h||H);m.rotation.set(0,0,a);m.position.set(ox+nx*BOARD/2,oy+ny*BOARD/2,0);
+  }
+}
+/* spine-side pieces only belong on a shut book; mirror them when it is shut from the back */
 let spineTint=false;
 function updSpine(){
-  if(!leaves.length||(!spineG.children.length&&!posts.children.length))return;
+  if(!leaves.length)return;
+  if(boards.children.length)updBoards();
+  if(!spineG.children.length)return;
   const fc=leaves[0].th<.18,bc=leaves[L-1].th>PI-.18;
   spineG.visible=fc||bc;spineG.scale.x=bc&&!fc?-1:1;
-  posts.visible=fc||bc;posts.scale.x=bc&&!fc?-1:1;
   if(!spineTint&&thumbs.cover&&thumbs.cover.image&&thumbs.cover.image.width){
     spineTint=true;
     try{const im=thumbs.cover.image,c=document.createElement('canvas');c.width=4;c.height=16;const x=c.getContext('2d');x.drawImage(im,0,0,Math.max(1,im.width*.04),im.height,0,0,4,16);
@@ -705,12 +818,19 @@ function updSpine(){
 function applyBinding(){
   for(const lf of leaves){if(!lf.cover)continue;lf.stiff=BC.stiff;lf.w=W+(BC.over?.05:0);lf.h=H+(BC.over?.09:0)}
   for(const lf of leaves)lf.dirty=true;
-  const has=!!leaves.length;
-  staples.visible=!!BC.staples&&has;staples.children.forEach(m=>m.position.y=ROOT+T*.32*(L/2)+.002);
-  coil.visible=!!BC.coil&&has;if(BC.coil&&has)buildCoil(BC.coil);else clearG(coil);
-  if(has&&(BC.spine||BC.threads))buildSpine(BC.spine||'threads');else clearG(spineG);
-  if(has&&BC.posts)buildPosts();else clearG(posts);
-  spineTint=false;updSpine();
+  clearG(hwG);clearG(spineG);clearG(boards);spineTint=false;
+  const keepTh=leaves.map(l=>l.th);for(const lf of leaves){lf.th=0;shape(lf)}leaves.forEach((l,i)=>l.th=keepTh[i]);
+  if(leaves.length){
+    if(BC.staples)buildStaples();
+    if(BC.threads)buildSewn();
+    if(BC.spine){buildHardSpine(BC.spine);buildBoards()}
+    if(BC.coil==='spiral')buildSpiral();
+    if(BC.coil==='wireo')buildWireO();
+    if(BC.coil==='binder')buildBinder();
+    if(BC.posts)buildPosts();
+  }
+  for(const lf of leaves)shape(lf);
+  updSpine();
   const bn=document.getElementById('bindNow');if(bn)bn.textContent=BC.name;
   updBlocks();
 }
@@ -738,8 +858,9 @@ function shape(lf){
   const bR=ROOT+T*0.32*(L-lf.i),bL=ROOT+T*0.32*(lf.i+1);
   const dR=(zr(lf.i)-bR)*G,dL=(zl(lf.i)-bL)*G,lR=Math.max(.02,dR/RISE),lL=Math.max(.02,dL/RISE);
   const gw=G>0?1:0,w0=gw*clamp(1-th/0.5,0,1),w1=gw*clamp((th-(PI-0.5))/0.5,0,1);
-  const A=(1.15*(1-lf.stiff)+0.12*lf.stiff)*lf.lead*lf.dir;
-  const tw=lf.tw*(1-lf.stiff*.8)*lf.dir;
+  const rig=lf.stiff>=.98?0:1;
+  const A=rig*(1.15*(1-lf.stiff)+0.12*lf.stiff)*lf.lead*lf.dir;
+  const tw=rig*lf.tw*(1-lf.stiff*.8)*lf.dir;
   const mix=sm(th/PI),r0=(bR+(zr(lf.i)-bR)*(1-G))*(1-mix)+(bL+(zl(lf.i)-bL)*(1-G))*mix;
   for(let j=0;j<=NZ;j++){
     const v=j/NZ,d=1-Math.abs(v-lf.vg);
@@ -855,7 +976,7 @@ function frameGoal(){
   const c=cur(),nar=narrowQ();let x0,x1;
   const moving=leaves.some(l=>l.moving||l.drag);
   x0=-W;x1=W;
-  const top=nar?92:58,bot=nar?96:76,usable=Math.max(.35,1-(top+bot)/innerHeight);
+  const ed=document.body.classList.contains('editing'),top=nar?92:58,bot=ed?($('edSheet').offsetHeight+24):(nar?96:76),usable=Math.max(.35,1-(top+bot)/innerHeight);
   const pw=document.body.classList.contains('pnlon')&&innerWidth>700?Math.min(320,innerWidth*.88):0;
   const asp=(innerWidth-pw)/innerHeight,vf=camera.fov*PI/180;
   const rw=(x1-x0)*(pw?1.1:1.03),rh=H*1.015;
@@ -1031,6 +1152,7 @@ function ui(){
   if(typeof syncVersionUI==='function')syncVersionUI();
   $('fol').innerHTML=vis.map(k=>fname(k)).join('<em>·</em>');
   $('sub').textContent=vis.map(kname).join(' · ')+`  —  ${c+1} / ${L+1}`;
+  if(EDIT){EDIT.mode='main';drawSheet()}
 }
 $('bNext').onclick=()=>{snd.unlock();stepFwd();hideHint()};
 $('bPrev').onclick=()=>{snd.unlock();stepBack();hideHint()};
@@ -1041,7 +1163,7 @@ function showHint(txt,ms=5200){$('hintTxt').textContent=txt;$('hint').classList.
 function hideHint(){$('hint').classList.add('off')}
 
 const open=id=>{$(id).classList.add('open');$(id).querySelector('[data-close]').focus()};
-const closeAll=()=>{if($('ovEdit').classList.contains('open')){askCancel();return}document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));canvas.focus()};
+const closeAll=()=>{document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));canvas.focus()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 const thumbImg=k=>k==='innerB'?`<i class="blank"></i>`:k==='innerF'?`<img src="${U(BK,'t','flap')}" alt="" style="width:${Math.round(118*.7048)}px;object-fit:cover;object-position:left;background:${endpaperColor}">`:`<img src="${U(BK,'t',imgKey(k))}" alt="" loading="lazy" ${/^\d/.test(k)?'class="ink"':''}>`;
 function buildGrid(){
@@ -1050,16 +1172,12 @@ function buildGrid(){
 }
 $('grid').onclick=e=>{const b=e.target.closest('.sp');if(!b)return;closeAll();snd.unlock();setTimeout(()=>goTo(+b.dataset.c),150)};
 $('bIdx').onclick=()=>{const c=cur();document.querySelectorAll('.sp').forEach(b=>b.classList.toggle('cur',+b.dataset.c===c));open('ovIdx')};
-function openZoom(){
-  const ks=visibleKeys();
-  $('zm').className='zm';
-  $('zm').innerHTML=`<div class="pp ${ks.length<2?'one':''}">${ks.map(k=>k==='innerB'?`<img src="${U(BK,'z',pad(BK.first+1))}" alt="면지" style="filter:brightness(1.2) contrast(.2)">`:`<img src="${U(BK,'z',imgKey(k))}" alt="${kname(k)}" ${k==='innerF'?`style="background:${endpaperColor};width:auto"`:/^\d/.test(k)?'class="ink"':''}>`).join('')}</div>`;
-  $('ztl').textContent=`${BK.tag} — `+ks.map(fname).join(' · ');open('ovZoom');
-}
 $('bZoom').onclick=()=>BK&&openZoom();
-$('zm').onclick=e=>{const z=$('zm'),r=z.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top+z.scrollTop)/Math.max(1,z.scrollHeight);z.classList.toggle('big');z.scrollTop=fy*z.scrollHeight-r.height/2;z.scrollLeft=fx*z.scrollWidth-r.width/2};
+
 
 addEventListener('keydown',e=>{
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  if(e.key==='Escape'&&EDIT&&!document.querySelector('.ov.open'))return endEdit();
   if(e.key==='Escape'){if(!document.querySelector('.ov.open')&&view3d)return setView3d(false);return closeAll()}
   if(document.querySelector('.ov.open')||document.body.classList.contains('shelf')||!BK)return;
   snd.unlock();
@@ -1168,27 +1286,27 @@ function loop(){
   if(leaves.length){const a=leaves[0].th/PI,b=leaves[L-1].th/PI,e=x=>x*x*(3-2*x);bookG.position.x=-W/2*(1-e(a))+W/2*e(b)+slideX}
   aoMesh.visible=bookG.visible;
   aoMesh.position.x+=(aoTarget.x+bookG.position.x-aoMesh.position.x)*(1-Math.exp(-12*dt));
-  updSpine();canvas.classList.toggle('pan',!!BK&&!document.body.classList.contains('shelf'));aoMesh.scale.x+=(aoTarget.y-aoMesh.scale.x)*(1-Math.exp(-6*dt));
+  updSpine();pulseSel(performance.now());canvas.classList.toggle('pan',!!BK&&!document.body.classList.contains('shelf'));aoMesh.scale.x+=(aoTarget.y-aoMesh.scale.x)*(1-Math.exp(-6*dt));
   renderer.render(scene,camera);
   window.__frames=(window.__frames||0)+1;
   requestAnimationFrame(loop);
 }
 /* ---------- editions ---------- */
 let bookTok=0;
-function loadBook(id,keep){
+function loadBook(id,keep,soft,forceC){
   const nb=BOOKS.find(b=>b.id===id&&b.ready);if(!nb)return false;
-  const keepC=keep&&BK?cur():0;
+  const keepC=forceC!=null?forceC:(keep&&BK?cur():0);
   const tok=++bookTok;
   for(const k in hi)if(hi[k].t)hi[k].t.dispose();hi={};
   for(const k in thumbs)thumbs[k].dispose();thumbs={};
   if(innerFtex)innerFtex.dispose();
   disposeMeshes();
   BK=nb;leafData();
-  bookG.visible=false;$('bload').classList.add('on');$('bbar').style.width='0';
+  if(!soft){bookG.visible=false;$('bload').classList.add('on');$('bbar').style.width='0'}
   const m=new THREE.LoadingManager(),ld=new THREE.TextureLoader(m);
   m.onProgress=(u,a,b)=>{$('bbar').style.width=(a/b*100)+'%'};
   const keys=['cover','flap','back'];for(let n=BK.first;n<=BK.last;n++)keys.push(pad(n));
-  for(const k of keys){const t=ld.load(U(BK,'t',k));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANISO;thumbs[k]=t}
+  for(const k of keys){const t=ld.load(U(BK,'t',k),()=>{if(tok!==bookTok){t.dispose();return}thumbs[k]=t;reapply(k)});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANISO}
   innerFtex=innerFrom(null);
   const fi=new Image();fi.onload=()=>{if(tok!==bookTok)return;innerFtex=innerFrom(fi);applyTex(leaves[0])};fi.src=U(BK,DIRS[1],'flap');
   buildMeshes();applyBinding();
@@ -1209,7 +1327,7 @@ function loadBook(id,keep){
 let hashGuard=false;
 function setHash(h){hashGuard=true;location.hash=h;setTimeout(()=>hashGuard=false,0)}
 function showShelf(){
-  setView3d(false,true);setPanel(false);
+  if(EDIT)endEdit();setView3d(false,true);setPanel(false);
   closeAll();hideHint();document.body.classList.add('shelf');$('shelf').classList.add('open');
   document.querySelectorAll('.slot').forEach(b=>b.classList.remove('pick'));
 }
@@ -1240,7 +1358,7 @@ function hydrate(rec,into){
   for(const k in rec.pages){files.p[k]=URL.createObjectURL(rec.pages[k].p);files.t[k]=URL.createObjectURL(rec.pages[k].t)}
   const paper=[rec.coverPaper,rec.innerPaper].filter(Boolean).join(' · ');
   const b={id:rec.id,tag:rec.name,short:rec.name,name:'내 시안',ed:rec.updated&&rec.updated!==rec.created?`${fmtD(rec.updated)} 수정`:`${fmtD(rec.created)} 추가`,
-    first:3,last:2+rec.inner,spec:paper||`PDF ${rec.src}`,memo:rec.memo||'',bind:rec.bind||'',hasPdf:!!rec.pdf,ready:true,files,user:true,created:rec.created,updated:rec.updated||rec.created};
+    first:3,last:2+rec.inner,spec:paper||`PDF ${rec.src}`,nmap:Object.fromEntries(Object.entries(rec.pages).filter(([k,v])=>v&&v.n).map(([k,v])=>[k,v.n])),memo:rec.memo||'',bind:rec.bind||'',hasPdf:!!rec.pdf,ready:true,files,user:true,created:rec.created,updated:rec.updated||rec.created};
   return into?Object.assign(into,b):b;
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -1283,7 +1401,7 @@ track.onclick=e=>{
   if(act==='add'){$('pdfIn').click();return}
   const sl=a.closest('.slot'),id=sl&&sl.dataset.id,b=BOOKS.find(x=>x.id===id);if(!b)return;
   if(act==='open'){snd.unlock();sl.classList.add('pick');setTimeout(()=>openBook(id,false),360)}
-  else if(act==='edit')openEditor(id);
+  else if(act==='edit'){openBook(id,false);setTimeout(startEdit,450)}
   else if(act==='dup')duplicate(b,!b.user);
   else if(act==='pdf')downloadPdf(id);
   else if(act==='del'){
@@ -1355,7 +1473,7 @@ async function pdfToBook(file,onp){
   let done=0;
   for(const [k,p] of list){onp&&onp(++done,list.length);
     if(k==='flap'&&!p)continue;
-    out.pages[k]=await pair(p?await renderPdfPage(p,k==='flap'?Math.round(BIG*p.w/med):BIG):whiteC());
+    out.pages[k]=await pair(p?await renderPdfPage(p,k==='flap'?Math.round(BIG*p.w/med):BIG):whiteC());if(p)out.pages[k].n=p.n;
   }
   if(!out.pages.back)out.pages.back=await pair(whiteC());
   if(!out.pages.flap)out.pages.flap=await pair(Object.assign(whiteC(8,12),{}));
@@ -1385,118 +1503,214 @@ async function duplicate(b,thenEdit){
     const keys=['cover','back','flap'];for(let n=b.first;n<=b.last;n++)keys.push(pad(n));
     const pages={};
     let src=null;if(b.user){src=await DB.get(b.id)}
+    let opdf=null;if(!src&&b.pdf){try{opdf=await (await fetch(b.pdf)).blob()}catch(e){}}
     for(const k of keys){
       if(src){pages[k]=src.pages[k];continue}
-      const [p,t]=await Promise.all([fetch(U(b,'p',k)).then(r=>r.blob()),fetch(U(b,'t',k)).then(r=>r.blob())]);pages[k]={p,t};
+      const [p,t]=await Promise.all([fetch(U(b,'p',k)).then(r=>r.blob()),fetch(U(b,'t',k)).then(r=>r.blob())]);pages[k]={p,t};const pn=pdfPage(b,k);if(pn)pages[k].n=pn;
     }
     const now=Date.now(),rec={id:'u'+now.toString(36),name:`${b.tag} 사본`,memo:src?src.memo||'':'',coverPaper:src?src.coverPaper||'':b.user?'':'블루펄 200g',innerPaper:src?src.innerPaper||'':b.user?'':'미색 100g',bind:src?src.bind||'':'',
-      created:now,updated:now,src:src?src.src:'원본',inner:b.last-b.first+1,pages,pdf:src?src.pdf:null,pdfName:src?src.pdfName:null};
+      created:now,updated:now,src:src?src.src:'원본',inner:b.last-b.first+1,pages,pdf:src?src.pdf:opdf,pdfName:src?src.pdfName:b.tag};
     await DB.put(rec);const nb=hydrate(rec);BOOKS.push(nb);renderShelf();storageNote();
     toast(thenEdit?'원본은 그대로 두고 사본을 만들었습니다 · 사본을 편집합니다':`‘${nb.tag}’을(를) 만들었습니다`,3000);
-    if(thenEdit)openEditor(nb.id);
+    if(thenEdit){openBook(nb.id,false);setTimeout(startEdit,450)}
     return nb;
   }catch(err){console.error(err);toast('복제하지 못했습니다')}
 }
-/* ---------- editor ---------- */
-let ED=null;
-const urls=[];const ou=b=>{const u=URL.createObjectURL(b);urls.push(u);return u};
-function bindSelect(){$('fBind').innerHTML=`<option value="">마지막에 고른 제본 사용</option>`+BGROUPS.map(([g,t])=>`<optgroup label="${t}">${BINDS.filter(b=>b.g===g).map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</optgroup>`).join('')}
-bindSelect();
-async function openEditor(id,hl){
-  const b=BOOKS.find(x=>x.id===id);if(!b)return;
-  if(!b.user){const nb=await duplicate(b,false);if(nb)return openEditor(nb.id,hl);return}
-  const r=await DB.get(id);if(!r)return toast('이 시안을 불러오지 못했습니다');
-  const inner=[];for(let n=3;n<3+r.inner;n++){const pg=r.pages[pad(n)];if(pg)inner.push({...pg,u:ou(pg.t)})}
-  ED={id,rec:r,cover:{...r.pages.cover,u:ou(r.pages.cover.t)},back:{...r.pages.back,u:ou(r.pages.back.t)},flap:{...r.pages.flap,u:ou(r.pages.flap.t)},inner,dirty:false,hl:hl||[]};
-  /* drop the auto-added blank page at the end so it is not edited as content */
-  $('edName').textContent=r.name;$('fName').value=r.name;$('fMemo').value=r.memo||'';$('fCover').value=r.coverPaper||'';$('fInner').value=r.innerPaper||'';$('fBind').value=r.bind||'';
-  setDirty(false);drawPages();open('ovEdit');
-  const h=$('edPages').querySelector('.hl');if(h)setTimeout(()=>h.scrollIntoView({block:'center',behavior:'smooth'}),120);
+/* ---------- in-place editing: the open spread is the editor ---------- */
+var EDIT=null;
+const SICON={
+  rep:'<svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M18 3.5v4h-4M6 20.5v-4h4"/></svg>',
+  add:'<svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="11" height="15" rx="1.2"/><path d="M19 14v7M15.5 17.5h7"/></svg>',
+  mvL:'<svg viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h16"/></svg>',
+  mvR:'<svg viewBox="0 0 24 24"><path d="m14 6 6 6-6 6M20 12H4"/></svg>',
+  rm:'<svg viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4h5v2.5M6.5 6.5l.9 13.5h9.2l.9-13.5"/></svg>',
+  file:'<svg viewBox="0 0 24 24"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M12 11v6M9 14h6"/></svg>',
+  blank:'<svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="1.2"/></svg>',
+  back:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'};
+const pageName=k=>k==='cover'?'앞표지':k==='back'?'뒤표지':k==='innerF'?'책날개':k==='innerB'?'뒤표지 안쪽':`${+k}쪽`;
+const innerIdx=k=>/^\d/.test(k)?+k-3:-1;
+async function startEdit(){
+  if(!BK)return;
+  if(view3d)setView3d(false);setPanel(false);closeAll();
+  if(!BK.user){EDIT={protect:true};}
+  else{const r=await DB.get(BK.id);if(!r)return toast('이 시안을 불러오지 못했습니다');EDIT={rec:r,undo:[],sel:EDIT&&EDIT.sel||'R',mode:'main'}}
+  document.body.classList.add('editing');$('bEdit').setAttribute('aria-pressed',true);$('edSheet').hidden=false;
+  fillInfo();drawSheet();
 }
-function setDirty(v){if(ED)ED.dirty=v;$('edDirty').classList.toggle('on',v);$('edCancel').textContent='취소';$('edCancel').classList.remove('ask')}
-['fName','fMemo','fCover','fInner','fBind'].forEach(i=>$(i).addEventListener('input',()=>setDirty(true)));
-const OPS={
-  rep:'<svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 8.6-3.5M13 8a5 5 0 0 1-8.6 3.5"/><path d="M12 2v2.6H9.4M4 14v-2.6h2.6"/></svg>',
-  l:'<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>',r:'<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>',
-  ins:'<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>',rm:'<svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>'};
-function drawPages(){
-  const n=ED.inner.length,odd=n%2;
-  const fixed=[['cover','앞표지'],['flap','책날개'],['back','뒤표지']].map(([k,l])=>`<div class="etile ${k==='flap'?'flapt':''} ${ED.hl.includes(k)?'hl':''}" data-k="${k}"><span class="im"><img src="${ED[k].u}" alt=""></span><span class="lbl">${l}</span><span class="ops"><button data-op="rep" title="이 쪽 교체">${OPS.rep}</button></span></div>`).join('');
-  const tiles=ED.inner.map((p,i)=>`<div class="etile ${ED.hl.includes(pad(3+i))?'hl':''} ${p.fresh?'new':''}" draggable="true" data-i="${i}"><span class="grip" title="끌어서 순서 바꾸기"><svg viewBox="0 0 12 12"><circle cx="4" cy="3" r="1"/><circle cx="8" cy="3" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9" r="1"/><circle cx="8" cy="9" r="1"/></svg></span><span class="im"><img src="${p.u}" alt="" loading="lazy"></span><span class="lbl">${3+i}<small>${(i%2)?'왼쪽':'오른쪽'}</small></span><span class="ops"><button data-op="l" title="앞으로" ${i?'':'disabled'}>${OPS.l}</button><button data-op="rep" title="이 쪽 교체">${OPS.rep}</button><button data-op="ins" title="뒤에 빈 쪽 넣기">${OPS.ins}</button><button data-op="r" title="뒤로" ${i<n-1?'':'disabled'}>${OPS.r}</button><button class="rm" data-op="rm" title="이 쪽 삭제">${OPS.rm}</button></span></div>`).join('')+
-    (odd?`<div class="etile pad"><span class="im"></span><span class="lbl">${3+n}<small>저장 시 빈 쪽</small></span></div>`:'');
-  ED.inner.forEach(p=>p.fresh=false);
-  $('edPages').innerHTML=`<section class="egrp"><p><b>표지</b><span>교체만 할 수 있습니다</span></p><div class="etiles">${fixed}</div></section><section class="egrp"><p><b>내지 ${n}쪽</b><span>끌어서 순서 변경 · 3쪽은 표지를 넘긴 첫 오른쪽 면</span></p><div class="etiles" id="edInner">${tiles}</div></section>`;
-  $('edStat').textContent=`내지 ${n}쪽 · 펼침면 ${Math.ceil(n/2)+1}개${odd?' · 홀수라 저장할 때 끝에 빈 쪽 1장이 붙습니다':''}`;
+function endEdit(){
+  EDIT=null;document.body.classList.remove('editing');$('bEdit').setAttribute('aria-pressed',false);$('edSheet').hidden=true;$('esInfo').hidden=true;$('esInfoBtn').setAttribute('aria-expanded',false);markSel();
 }
-let edTarget=null;
-$('edPages').onclick=e=>{
-  const bt=e.target.closest('[data-op]');if(!bt||bt.disabled)return;
-  const t=bt.closest('.etile'),op=bt.dataset.op,k=t.dataset.k,i=t.dataset.i!=null?+t.dataset.i:null;
-  if(op==='rep'){edTarget={type:'rep',k,i};$('edFile').accept=k==='flap'||k?'application/pdf,.pdf,image/*':'application/pdf,.pdf,image/*';$('edFile').click();return}
-  if(op==='l'||op==='r'){const j=i+(op==='l'?-1:1);[ED.inner[i],ED.inner[j]]=[ED.inner[j],ED.inner[i]];ED.inner[j].fresh=true}
-  if(op==='rm'){ED.inner.splice(i,1)}
-  if(op==='ins'){insertBlank(i+1);return}
-  setDirty(true);drawPages();
+$('bEdit').onclick=()=>EDIT?endEdit():startEdit();
+$('esDone').onclick=endEdit;
+function sides(){const c=cur(),s=spread(c);return s.length===1?[{side:c===0?'R':'L',k:s[0]}]:[{side:'L',k:s[0]},{side:'R',k:s[1]}]}
+function drawSheet(){
+  if(!EDIT||!BK)return;
+  $('esName').textContent=BK.tag;
+  if(EDIT.protect){
+    $('esBody').innerHTML=`<div class="protect"><div><b>원본 시안은 직접 바꿀 수 없습니다</b><span>사본을 만들면 지금 이 쪽에서 바로 편집을 이어갈 수 있습니다</span></div><button class="bigbtn pri" id="esCopy">${SICON.file}사본 만들고 편집</button></div>`;
+    $('esCopy').onclick=async()=>{const c=cur();const nb=await duplicate(BK,false);if(!nb)return;EDIT=null;loadBook(nb.id,false,false,c);setHash(nb.id);syncVersionUI();ui();startEdit()};
+    $('esUndo').disabled=true;$('esInfoBtn').disabled=true;markSel();return;
+  }
+  $('esInfoBtn').disabled=false;$('esUndo').disabled=!EDIT.undo.length;
+  const sd=sides();if(!sd.some(s=>s.side===EDIT.sel))EDIT.sel=sd[sd.length-1].side;
+  const cur_=sd.find(s=>s.side===EDIT.sel),k=cur_.k,c=cur();
+  const thumb=k=>k==='innerB'?`<i class="ep"></i>`:`<img src="${U(BK,'t',k==='innerF'?'flap':k)}" alt="">`;
+  const sel=sd.map(s=>`<button class="pgsel" data-side="${s.side}" aria-pressed="${s.side===EDIT.sel}"><span class="pt ${s.k==='innerF'?'flap':''}">${thumb(s.k)}</span><span class="pl2"><small>${sd.length>1?(s.side==='L'?'왼쪽 쪽':'오른쪽 쪽'):'지금 보이는 면'}</small><b>${pageName(s.k)}</b></span></button>`).join('');
+  let acts='';
+  if(EDIT.mode==='add'){
+    acts=`<p class="ask">${pageName(k)} 뒤에 무엇을 넣을까요?</p><div class="acts3"><button class="bigbtn" data-op="addFile">${SICON.file}PDF·이미지에서</button><button class="bigbtn" data-op="addBlank">${SICON.blank}빈 쪽</button><button class="bigbtn ghost" data-op="cancel">${SICON.back}취소</button></div>`;
+  }else if(/^\d/.test(k)){
+    const j=innerIdx(k),last=EDIT.rec.inner-1;
+    acts=`<div class="acts5"><button class="bigbtn" data-op="rep">${SICON.rep}바꾸기</button><button class="bigbtn" data-op="add">${SICON.add}뒤에 쪽 넣기</button><button class="bigbtn" data-op="mvL" ${j>0?'':'disabled'}>${SICON.mvL}앞으로</button><button class="bigbtn" data-op="mvR" ${j<last?'':'disabled'}>${SICON.mvR}뒤로</button><button class="bigbtn warn" data-op="rm">${SICON.rm}빼기</button></div>`;
+  }else if(k==='innerB'){
+    acts=`<p class="ask">뒤표지 안쪽 면지는 비워 둡니다 · 옆 쪽을 고르세요</p>`;
+  }else{
+    acts=`<div class="acts1"><button class="bigbtn" data-op="${k==='innerF'?'repFlap':'rep'}">${SICON.rep}${k==='innerF'?'책날개 바꾸기':pageName(k)+' 바꾸기'}</button></div>`;
+  }
+  $('esBody').innerHTML=`<div class="pgrow"><button class="nav" id="esPrev" aria-label="이전 펼침면" ${c>0?'':'disabled'}>${SICON.back}</button><div class="pgs">${sel}</div><button class="nav r" id="esNext" aria-label="다음 펼침면" ${c<L?'':'disabled'}>${SICON.back}</button></div>${acts}`;
+  $('esPrev').onclick=()=>{EDIT.mode='main';snd.unlock();stepBack()};$('esNext').onclick=()=>{EDIT.mode='main';snd.unlock();stepFwd()};
+  markSel();
+}
+$('esBody').onclick=e=>{
+  const s=e.target.closest('.pgsel');if(s){EDIT.sel=s.dataset.side;EDIT.mode='main';drawSheet();return}
+  const b=e.target.closest('[data-op]');if(!b||b.disabled||!EDIT||EDIT.protect)return;
+  const op=b.dataset.op,k=sides().find(x=>x.side===EDIT.sel).k,j=innerIdx(k);
+  if(op==='add'){EDIT.mode='add';drawSheet();return}
+  if(op==='cancel'){EDIT.mode='main';drawSheet();return}
+  if(op==='rep'||op==='repFlap'||op==='addFile'){pickFile(op==='addFile'?'add':'rep',op==='repFlap'?'flap':k,j);return}
+  EDIT.mode='main';
+  if(op==='addBlank')mutate(async r=>{const a=innerList(r),pg=await pair(whiteC());a.splice(j+1,0,pg);setInner(r,a)},j+1,'빈 쪽을 넣었습니다');
+  if(op==='mvL'||op==='mvR'){const t=j+(op==='mvL'?-1:1);mutate(r=>{const a=innerList(r);[a[j],a[t]]=[a[t],a[j]];setInner(r,a)},t,`${pageName(k)}을(를) ${+k+(op==='mvL'?-1:1)}쪽 자리로 옮겼습니다`)}
+  if(op==='rm')mutate(r=>{const a=innerList(r);a.splice(j,1);setInner(r,a)},Math.max(0,Math.min(j,EDIT.rec.inner-2)),`${pageName(k)}을(를) 뺐습니다 · 되돌리기로 복구할 수 있습니다`);
 };
-async function insertBlank(at){const pg=await pair(whiteC());ED.inner.splice(at,0,{...pg,u:ou(pg.t),fresh:true});setDirty(true);drawPages()}
-$('edAddBlank').onclick=()=>insertBlank(ED.inner.length);
-$('edAddFile').onclick=()=>{edTarget={type:'add'};$('edFile').accept='application/pdf,.pdf,image/*';$('edFile').multiple=true;$('edFile').click()};
-$('edReplaceAll').onclick=()=>{edTarget={type:'all'};$('edFile').accept='application/pdf,.pdf';$('edFile').multiple=false;$('edFile').click()};
-function busy(on,t){const b=$('edBusy');b.classList.toggle('on',on);if(t)b.querySelector('span').textContent=t;if(!on)b.querySelector('u').style.width='0'}
-const prog=(d,n,t)=>{busy(true,`${t} ${d}/${n}`);$('edBusy').querySelector('u').style.width=(d/n*100)+'%'};
-$('edFile').onchange=async e=>{
-  const files=[...e.target.files];e.target.value='';$('edFile').multiple=false;if(!files.length||!ED||!edTarget)return;
-  const tg=edTarget;edTarget=null;
+function pickFile(mode,k,j){const f=$('esFile');f.accept='application/pdf,.pdf,image/*';f.multiple=mode==='add';f.onchange=async()=>{const fs=[...f.files];f.value='';if(!fs.length)return;
   try{
-    if(tg.type==='all'){
-      const bk=await pdfToBook(files[0],(d,n)=>prog(d,n,'새 PDF로 만드는 중'));
-      for(const k of ['cover','back','flap'])ED[k]={...bk.pages[k],u:ou(bk.pages[k].t)};
-      ED.inner=[];for(let n=3;n<3+bk.inner;n++)ED.inner.push({...bk.pages[pad(n)],u:ou(bk.pages[pad(n)].t),fresh:true});
-      ED.newPdf=files[0];ED.newSrc=bk.src;
-    }else if(tg.type==='rep'){
-      const cs=await fileCanvases(files[0],tg.k==='flap',(d,n)=>prog(d,n,'불러오는 중'));
-      const pg=await pair(cs[0]);
-      if(tg.k)ED[tg.k]={...pg,u:ou(pg.t)};else ED.inner[tg.i]={...pg,u:ou(pg.t),fresh:true};
-      if(cs.length>1)toast('PDF의 첫 쪽으로 교체했습니다');
-    }else{
-      let added=0;
-      for(const f of files){const cs=await fileCanvases(f,false,(d,n)=>prog(d,n,'쪽을 더하는 중'));for(const c of cs){const pg=await pair(c);ED.inner.push({...pg,u:ou(pg.t),fresh:true});added++}}
-      toast(`${added}쪽을 끝에 더했습니다 · 끌어서 자리를 옮기세요`,3000);
-    }
-    setDirty(true);drawPages();
+    setBusy(true);
+    if(mode==='rep'){const cs=await fileCanvases(fs[0],k==='flap');const pg=await pair(cs[0]);await mutate(r=>{r.pages[k]=pg},j>=0?j:null,`${pageName(k==='flap'?'innerF':k)}을(를) 바꿨습니다${cs.length>1?' · PDF 첫 쪽 사용':''}`)}
+    else{const pgs=[];for(const file of fs)for(const c of await fileCanvases(file,false))pgs.push(await pair(c));
+      EDIT.mode='main';await mutate(r=>{const a=innerList(r);a.splice(j+1,0,...pgs);setInner(r,a)},j+1,`${pgs.length}쪽을 넣었습니다`)}
   }catch(err){console.error(err);toast('이 파일을 읽지 못했습니다')}
-  busy(false);
-};
-/* drag to reorder inner pages */
-let dragI=null;
-$('edPages').addEventListener('dragstart',e=>{const t=e.target.closest('.etile[draggable]');if(!t)return;dragI=+t.dataset.i;t.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragI))}catch(err){}});
-$('edPages').addEventListener('dragend',()=>{dragI=null;document.querySelectorAll('.etile').forEach(t=>t.classList.remove('dragging','over-l','over-r'))});
-$('edPages').addEventListener('dragover',e=>{if(dragI==null)return;const t=e.target.closest('.etile[draggable]');if(!t)return;e.preventDefault();
-  const r=t.getBoundingClientRect(),after=e.clientX>r.left+r.width/2;document.querySelectorAll('.etile').forEach(x=>x.classList.remove('over-l','over-r'));t.classList.add(after?'over-r':'over-l')});
-$('edPages').addEventListener('drop',e=>{if(dragI==null)return;const t=e.target.closest('.etile[draggable]');if(!t)return;e.preventDefault();e.stopPropagation();
-  const r=t.getBoundingClientRect();let to=+t.dataset.i+(e.clientX>r.left+r.width/2?1:0);const [it]=ED.inner.splice(dragI,1);if(to>dragI)to--;ED.inner.splice(to,0,it);it.fresh=true;dragI=null;setDirty(true);drawPages()});
-function closeEditor(){$('ovEdit').classList.remove('open');ED=null;while(urls.length)URL.revokeObjectURL(urls.pop());if(BK&&!document.body.classList.contains('shelf'))canvas.focus()}
-function askCancel(){const c=$('edCancel');if(!ED||!ED.dirty||c.classList.contains('ask'))return closeEditor();c.classList.add('ask');c.textContent='한 번 더 누르면 변경 버리기';clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove('ask');c.textContent='취소'},2600)}
-$('edCancel').onclick=askCancel;
-$('edSave').onclick=async()=>{
-  if(!ED)return;busy(true,'저장하는 중');
-  try{
-    const r=ED.rec,pages={cover:{p:ED.cover.p,t:ED.cover.t},back:{p:ED.back.p,t:ED.back.t},flap:{p:ED.flap.p,t:ED.flap.t}};
-    const inner=ED.inner.map(x=>({p:x.p,t:x.t}));if(inner.length%2||!inner.length){inner.push(await pair(whiteC()));if(inner.length%2)inner.push(await pair(whiteC()))}
-    inner.forEach((pg,i)=>pages[pad(3+i)]=pg);
-    Object.assign(r,{name:$('fName').value.trim()||r.name,memo:$('fMemo').value.trim(),coverPaper:$('fCover').value.trim(),innerPaper:$('fInner').value.trim(),bind:$('fBind').value,pages,inner:inner.length,updated:Date.now()});
-    if(ED.newPdf){r.pdf=ED.newPdf;r.pdfName=ED.newPdf.name.replace(/\.pdf$/i,'');r.src=ED.newSrc}
-    await DB.put(r);
-    const b=BOOKS.find(x=>x.id===r.id);hydrate(r,b);
-    const reading=BK===b&&!document.body.classList.contains('shelf');
-    closeEditor();renderShelf();storageNote();
-    if(reading){if(b.bind)setBinding(b.bind);loadBook(b.id,true);syncVersionUI()}
-    toast('저장했습니다');
-  }catch(err){console.error(err);toast('저장하지 못했습니다')}
-  busy(false);
-};
-/* edit from inside the reader */
-$('bEdit').onclick=()=>{if(!BK)return;const ks=spread().map(k=>k==='innerF'?'cover':k==='innerB'?'back':imgKey(k));openEditor(BK.id,ks)};
+  setBusy(false)};f.click()}
+function setBusy(on){$('edSheet').classList.toggle('busy',on)}
+function innerList(r){const a=[];for(let n=3;n<3+r.inner;n++)if(r.pages[pad(n)])a.push(r.pages[pad(n)]);return a}
+let padPg=null;
+function setInner(r,a){
+  while(a.length&&a[a.length-1].pad)a.pop();
+  if(a.length%2)a.push(padPg);
+  for(const k of Object.keys(r.pages))if(/^\d/.test(k))delete r.pages[k];
+  a.forEach((pg,i)=>r.pages[pad(3+i)]=pg);r.inner=a.length;
+}
+/* apply a change, save it, and rebuild the book on the spread that shows the changed page */
+async function mutate(fn,focusJ,msg){
+  const r=EDIT.rec;
+  if(!padPg)padPg={...(await pair(whiteC())),pad:true};
+  EDIT.undo.push({pages:{...r.pages},inner:r.inner});if(EDIT.undo.length>30)EDIT.undo.shift();
+  await fn(r);r.updated=Date.now();
+  await saveRec(r,focusJ);
+  if(msg)toast(msg);
+}
+async function saveRec(r,focusJ){
+  try{await DB.put(r)}catch(e){toast('저장하지 못했습니다');return}
+  hydrate(r,BK);
+  let c=cur();
+  if(focusJ!=null&&focusJ>=0){const li=Math.floor(focusJ/2)+1;if(focusJ%2===0){c=li;EDIT.sel='R'}else{c=li+1;EDIT.sel='L'}}
+  c=Math.min(c,r.inner/2+1);
+  loadBook(BK.id,true,true,c);syncVersionUI();ui();drawSheet();
+  const s=$('esSave');s.textContent='저장됨';s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),1600);
+}
+$('esUndo').onclick=async()=>{if(!EDIT||!EDIT.undo.length)return;const r=EDIT.rec,u=EDIT.undo.pop();r.pages=u.pages;r.inner=u.inner;r.updated=Date.now();await saveRec(r,null);toast('되돌렸습니다')};
+/* the selected page glows softly on the book itself */
+let selMesh=null;
+function markSel(){
+  if(selMesh){selMesh.material.emissive.setHex(0);selMesh.material.emissiveIntensity=1;selMesh=null}
+  if(!EDIT||EDIT.protect||!leaves.length)return;
+  const c=cur();selMesh=EDIT.sel==='L'?(leaves[c-1]&&leaves[c-1].bm):(leaves[c]&&leaves[c].fm);
+  if(selMesh&&selMesh.material.emissive)selMesh.material.emissive.setHex(0x2f6bff);else selMesh=null;
+}
+function pulseSel(t){if(selMesh)selMesh.material.emissiveIntensity=.045+.035*Math.sin(t*.004)}
+/* title, memo, paper and default binding */
+function fillInfo(){
+  const r=EDIT&&EDIT.rec;if(!r)return;
+  $('iName').value=r.name||'';$('iMemo').value=r.memo||'';$('iCover').value=r.coverPaper||'';$('iInner').value=r.innerPaper||'';
+  $('iBind').innerHTML=`<option value="">마지막에 고른 제본</option>`+BGROUPS.map(([g,t])=>`<optgroup label="${t}">${BINDS.filter(b=>b.g===g).map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</optgroup>`).join('');$('iBind').value=r.bind||'';
+}
+$('esInfoBtn').onclick=()=>{const h=$('esInfo').hidden;$('esInfo').hidden=!h;$('esInfoBtn').setAttribute('aria-expanded',h)};
+let infoT=0;
+for(const id of ['iName','iMemo','iCover','iInner','iBind'])$(id).addEventListener('input',()=>{clearTimeout(infoT);infoT=setTimeout(async()=>{
+  const r=EDIT&&EDIT.rec;if(!r)return;
+  Object.assign(r,{name:$('iName').value.trim()||r.name,memo:$('iMemo').value.trim(),coverPaper:$('iCover').value.trim(),innerPaper:$('iInner').value.trim(),bind:$('iBind').value,updated:Date.now()});
+  try{await DB.put(r)}catch(e){}
+  BK.tag=BK.short=r.name;BK.memo=r.memo;BK.bind=r.bind;BK.spec=[r.coverPaper,r.innerPaper].filter(Boolean).join(' · ')||BK.spec;
+  if(id==='iBind'&&r.bind)setBinding(r.bind);
+  ui();drawSheet();const s=$('esSave');s.textContent='저장됨';s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),1600);
+},450)});
+
+/* ---------- zoom: pages drawn from the PDF itself, re-rendered sharp at every zoom ---------- */
+const pdfDocs={};
+async function ensurePdfjs(){if(!pdfjs){pdfjs=await import('./lib/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./lib/pdfjs/pdf.worker.min.mjs',location.href).href}}
+async function bookDoc(b){
+  if(pdfDocs[b.id])return pdfDocs[b.id];
+  let data=null;
+  if(b.user){const r=await DB.get(b.id);if(r&&r.pdf)data=await r.pdf.arrayBuffer()}
+  else if(b.pdf){data=await (await fetch(b.pdf)).arrayBuffer()}
+  if(!data)return null;
+  await ensurePdfjs();
+  return pdfDocs[b.id]=pdfjs.getDocument({data,cMapUrl:'./lib/pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'./lib/pdfjs/standard_fonts/'}).promise;
+}
+const pdfPage=(b,k)=>b.user?(b.nmap&&b.nmap[k])||null:(k==='cover'?1:k==='back'?36:k==='flap'?37:/^\d/.test(k)?+k:null);
+let ZM={z:1,cells:[],tasks:[],t:0};
+function openZoom(){
+  const ks=visibleKeys().map(k=>k==='innerF'?'flap':k);
+  ZM={z:1,cells:[],tasks:[],t:0,book:BK};
+  $('zm').innerHTML=`<div class="pp" id="zpp">${ks.map(k=>`<div class="zc ${k==='flap'?'flap':''} ${k==='innerB'?'ep':''}" data-k="${k}">${k==='innerB'?'':`<img src="${U(BK,'z',k)}" alt="${pageName(k)}"><canvas></canvas>`}</div>`).join('')}</div>`;
+  $('ztl').textContent=`${BK.tag} — `+visibleKeys().map(pageName).join(' · ');
+  $('zq').textContent='이미지';$('zq').className='zq';
+  open('ovZoom');layoutZoom();renderZoom(true);
+}
+function layoutZoom(){
+  const z=$('zm'),pp=$('zpp');if(!pp)return;
+  const cells=[...pp.children],ar=cells.reduce((a,c)=>a+(c.classList.contains('flap')?70:148)/210,0);
+  const fitH=Math.min(z.clientHeight-48,(z.clientWidth-32)/ar),h=fitH*ZM.z;
+  for(const c of cells){c.style.height=h+'px';c.style.width=h*(c.classList.contains('flap')?70:148)/210+'px'}
+  $('zpct').textContent=Math.round(ZM.z*100)+'%';$('zOut').disabled=ZM.z<=1;$('zIn').disabled=ZM.z>=6;
+}
+async function renderZoom(first){
+  const b=ZM.book,tok=++ZM.t;
+  for(const t of ZM.tasks)try{t.cancel()}catch(e){};ZM.tasks=[];
+  let doc;try{doc=await bookDoc(b)}catch(e){doc=null}
+  if(tok!==ZM.t||!$('ovZoom').classList.contains('open'))return;
+  let any=false;
+  for(const c of $('zpp').children){
+    const k=c.dataset.k,n=doc&&pdfPage(b,k),cv=c.querySelector('canvas');if(!n||!cv)continue;
+    try{
+      const pg=await (await doc).getPage(n),v1=pg.getViewport({scale:1}),dpr=Math.min(3,devicePixelRatio||1);
+      const w=Math.min(7000,c.clientWidth*dpr),v=pg.getViewport({scale:w/v1.width});
+      const off=document.createElement('canvas');off.width=Math.round(v.width);off.height=Math.round(v.height);
+      const task=pg.render({canvasContext:off.getContext('2d'),viewport:v});ZM.tasks.push(task);await task.promise;
+      if(tok!==ZM.t)return;
+      cv.width=off.width;cv.height=off.height;cv.getContext('2d').drawImage(off,0,0);cv.classList.add('on');any=true;
+    }catch(e){if(e&&e.name==='RenderingCancelledException')return}
+  }
+  if(any){$('zq').textContent='원본 PDF · 선명하게';$('zq').className='zq on'}
+}
+let zDeb=0;
+function setZoom(nz,cx,cy){
+  const z=$('zm');nz=Math.max(1,Math.min(6,nz));if(Math.abs(nz-ZM.z)<.001)return;
+  const r=z.getBoundingClientRect(),px=(cx??r.left+r.width/2)-r.left,py=(cy??r.top+r.height/2)-r.top;
+  const fx=(z.scrollLeft+px)/Math.max(1,z.scrollWidth),fy=(z.scrollTop+py)/Math.max(1,z.scrollHeight);
+  ZM.z=nz;layoutZoom();z.scrollLeft=fx*z.scrollWidth-px;z.scrollTop=fy*z.scrollHeight-py;
+  clearTimeout(zDeb);zDeb=setTimeout(()=>renderZoom(false),220);
+}
+$('zIn').onclick=()=>setZoom(ZM.z*1.5);$('zOut').onclick=()=>setZoom(ZM.z/1.5);$('zFit').onclick=()=>setZoom(1);
+let zTap=0;
+$('zm').addEventListener('click',e=>{if(e.target.closest('.zbar'))return;setZoom(ZM.z>1.05?1:2.6,e.clientX,e.clientY)});
+$('zm').addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(ZM.z*Math.exp(-e.deltaY*.01),e.clientX,e.clientY)},{passive:false});
+const zp=new Map();let pinch=null;
+$('zm').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;zp.set(e.pointerId,e);if(zp.size===2){const [a,b]=[...zp.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:ZM.z}}});
+$('zm').addEventListener('pointermove',e=>{if(!zp.has(e.pointerId))return;zp.set(e.pointerId,e);if(pinch&&zp.size===2){const [a,b]=[...zp.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);setZoom(pinch.z*d/pinch.d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)}});
+for(const ev of ['pointerup','pointercancel'])$('zm').addEventListener(ev,e=>{zp.delete(e.pointerId);if(zp.size<2)pinch=null});
+addEventListener('resize',()=>{if($('ovZoom').classList.contains('open')){layoutZoom();clearTimeout(zDeb);zDeb=setTimeout(()=>renderZoom(false),300)}});
+
 /* switch versions on the same spread: horizontal trackpad swipe, header label, or V key */
 let slideT=0,slideX=0,switching=false;
 const readyB=()=>BOOKS.filter(b=>b.ready);
