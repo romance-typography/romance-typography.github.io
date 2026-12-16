@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Romance of Typography — 김태형</title>
-<meta name="description" content="김태형 A5 제본 작업 Romance of Typography를 실제 책처럼 넘겨보는 3D 뷰어">
+<meta name="description" content="Romance of Typography — 김태형 A5 bound book portfolio">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light;--ink:#111;--sub:#6b6b6b;--line:#e6e6e6;--bg:#fff;--soft:#f6f6f6}
@@ -51,7 +51,7 @@ body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
   <div class="mark"><button class="back" id="bShelf" aria-label="라이브러리로 돌아가기"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span>라이브러리</span></button><b>Romance of Typography</b><button id="edLabel" title="다른 버전 보기">Version 1</button><span class="vdots" id="vdots" aria-hidden="true"></span></div>
   <nav class="tools">
     <button class="tb" id="bEdit" data-tip="페이지 편집" aria-label="이 시안 페이지 편집"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span class="lb">편집</span></button>
-    <button class="tb" id="bBind" data-tip="제본 형태" aria-label="제본 형태 설정" aria-pressed="false" aria-controls="bindPanel"><svg viewBox="0 0 24 24"><path d="M6 3.5h11.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H6"/><path d="M6 3.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2"/><path d="M6 6.5v1M6 11.5v1M6 16.5v1"/></svg><span class="lb">제본</span></button>
+    <button class="tb" id="bBind" data-tip="제본 · 종이" aria-label="제본과 종이 설정" aria-pressed="false" aria-controls="bindPanel"><svg viewBox="0 0 24 24"><path d="M6 3.5h11.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H6"/><path d="M6 3.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2"/><path d="M6 6.5v1M6 11.5v1M6 16.5v1"/></svg><span class="lb">제본·종이</span></button>
     <i class="sep"></i>
     <button class="tb" id="b3d" data-tip="360° 돌려 보기" aria-label="360도 돌려 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V21"/></svg><span class="lb">360°</span></button>
     
@@ -80,7 +80,7 @@ body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
 #vtoast{position:fixed;left:50%;top:84px;z-index:6;translate:-50% -6px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,translate .3s}
 #vtoast.on{opacity:1;translate:-50% 0}
 #vtoast span{font-weight:400;color:var(--sub);margin-left:6px}
-.panel{position:fixed;top:60px;right:0;bottom:0;z-index:8;width:min(320px,88vw);display:grid;grid-template-rows:auto minmax(0,1fr);background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.06);transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+.panel{position:fixed;top:60px;right:0;bottom:0;z-index:8;width:min(320px,88vw);display:grid;grid-template-rows:auto auto minmax(0,1fr);background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.06);transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.7,.2,1);visibility:hidden}
 body.pnlon .panel{transform:none;visibility:visible}
 .pnh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:20px 18px 14px;border-bottom:1px solid var(--line)}
 .pnh b{font-size:16px;font-weight:650;letter-spacing:-.02em}.pnh p{margin:3px 0 0;font-size:12px;color:var(--sub)}
@@ -142,9 +142,11 @@ canvas#gl.pan{cursor:grab}canvas#gl.panning{cursor:grabbing}
 </footer>
 <div class="hint off" id="hint"><svg viewBox="0 0 30 14"><path d="M6 2 1.5 7 6 12M24 2l4.5 5L24 12M2 7h26"/></svg><span id="hintTxt">트랙패드를 좌우로 밀면 다른 버전으로 넘어갑니다</span></div>
 <div id="vtoast" aria-live="polite"></div>
-<aside class="panel" id="bindPanel" aria-label="제본 형태" aria-hidden="true">
-  <div class="pnh"><div><b>제본 형태</b><p>누르면 바로 바뀝니다 · 지금 <span id="bindNow">무선 제본</span></p></div><button class="x" id="bindClose" aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
+<aside class="panel" id="bindPanel" aria-label="제본과 종이" aria-hidden="true">
+  <div class="pnh"><div><b>제본 · 종이</b><p>누르면 바로 바뀝니다 · <span id="bindNow">무선 제본</span></p></div><button class="x" id="bindClose" aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
+  <div class="ptabs" role="tablist"><button class="ptab" data-t="bind" role="tab" aria-selected="true">제본</button><button class="ptab" data-t="paper" role="tab" aria-selected="false">종이</button></div>
   <div class="opts" id="bindOpts"></div>
+  <div class="opts" id="paperOpts" hidden></div>
 </aside>
 <div class="gizmo" id="gizmo" role="group" aria-label="시점 기즈모">
   <svg id="gz" viewBox="0 0 100 100" aria-hidden="false"></svg>
@@ -184,7 +186,7 @@ canvas#gl.pan{cursor:grab}canvas#gl.panning{cursor:grabbing}
 .sp.cur b{text-decoration:underline 2px;text-underline-offset:4px}
 .zm{overflow:auto;padding:24px 16px 96px;background:var(--soft);touch-action:pan-x pan-y;cursor:zoom-in;text-align:center}
 .zm .pp{display:inline-flex;margin:0 auto;box-shadow:0 2px 6px rgba(0,0,0,.08),0 20px 50px rgba(0,0,0,.12);text-align:left}
-.zc{position:relative;flex:none;background:#fbf3e2;overflow:hidden}
+.zc{position:relative;flex:none;background:var(--paper,#fbf3e2);overflow:hidden}
 .zc.ep{background:#eef0f5}
 .zc img,.zc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .zc canvas{opacity:0;transition:opacity .3s}.zc canvas.on{opacity:1}
@@ -407,7 +409,7 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
 .ask{margin:14px 2px 0;font-size:14px;font-weight:600;color:var(--ink)}
 .protect{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:6px 2px}
 .protect b{display:block;font-size:16px}.protect span{display:block;margin-top:3px;font-size:13px;color:var(--sub)}
-.protect .bigbtn,.acts1 .bigbtn{display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;padding:0 18px}
+.protect .bigbtn{grid-auto-flow:column;min-height:52px;padding:0 18px}
 @media(max-width:620px){
   .sheet{width:100%;bottom:0;border-radius:20px 20px 0 0;padding:12px 12px max(12px,env(safe-area-inset-bottom))}
   .sbtn{padding:0 12px;font-size:13px}.sbtn svg{display:none}
@@ -418,7 +420,17 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
   .protect{grid-template-columns:1fr}
 }
 
-body.editing .toast{bottom:auto;top:72px}
+.sbtn#esSaveBtn.dirtyb{background:#2f6bff;color:#fff}.sbtn#esSaveBtn.dirtyb:hover{background:#1f58e6}
+.ttl .warnst{color:#b26b00;font-weight:600}
+.exitq{display:grid;gap:3px;margin:4px 2px 0}.exitq b{font-size:16px}.exitq span{font-size:13px;color:var(--sub)}
+.ptabs{display:flex;gap:4px;margin:0 12px;padding:4px;border-radius:999px;background:#f3f3f2}
+.ptab{flex:1;height:36px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sub);transition:background .2s,color .2s}
+.ptab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.opts[hidden]{display:none}
+.opt.pap{grid-template-columns:44px minmax(0,1fr) 20px}
+.swc{width:44px;height:44px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.bgh.big{margin-top:8px}.bgh.big b{font-size:14px;letter-spacing:0}
+
 #bload{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:10;display:grid;justify-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s;font-size:12px;color:var(--sub)}
 #bload.on{opacity:1}
 #bload i{display:block;width:120px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}#bload i u{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
@@ -449,14 +461,12 @@ body.editing .toast{bottom:auto;top:72px}
 </section>
 <section class="sheet" id="edSheet" hidden aria-label="페이지 편집">
   <div class="shh">
-    <div class="ttl"><b>편집 중</b><span id="esName"></span><span class="saved" id="esSave">저장됨</span></div>
-    <div class="shb"><button class="sbtn" id="esInfoBtn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg>정보</button><button class="sbtn" id="esUndo" disabled><svg viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H14a5.5 5.5 0 0 1 0 11h-2"/></svg>되돌리기</button><button class="sbtn pri" id="esDone">완료</button></div>
+    <div class="ttl"><b>편집 중</b><span id="esName"></span><span class="saved" id="esSave"></span><span class="warnst" id="esState"></span></div>
+    <div class="shb"><button class="sbtn" id="esInfoBtn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg>정보</button><button class="sbtn" id="esUndo" disabled><svg viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H14a5.5 5.5 0 0 1 0 11h-2"/></svg>되돌리기</button><button class="sbtn" id="esSaveBtn" disabled><svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3V19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4.5v5h7v-5M8 20v-6h8v6"/></svg><span>저장됨</span></button><button class="sbtn pri" id="esDone">완료</button></div>
   </div>
   <div class="esInfo" id="esInfo" hidden>
     <label class="fld wide"><span>제목</span><input id="iName" maxlength="60" autocomplete="off"></label>
     <label class="fld wide"><span>메모</span><input id="iMemo" maxlength="200" placeholder="이 시안에서 바꾼 점"></label>
-    <label class="fld"><span>표지 종이</span><input id="iCover" maxlength="40" placeholder="블루펄 200g"></label>
-    <label class="fld"><span>내지 종이</span><input id="iInner" maxlength="40" placeholder="미색 모조 100g"></label>
     <label class="fld wide"><span>열 때 기본 제본</span><select id="iBind"></select></label>
   </div>
   <div id="esBody"></div>
@@ -479,28 +489,29 @@ const mobile=Math.min(screen.width,screen.height)<760;
 const DIRS=mobile?['m','p']:['p','h'];
 
 /* ---------- book data ---------- */
-const W=1.48,H=2.10,T=0.0042,ROOT=0.0022;
+const W=1.48,H=2.10,ROOT=0.0022;let T=0.0055;
 const pad=n=>String(n).padStart(2,'0');
 /* Each edition lives in books/<id>/ with p,m,h,z,t folders: cover, flap, back, and inner pages first..last */
 const BOOKS=[
   {id:'v1',tag:'Version 1',short:'Ver. 1',name:'버전 1',ed:'최종본',base:'books/v1/',pdf:'books/v1/book.pdf',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
   {id:'v2',tag:'Version 2',short:'Ver. 2',name:'버전 2',ed:'수정 디자인',base:'books/v2/',pdf:'books/v2/book.pdf',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
 ];
+const BUILTIN=BOOKS.map(b=>({...b}));
 let BK=null,L=0;
 /* where a page image lives: built-in books are folders of webp; uploaded books keep blob URLs in memory */
 const U=(b,dir,k)=>b.files?(dir==='t'?(b.files.t[k]||b.files.p[k]):(b.files.p[k]||b.files.t[k]))||BLANK:`${b.base}${dir}/${k}.webp`;
 const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
 /* binding presets: gutter = how much the pages curve up into the spine; cover stiffness; board overhang */
 const BINDS=[
-  {id:'perfect',g:'soft',name:'무선 제본',en:'Perfect',desc:'책등을 접착제로 붙인 단행본 방식 · 실제 사양',gutter:1,stiff:.86,over:0},
-  {id:'saddle',g:'soft',name:'중철 제본',en:'Saddle stitch',desc:'가운데를 철심 두 개로 박은 얇은 책자',gutter:.7,stiff:.4,over:0,staples:true},
-  {id:'sewn',g:'soft',name:'누드 사철',en:'Exposed sewn',desc:'실로 엮은 책등이 드러나 평평하게 펼쳐짐',gutter:.42,stiff:.55,over:0,threads:true},
-  {id:'hard',g:'hard',name:'각양장',en:'Square-back',desc:'두꺼운 보드와 평평한 책등의 하드커버',gutter:1,stiff:.985,over:1,spine:'flat'},
-  {id:'round',g:'hard',name:'둥근 양장',en:'Round-back',desc:'책등을 둥글게 굴린 클래식 하드커버',gutter:1.15,stiff:.985,over:1,spine:'round'},
-  {id:'spiral',g:'metal',name:'스프링',en:'Spiral',desc:'코일 한 줄로 엮어 360° 넘어가는 방식',gutter:0,stiff:.86,over:0,coil:'spiral'},
-  {id:'wireo',g:'metal',name:'트윈링',en:'Wire-O',desc:'은색 이중 링 · 좌우 페이지 높이가 맞음',gutter:0,stiff:.86,over:0,coil:'wireo'},
-  {id:'binder',g:'metal',name:'3공 바인더',en:'Ring binder',desc:'큰 링 세 개 · 낱장을 끼우고 뺄 수 있음',gutter:0,stiff:.9,over:0,coil:'binder'},
-  {id:'bolt',g:'metal',name:'볼트 제본',en:'Screw post',desc:'금속 나사 두 개로 조인 견본집 방식',gutter:1.25,stiff:.8,over:0,posts:true}];
+  {id:'perfect',g:'soft',name:'무선 제본',en:'Perfect',desc:'책등을 접착제로 붙인 단행본 · 표지 누름 선이 있음 · 실제 사양',gutter:1,aa:.8,ao:.14,stiff:.86,over:0,spine:'flat',hinge:true},
+  {id:'saddle',g:'soft',name:'중철 제본',en:'Saddle stitch',desc:'가운데를 철심 두 개로 박은 얇은 책자',gutter:.8,aa:.55,ao:.2,stiff:.4,over:0,staples:true,spine:'fold'},
+  {id:'sewn',g:'soft',name:'누드 사철',en:'Exposed sewn',desc:'실로 엮은 책등이 드러나 평평하게 펼쳐짐',gutter:.5,aa:.5,ao:.1,stiff:.55,over:0,threads:true},
+  {id:'hard',g:'hard',name:'각양장',en:'Square-back',desc:'두꺼운 보드와 평평한 책등의 하드커버',gutter:1,aa:.75,ao:.14,stiff:.985,over:1,spine:'flat',hinge:true},
+  {id:'round',g:'hard',name:'둥근 양장',en:'Round-back',desc:'책등을 둥글게 굴린 클래식 하드커버',gutter:1,aa:.7,ao:.14,stiff:.985,over:1,spine:'round',hinge:true},
+  {id:'spiral',g:'metal',name:'스프링',en:'Spiral',desc:'코일 한 줄로 엮어 360° 넘어가는 방식',gutter:0,aa:.5,ao:.04,stiff:.86,over:0,coil:'spiral'},
+  {id:'wireo',g:'metal',name:'트윈링',en:'Wire-O',desc:'은색 이중 링 · 좌우 페이지 높이가 맞음',gutter:0,aa:.5,ao:.04,stiff:.86,over:0,coil:'wireo'},
+  {id:'binder',g:'metal',name:'3공 바인더',en:'Ring binder',desc:'큰 링 세 개 · 낱장을 끼우고 뺄 수 있음',gutter:0,aa:.5,ao:.05,stiff:.9,over:0,coil:'binder'},
+  {id:'bolt',g:'metal',name:'볼트 제본',en:'Screw post',desc:'금속 나사 두 개로 조인 견본집 방식',gutter:.9,aa:.6,ao:.12,stiff:.8,over:0,posts:true}];
 const BGROUPS=[['soft','소프트커버','종이 표지'],['hard','하드커버','보드 표지'],['metal','링 · 금속','펼침이 자유로운 방식']];
 let BC=BINDS[0];try{BC=BINDS.find(b=>b.id===localStorage.getItem('rot-bind'))||BINDS[0]}catch(e){}
 const leaves=[];
@@ -650,26 +661,31 @@ function cap(k,max){
 }
 
 const pearlN=tex('tex/paper_n.jpg',false);pearlN.wrapS=pearlN.wrapT=THREE.RepeatWrapping;pearlN.repeat.set(14,20);
-function paperMat(side,cover){
+function paperMat(side,cover,gs){
   let m;
   if(cover){
-    /* blue pearl 200g: mica-coated stock with a cool pearlescent sheen */
     m=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.4,metalness:.14,side,vertexColors:true,
       normalMap:pearlN,normalScale:new THREE.Vector2(.07,.07),
       sheen:.9,sheenColor:new THREE.Color(0xa9bcff),sheenRoughness:.32,
       iridescence:.6,iridescenceIOR:1.35,iridescenceThicknessRange:[200,440],
       specularIntensity:.9,specularColor:new THREE.Color(0xd8e2ff),envMapIntensity:1.15});
   }else{
-    /* cream (미색) 100g text stock: matte, warm off-white, faint show-through of the reverse side */
     m=new THREE.MeshStandardMaterial({color:0xfbf3e2,roughness:.96,metalness:0,side,vertexColors:true,normalMap:paperN,normalScale:new THREE.Vector2(.05,.05),envMapIntensity:.28});
-    m.userData.u={tBack:{value:null},uShow:{value:.075}};
-    m.onBeforeCompile=sh=>{
-      sh.uniforms.tBack=m.userData.u.tBack;sh.uniforms.uShow=m.userData.u.uShow;
-      sh.fragmentShader='uniform sampler2D tBack;\nuniform float uShow;\n'+sh.fragmentShader.replace('#include <map_fragment>',
-        '#include <map_fragment>\n#ifdef USE_MAP\n{vec3 bk=texture2D(tBack,vec2(1.0-vMapUv.x,vMapUv.y)).rgb;float ink=1.0-dot(bk,vec3(.299,.587,.114));diffuseColor.rgb*=1.0-uShow*ink;}\n#endif');
-    };
-    m.customProgramCacheKey=()=>'woodfree';
   }
+  m.userData.u={tBack:{value:null},uShow:{value:.075},uGS:{value:gs||0},uFlip:{value:side===THREE.BackSide?1:0}};
+  m.onBeforeCompile=sh=>{
+    const u=m.userData.u;
+    sh.uniforms.tBack=u.tBack;sh.uniforms.uShow=u.uShow;sh.uniforms.uGS=u.uGS;sh.uniforms.uFlip=u.uFlip;
+    sh.uniforms.uHole=HU.uHole;sh.uniforms.uHoleN=HU.uHoleN;sh.uniforms.uGroove=HU.uGroove;
+    const code=(cover?'':'vec3 bk=texture2D(tBack,vec2(1.0-vMapUv.x,vMapUv.y)).rgb;float ink=1.0-dot(bk,vec3(.299,.587,.114));diffuseColor.rgb*=1.0-uShow*ink;')+
+      'float su=(uFlip>.5?1.0-vMapUv.x:vMapUv.x)*'+W.toFixed(4)+';float zz=(.5-vMapUv.y)*'+H.toFixed(4)+';'+
+      /* punched holes line up through the whole stack */
+      'if(uHoleN>.5){float kk=clamp(floor((zz-uHole.z)/uHole.w+.5),0.,uHoleN-1.);float dz=zz-(uHole.z+kk*uHole.w);float dd=length(vec2(su-uHole.x,dz));diffuseColor.rgb*=1.0-.93*(1.0-smoothstep(uHole.y-.003,uHole.y,dd));}'+
+      /* the scored hinge line pressed into the cover 7.5mm from the spine: dark on the outside, a soft ridge inside */
+      'if(uGroove>.5&&abs(uGS)>.5){float gx=su-.075;float g1=exp(-gx*gx/2.0e-5);float g2=exp(-(gx-.011)*(gx-.011)/3.6e-5);diffuseColor.rgb*=1.0+uGS*(-.34*g1+.10*g2);}';
+    sh.fragmentShader='uniform sampler2D tBack;\nuniform float uShow;uniform float uGS;uniform float uFlip;uniform vec4 uHole;uniform float uHoleN;uniform float uGroove;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n#ifdef USE_MAP\n{'+code+'}\n#endif');
+  };
+  m.customProgramCacheKey=()=>cover?'pm-cover':'pm-inner';
   m.shadowSide=THREE.DoubleSide;return m;
 }
 
@@ -697,13 +713,16 @@ function buildMeshes(){
   for(const lf of leaves){
     lf.geo=makeGeo();
     const cov=lf.stiff>0;
-    lf.fm=new THREE.Mesh(lf.geo,paperMat(THREE.FrontSide,cov));
-    lf.bm=new THREE.Mesh(lf.geo.userData.back,paperMat(THREE.BackSide,cov));
+    const og=lf.i===0?[1,-1]:lf.i===L-1?[-1,1]:[0,0];
+    lf.fm=new THREE.Mesh(lf.geo,paperMat(THREE.FrontSide,cov,og[0]));
+    lf.bm=new THREE.Mesh(lf.geo.userData.back,paperMat(THREE.BackSide,cov,og[1]));
     lf.fm.castShadow=true;lf.fm.receiveShadow=lf.bm.receiveShadow=true;
     lf.fm.frustumCulled=lf.bm.frustumCulled=false;
     bookG.add(lf.fm,lf.bm);applyTex(lf);
   }
 }
+/* shared shader uniforms for punched holes and the cover's pressed hinge groove */
+const HU={uHole:{value:new THREE.Vector4(.04,.02,0,.06)},uHoleN:{value:0},uGroove:{value:0}};
 /* binding hardware, modelled at real scale (1mm = 0.01): staples, sewn signatures, boards, coils, rings and screw posts */
 const chrome=new THREE.MeshStandardMaterial({color:0xd9dde2,metalness:1,roughness:.22});
 const blackWire=new THREE.MeshStandardMaterial({color:0x1c1d20,metalness:.6,roughness:.38});
@@ -720,7 +739,7 @@ class Helix extends THREE.Curve{
   getPoint(t,o=new THREE.Vector3()){const a=t*Math.PI*2*this.turns;return o.set(this.cx+this.R*Math.cos(a),this.cy+this.R*Math.sin(a),this.z0+(this.z1-this.z0)*t)}
 }
 const HOLE=.04;
-/* height of the shut cover above the table at distance x from the spine */
+/* height of the shut front cover above the table at distance x from the spine */
 function coverY(x){const lf=leaves[0];if(!lf)return zr(0);const p=lf.geo.attributes.position.array,row=(NZ>>1)*(NX+1)*3;let best=1e9,y=zr(0);for(let i=0;i<=NX;i++){const k=row+i*3,d=Math.abs(p[k]-x);if(d<best){best=d;y=p[k+1]}}return y} /* punched holes sit 4mm in from the spine */
 function coilFrame(){const top=zr(0),R=Math.max(top/2+.022,.05);return{top,R,cx:HOLE-R,cy:Math.max(top/2,R-.004)}}
 function buildSpiral(){
@@ -747,7 +766,7 @@ function buildBinder(){
   }
 }
 function buildPosts(){
-  const x=.05,top=coverY(x)+T*.5;
+  const x=.05,top=zr(0)+T*.5;
   const head=new THREE.LatheGeometry([[0,0],[.021,0],[.023,.0012],[.022,.0034],[.016,.0046],[0,.005]].map(([a,b])=>new THREE.Vector2(a,b)),40);
   const slot=new THREE.BoxGeometry(.028,.0024,.0034),shaft=new THREE.CylinderGeometry(.0075,.0075,top+.004,20);
   const dark=new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.6});
@@ -768,7 +787,7 @@ function buildStaples(){
 }
 function buildSewn(){
   /* exposed spine: rounded signature folds with the sewing thread crossing between them */
-  const top=coverY(0),n=Math.max(4,Math.round((BK.last-BK.first+1)/8)),h=top/n,r=h/2;
+  const top=zr(0),n=Math.max(4,Math.round((BK.last-BK.first+1)/8)),h=top/n,r=h/2;
   for(let j=0;j<n;j++){
     const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,H*.992,20,1,true,Math.PI,Math.PI),sigM[j%3]);m.rotation.x=Math.PI/2;m.position.set(0,(j+.5)*h,0);m.castShadow=true;spineG.add(m);
   }
@@ -780,14 +799,39 @@ function buildSewn(){
     for(let j=0;j<n;j++){const y=(j+.5)*h;spineG.add(tubeAlong([V3(-r*.9,y,z-.018),V3(-r-.0012,y,z),V3(-r*.9,y,z+.018)],.001,threadM,16))}
   }
 }
-function buildHardSpine(kind){
-  const top=coverY(0)+.04,hh=H+.09;
-  if(kind==='flat'){const m=new THREE.Mesh(new THREE.BoxGeometry(.02,top,hh),cloth);m.position.set(-.01,top/2-.02,0);m.castShadow=true;spineG.add(m)}
-  else{const r=top/2+.004,m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hh,40,1,true,Math.PI,Math.PI),cloth);m.rotation.x=Math.PI/2;m.position.set(.006,top/2-.02,0);m.castShadow=true;spineG.add(m);
-    /* the groove (joint) where the board hinges */
-    const g=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,hh,10),cloth);g.rotation.x=Math.PI/2;g.position.set(.014,top-.016,0);spineG.add(g)}
+/* spine: a flat wrap that spans exactly from the front cover root to the back cover root, so it shrinks away as the book opens */
+const spineMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.5,side:THREE.DoubleSide});
+let spineFlat=null,spineTexKey='';
+function spineCanvas(vertical){
+  const top=zr(0)+.006,asp=H/top,cw=2048,ch=Math.max(48,Math.min(260,Math.round(cw/asp)));
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');
+  /* the cover's own colour gradient, sampled down its left edge, becomes the spine colour */
+  let stops=null;
+  try{const im=thumbs.cover&&thumbs.cover.image;if(im&&im.width){const t=document.createElement('canvas');t.width=1;t.height=24;const tx=t.getContext('2d');tx.drawImage(im,0,0,Math.max(1,im.width*.05),im.height,0,0,1,24);const d=tx.getImageData(0,0,1,24).data;stops=[];for(let i=0;i<24;i++)stops.push(`rgb(${d[i*4]},${d[i*4+1]},${d[i*4+2]})`)}}catch(e){}
+  const g=x.createLinearGradient(0,0,cw,0);
+  if(stops)stops.forEach((cl,i)=>g.addColorStop(i/23,cl));else{g.addColorStop(0,'#b81f3f');g.addColorStop(1,'#2e55a8')}
+  x.fillStyle=g;x.fillRect(0,0,cw,ch);
+  const title=BK&&BK.user&&!BK.orig?BK.tag:'Romance of Typography',sub=BK&&BK.user&&!BK.orig?'':'Taehyeong Kim';
+  x.fillStyle='rgba(255,255,255,.94)';x.textBaseline='middle';
+  x.font=`italic 600 ${Math.round(ch*.5)}px Georgia,'Times New Roman',serif`;x.textAlign='left';x.fillText(title,cw*.1,ch*.52);
+  if(sub){x.font=`500 ${Math.round(ch*.3)}px Georgia,serif`;x.textAlign='right';x.fillText(sub,cw*.93,ch*.54)}
+  /* a faint paper grain so the flat colour does not look printed on plastic */
+  const id=x.getImageData(0,0,cw,ch);for(let i=0;i<id.data.length;i+=4){const n=(Math.random()-.5)*7;id.data[i]+=n;id.data[i+1]+=n;id.data[i+2]+=n}x.putImageData(id,0,0);
+  if(!vertical)return c;
+  const v=document.createElement('canvas');v.width=ch;v.height=cw;const vx=v.getContext('2d');vx.translate(0,cw);vx.rotate(-Math.PI/2);vx.drawImage(c,0,0);return v;
 }
-/* hardcover boards: 2mm thick edges that follow the cover leaves */
+function mkSpineTex(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function buildFlatSpine(){
+  const g=new THREE.PlaneGeometry(H+(BC.over?.09:0),1);g.rotateY(-Math.PI/2);
+  if(spineMat.map)spineMat.map.dispose();spineMat.map=mkSpineTex(spineCanvas(false));spineMat.needsUpdate=true;
+  spineFlat=new THREE.Mesh(g,spineMat);spineFlat.castShadow=true;spineFlat.position.x=-.0025;spineG.add(spineFlat);
+}
+function buildRoundSpine(fold){
+  const top=zr(0)+.01,hh=H+(fold?0:.09),r=top/2+.002;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hh,48,1,true,Math.PI,Math.PI),fold?foldMat:cloth);m.rotation.x=Math.PI/2;m.position.set(.002,top/2-.005,0);m.castShadow=true;m.userData.closedOnly=true;spineG.add(m);
+  if(!fold){const gr=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,hh,10),cloth);gr.rotation.x=Math.PI/2;gr.position.set(.014,top-.016,0);gr.userData.closedOnly=true;spineG.add(gr)}
+}
+const foldMat=new THREE.MeshPhysicalMaterial({color:0x6a5aa0,roughness:.5,side:THREE.DoubleSide});
 const BOARD=.022;
 function buildBoards(){for(const s of [0,1]){const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),[cloth,hidden,hidden,hidden,cloth,cloth]);m.castShadow=true;m.userData.leaf=s?L-1:0;boards.add(m)}}
 const _p0=new THREE.Vector3(),_p1=new THREE.Vector3();
@@ -801,39 +845,151 @@ function updBoards(){
     m.scale.set(len,BOARD,lf.h||H);m.rotation.set(0,0,a);m.position.set(ox+nx*BOARD/2,oy+ny*BOARD/2,0);
   }
 }
-/* spine-side pieces only belong on a shut book; mirror them when it is shut from the back */
 let spineTint=false;
 function updSpine(){
   if(!leaves.length)return;
   if(boards.children.length)updBoards();
-  if(!spineG.children.length)return;
-  const fc=leaves[0].th<.18,bc=leaves[L-1].th>PI-.18;
-  spineG.visible=fc||bc;spineG.scale.x=bc&&!fc?-1:1;
+  if(spineFlat){
+    const y0=leaves[0].geo.attributes.position.array[1],y1=leaves[L-1].geo.attributes.position.array[1],hi=Math.max(y0,y1),lo=Math.min(y0,y1),h=hi-lo;
+    spineFlat.visible=h>.012;spineFlat.scale.y=Math.max(1e-4,h);spineFlat.position.y=(hi+lo)/2;
+  }
+  if(spineG.children.length){
+    const fc=leaves[0].th<.18,bc=leaves[L-1].th>PI-.18;
+    for(const m of spineG.children)if(m.userData.closedOnly)m.visible=fc||bc;
+  }
   if(!spineTint&&thumbs.cover&&thumbs.cover.image&&thumbs.cover.image.width){
     spineTint=true;
     try{const im=thumbs.cover.image,c=document.createElement('canvas');c.width=4;c.height=16;const x=c.getContext('2d');x.drawImage(im,0,0,Math.max(1,im.width*.04),im.height,0,0,4,16);
       const d=x.getImageData(0,0,4,16).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;
-      cloth.color.setRGB(r/n/255,g/n/255,b/n/255,THREE.SRGBColorSpace)}catch(e){}}
+      cloth.color.setRGB(r/n/255,g/n/255,b/n/255,THREE.SRGBColorSpace);foldMat.color.copy(cloth.color)}catch(e){}
+    if(spineFlat){if(spineMat.map)spineMat.map.dispose();spineMat.map=mkSpineTex(spineCanvas(false));spineMat.needsUpdate=true}
+  }
+}
+/* punched holes: where they are, how big, how many */
+function holeSpec(){
+  const c=BC.coil,hs=HU.uHole.value;
+  if(c==='spiral'){const n=Math.round(H*.92/.0635),p=.0635;hs.set(HOLE,.021,-(n-1)/2*p,p);HU.uHoleN.value=n}
+  else if(c==='wireo'){const n=Math.round(H*.92/.0847),p=H*.92/(n-1);hs.set(HOLE,.014,-(n-1)/2*p,p);HU.uHoleN.value=n}
+  else if(c==='binder'){hs.set(HOLE,.03,-.36*H,.36*H);HU.uHoleN.value=3}
+  else if(BC.posts){hs.set(.05,.016,-.3*H,.6*H);HU.uHoleN.value=2}
+  else HU.uHoleN.value=0;
+}
+function setAO(ao){
+  for(const lf of leaves){
+    const col=lf.geo.attributes.color.array,n=(NX+1)*(NZ+1);
+    for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const k=j*(NX+1)+i,s=i/NX*W,c=1-ao*Math.exp(-s/.07)-.05*Math.exp(-(W-s)/.025);col[k*3]=col[k*3+1]=col[k*3+2]=c}
+    lf.geo.attributes.color.needsUpdate=true;
+  }
 }
 function applyBinding(){
+  RISEa=riseFor(BC.aa||.5);
   for(const lf of leaves){if(!lf.cover)continue;lf.stiff=BC.stiff;lf.w=W+(BC.over?.05:0);lf.h=H+(BC.over?.09:0)}
   for(const lf of leaves)lf.dirty=true;
-  clearG(hwG);clearG(spineG);clearG(boards);spineTint=false;
-  const keepTh=leaves.map(l=>l.th);for(const lf of leaves){lf.th=0;shape(lf)}leaves.forEach((l,i)=>l.th=keepTh[i]);
+  clearG(hwG);clearG(spineG);clearG(boards);spineTint=false;spineFlat=null;
+  HU.uGroove.value=BC.hinge?1:0;holeSpec();setAO(BC.ao??.16);
+  for(const lf of leaves)shape(lf);
   if(leaves.length){
     if(BC.staples)buildStaples();
     if(BC.threads)buildSewn();
-    if(BC.spine){buildHardSpine(BC.spine);buildBoards()}
+    if(BC.spine==='flat')buildFlatSpine();
+    if(BC.spine==='round')buildRoundSpine(false);
+    if(BC.spine==='fold')buildRoundSpine(true);
+    if(BC.over)buildBoards();
     if(BC.coil==='spiral')buildSpiral();
     if(BC.coil==='wireo')buildWireO();
     if(BC.coil==='binder')buildBinder();
     if(BC.posts)buildPosts();
   }
-  for(const lf of leaves)shape(lf);
+  applyPaperMats();
   updSpine();
   const bn=document.getElementById('bindNow');if(bn)bn.textContent=BC.name;
   updBlocks();
 }
+
+/* ---------- paper: what the printer would stock ---------- */
+const COVER_PAPERS=[
+  {id:'pearlblue',grp:'펄지',name:'블루 펄',g:200,desc:'진주빛 광택이 도는 마이카 코팅지',color:0xffffff,rough:.4,metal:.14,sheen:.9,sheenColor:0xa9bcff,sheenR:.32,irid:.6,spec:.9,specColor:0xd8e2ff,nrm:.07,env:1.15,sw:'linear-gradient(135deg,#dfe7ff,#9fb4f5 55%,#e9d9ff)'},
+  {id:'pearlgold',grp:'펄지',name:'골드 펄',g:200,desc:'따뜻한 샴페인빛 펄',color:0xfff4e0,rough:.4,metal:.12,sheen:.9,sheenColor:0xffd9a0,sheenR:.32,irid:.45,spec:.9,specColor:0xffe8c0,nrm:.07,env:1.1,sw:'linear-gradient(135deg,#fff0d4,#e8c58c 55%,#fff6e6)'},
+  {id:'snowmatt',grp:'코팅지',name:'스노우지',g:250,desc:'무광 코팅 · 깨끗한 흰색',color:0xfcfcfb,rough:.8,metal:0,sheen:0,irid:0,spec:.35,nrm:.03,env:.4,sw:'linear-gradient(135deg,#ffffff,#eeeeec)'},
+  {id:'art',grp:'코팅지',name:'아트지 유광',g:250,desc:'매끈하고 반짝이는 코팅지',color:0xffffff,rough:.28,metal:0,sheen:0,irid:0,spec:.9,cc:.35,ccr:.22,nrm:.012,env:1.0,sw:'linear-gradient(135deg,#ffffff 20%,#e9edf3 50%,#ffffff 80%)'},
+  {id:'ppmatt',grp:'코팅',name:'무광 PP 코팅',g:250,desc:'차분하게 매끈한 라미네이팅',color:0xffffff,rough:.6,metal:0,sheen:0,irid:0,spec:.45,cc:.15,ccr:.7,nrm:.02,env:.5,sw:'linear-gradient(135deg,#f3f3f3,#e2e2e2)'},
+  {id:'ppgloss',grp:'코팅',name:'유광 PP 코팅',g:250,desc:'거울처럼 반사되는 코팅',color:0xffffff,rough:.16,metal:0,sheen:0,irid:0,spec:1,cc:1,ccr:.06,nrm:.01,env:1.4,sw:'linear-gradient(135deg,#fff 15%,#cfd6e2 45%,#fff 75%)'},
+  {id:'velvet',grp:'코팅',name:'소프트터치 코팅',g:250,desc:'벨벳처럼 보드라운 무광',color:0xfafafa,rough:.97,metal:0,sheen:.75,sheenColor:0xffffff,sheenR:.7,irid:0,spec:.12,nrm:.02,env:.22,sw:'linear-gradient(135deg,#f6f6f6,#dedede)'},
+  {id:'rdv',grp:'특수지',name:'랑데뷰 울트라화이트',g:240,desc:'도톰한 엠보 질감',color:0xf7f5ef,rough:.95,metal:0,sheen:0,irid:0,spec:.2,nrm:.18,env:.3,sw:'linear-gradient(135deg,#faf8f2,#e9e5da)'},
+  {id:'kraft',grp:'특수지',name:'크라프트지',g:250,desc:'갈색 재생 질감',color:0xc9a479,rough:.99,metal:0,sheen:0,irid:0,spec:.1,nrm:.22,env:.15,sw:'linear-gradient(135deg,#d1ae83,#b08a5e)'},
+  {id:'linen',grp:'특수지',name:'리넨 엠보',g:240,desc:'천을 누른 듯한 결',color:0xefeeea,rough:.92,metal:0,sheen:.15,sheenColor:0xffffff,sheenR:.8,irid:0,spec:.2,nrm:.4,env:.25,sw:'repeating-linear-gradient(45deg,#f0efeb 0 2px,#e4e2dc 2px 4px)'},
+];
+const INNER_PAPERS=[
+  {id:'mw80',grp:'모조지',name:'백색 모조지',g:80,mm:.10,desc:'가볍고 흔한 본문지',color:0xfdfdfb,rough:.97,nrm:.05,env:.28,show:.11,sw:'#fdfdfb'},
+  {id:'mw100',grp:'모조지',name:'백색 모조지',g:100,mm:.12,desc:'본문용 표준 두께',color:0xfefefc,rough:.97,nrm:.05,env:.28,show:.075,sw:'#fefefc'},
+  {id:'mw120',grp:'모조지',name:'백색 모조지',g:120,mm:.15,desc:'도톰하고 덜 비침',color:0xfefefc,rough:.96,nrm:.05,env:.28,show:.05,sw:'#fefefc'},
+  {id:'mi80',grp:'모조지',name:'미색 모조지',g:80,mm:.10,desc:'눈이 편한 크림색',color:0xfbf3e2,rough:.97,nrm:.05,env:.28,show:.11,sw:'#fbf3e2'},
+  {id:'mi100',grp:'모조지',name:'미색 모조지',g:100,mm:.12,desc:'지금 시안의 내지',color:0xfbf3e2,rough:.96,nrm:.05,env:.28,show:.075,sw:'#fbf3e2'},
+  {id:'mi120',grp:'모조지',name:'미색 모조지',g:120,mm:.15,desc:'도톰한 크림색',color:0xfaf0dc,rough:.96,nrm:.05,env:.28,show:.05,sw:'#faf0dc'},
+  {id:'art100',grp:'코팅지',name:'아트지',g:100,mm:.09,desc:'매끈한 유광 · 도판용',color:0xffffff,rough:.5,nrm:.012,env:.65,show:.05,sw:'linear-gradient(135deg,#fff,#eef1f5 60%,#fff)'},
+  {id:'snow120',grp:'코팅지',name:'스노우지',g:120,mm:.11,desc:'은은한 무광 코팅',color:0xfbfbfa,rough:.74,nrm:.02,env:.4,show:.045,sw:'#fbfbfa'},
+  {id:'rdv130',grp:'특수지',name:'랑데뷰 내추럴',g:130,mm:.17,desc:'엠보 질감의 고급지',color:0xf3e8d2,rough:1,nrm:.17,env:.2,show:.03,sw:'#f3e8d2'},
+  {id:'laid120',grp:'특수지',name:'레이드지',g:120,mm:.15,desc:'가는 줄무늬가 있는 종이',color:0xf0eadb,rough:1,nrm:.3,env:.2,show:.04,sw:'repeating-linear-gradient(0deg,#f0eadb 0 2px,#e6dfcd 2px 3px)'},
+  {id:'kraft100',grp:'특수지',name:'크라프트지',g:100,mm:.13,desc:'거친 갈색 재생지',color:0xd3b48b,rough:1,nrm:.15,env:.15,show:.06,sw:'#d3b48b'},
+  {id:'news52',grp:'특수지',name:'갱지',g:52,mm:.075,desc:'얇게 비치는 신문 용지',color:0xe4dcc5,rough:1,nrm:.1,env:.15,show:.17,sw:'#e4dcc5'},
+  {id:'cy',grp:'컬러지',name:'연노랑',g:100,mm:.12,desc:'파스텔 컬러지',color:0xfff0b3,rough:.97,nrm:.05,env:.28,show:.07,sw:'#fff0b3'},
+  {id:'cb',grp:'컬러지',name:'하늘',g:100,mm:.12,desc:'파스텔 컬러지',color:0xcfe4f6,rough:.97,nrm:.05,env:.28,show:.07,sw:'#cfe4f6'},
+  {id:'cp',grp:'컬러지',name:'분홍',g:100,mm:.12,desc:'파스텔 컬러지',color:0xf7d6dc,rough:.97,nrm:.05,env:.28,show:.07,sw:'#f7d6dc'},
+  {id:'cg',grp:'컬러지',name:'연두',g:100,mm:.12,desc:'파스텔 컬러지',color:0xd7ebcb,rough:.97,nrm:.05,env:.28,show:.07,sw:'#d7ebcb'},
+  {id:'cgr',grp:'컬러지',name:'연회색',g:100,mm:.12,desc:'파스텔 컬러지',color:0xdcdcdc,rough:.97,nrm:.05,env:.28,show:.07,sw:'#dcdcdc'},
+];
+const catC=id=>COVER_PAPERS.find(p=>p.id===id)||COVER_PAPERS[0],catI=id=>INNER_PAPERS.find(p=>p.id===id)||INNER_PAPERS[4];
+const paperKey=id=>'rot-paper-'+id;
+function readPaper(id){let v=null;try{v=JSON.parse(localStorage.getItem(paperKey(id))||'null')}catch(e){}return{c:catC(v&&v.c).id,i:catI(v&&v.i).id}}
+let PAP={c:'pearlblue',i:'mi100'};
+const paperName=(p,withG=true)=>`${p.name}${withG?' '+p.g+'g':''}`;
+const specOf=id=>{const p=readPaper(id);return `표지 ${paperName(catC(p.c))} · 내지 ${paperName(catI(p.i))}`};
+const tFor=ip=>.0055*ip.mm/.12;
+function setCoverMat(m,p,flat){
+  m.color.setHex(p.color);m.roughness=flat?Math.max(.62,p.rough):p.rough;m.metalness=p.metal||0;
+  m.sheen=p.sheen||0;if(p.sheenColor)m.sheenColor.setHex(p.sheenColor);m.sheenRoughness=p.sheenR||.35;
+  m.iridescence=flat?0:(p.irid||0);m.specularIntensity=p.spec??.6;m.specularColor.setHex(p.specColor||0xffffff);
+  m.clearcoat=flat?0:(p.cc||0);m.clearcoatRoughness=p.ccr??.1;m.envMapIntensity=p.env;
+  if(m.normalScale)m.normalScale.set(p.nrm,p.nrm);
+}
+function applyPaperMats(){
+  const cp=catC(PAP.c),ip=catI(PAP.i);
+  document.documentElement.style.setProperty('--paper','#'+ip.color.toString(16).padStart(6,'0'));
+  for(const lf of leaves){
+    if(!lf.fm)continue;
+    for(const m of [lf.fm.material,lf.bm.material]){
+      if(lf.cover)setCoverMat(m,cp,false);
+      else{m.color.setHex(ip.color);m.roughness=ip.rough;m.normalScale.set(ip.nrm,ip.nrm);m.envMapIntensity=ip.env;if(m.userData.u)m.userData.u.uShow.value=ip.show}
+    }
+  }
+  setCoverMat(spineMat,cp,BC.over>0);
+  cloth.roughness=.78;
+}
+function setPaper(kind,id,quiet){
+  const before=T;
+  if(kind==='c')PAP.c=id;else PAP.i=id;
+  try{localStorage.setItem(paperKey(BK.id),JSON.stringify(PAP))}catch(e){}
+  T=tFor(catI(PAP.i));
+  document.querySelectorAll(`#paperOpts .opt[data-k="${kind}"]`).forEach(x=>x.setAttribute('aria-checked',x.dataset.id===id));
+  if(!leaves.length)return;
+  if(Math.abs(T-before)>1e-6||kind==='i')applyBinding();else applyPaperMats();
+  if(!quiet){snd.unlock();snd.land(false,true)}
+  if(typeof renderShelf==='function')renderShelf();
+}
+function loadPaper(){PAP=readPaper(BK.id);T=tFor(catI(PAP.i))}
+function drawPaperOpts(){
+  const sec=(k,title,list)=>{const groups=[...new Set(list.map(p=>p.grp))];
+    return `<div class="bgrp"><p class="bgh big"><b>${title}</b></p>${groups.map(g=>`<p class="bgh"><b>${g}</b></p>${list.filter(p=>p.grp===g).map(p=>`<button class="opt pap" role="radio" data-k="${k}" data-id="${p.id}" aria-checked="${(k==='c'?PAP.c:PAP.i)===p.id}"><span class="swc" style="background:${p.sw}"></span><span><b>${p.name}<small>${p.g}g${p.mm?` · ${p.mm.toFixed(2)}mm`:''}</small></b><span>${p.desc}</span></span><i></i></button>`).join('')}`).join('')}</div>`};
+  $('paperOpts').innerHTML=sec('c','표지 종이',COVER_PAPERS)+sec('i','내지 종이',INNER_PAPERS);
+}
+$('paperOpts').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;setPaper(o.dataset.k,o.dataset.id)};
+function setTab(t){
+  $('bindOpts').hidden=t!=='bind';$('paperOpts').hidden=t!=='paper';
+  document.querySelectorAll('.ptab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  if(t==='paper')drawPaperOpts();
+}
+document.querySelector('.ptabs').onclick=e=>{const b=e.target.closest('.ptab');if(b)setTab(b.dataset.t)};
+
 function disposeMeshes(){
   for(const lf of leaves){
     bookG.remove(lf.fm,lf.bm);
@@ -849,19 +1005,24 @@ function applyTex(lf){
 const zr=i=>ROOT+0.0008+(L-i)*T*1.32, zl=i=>ROOT+0.0008+(i+1)*T*1.32;
 const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 const RISE=(()=>{let a=0;for(let k=0;k<200;k++){const u=(k+.5)/200;a+=Math.sin(0.5*(1-sm(u)))}return a/200})();
+const riseFor=aa=>{let a=0;for(let k=0;k<200;k++){const u=(k+.5)/200;a+=Math.sin(aa*(1-sm(u)))}return a/200};
+let RISEa=RISE;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 const PI=Math.PI;
 function shape(lf){
-  const LW=lf.w||W,LH=lf.h||H,G=BC.gutter;
+  const LW=lf.w||W,LH=lf.h||H,G=BC.gutter,aa=BC.aa||.5;
   const p=lf.geo.attributes.position.array,ds=LW/NX;
   const th=lf.th,st=Math.sin(th);
-  const bR=ROOT+T*0.32*(L-lf.i),bL=ROOT+T*0.32*(lf.i+1);
-  const dR=(zr(lf.i)-bR)*G,dL=(zl(lf.i)-bL)*G,lR=Math.max(.02,dR/RISE),lL=Math.max(.02,dL/RISE);
+  /* leaves are glued at the spine: how far each root can sink depends on how much stack the other side has taken */
+  let nL=0;for(const l of leaves)nL+=l.th/PI;
+  const nR=L-nL,k1=T*1.32,fan=T*.25;
+  const dR=G*Math.min((L-lf.i)*(k1-fan),nL*k1),dL=G*Math.min((lf.i+1)*(k1-fan),nR*k1);
+  const rR=zr(lf.i)-dR,rL=zl(lf.i)-dL,lR=Math.max(.02,dR/RISEa),lL=Math.max(.02,dL/RISEa);
   const gw=G>0?1:0,w0=gw*clamp(1-th/0.5,0,1),w1=gw*clamp((th-(PI-0.5))/0.5,0,1);
   const rig=lf.stiff>=.98?0:1;
   const A=rig*(1.15*(1-lf.stiff)+0.12*lf.stiff)*lf.lead*lf.dir;
   const tw=rig*lf.tw*(1-lf.stiff*.8)*lf.dir;
-  const mix=sm(th/PI),r0=(bR+(zr(lf.i)-bR)*(1-G))*(1-mix)+(bL+(zl(lf.i)-bL)*(1-G))*mix;
+  const mix=sm(th/PI),r0=rR*(1-mix)+rL*mix;
   for(let j=0;j<=NZ;j++){
     const v=j/NZ,d=1-Math.abs(v-lf.vg);
     const tr=clamp(th+tw*st*(d-0.55),0,PI);
@@ -869,7 +1030,7 @@ function shape(lf){
     let k=j*(NX+1)*3;p[k]=0;p[k+1]=r0;p[k+2]=z;
     for(let i=0;i<NX;i++){
       const s=(i+0.5)*ds,u=s/LW;
-      let ph=tr+w0*0.5*(1-sm(s/lR))-w1*0.5*(1-sm(s/lL))+A*st*Math.pow(u,1.6);
+      let ph=tr+w0*aa*(1-sm(s/lR))-w1*aa*(1-sm(s/lL))+A*st*Math.pow(u,1.6);
       ph=clamp(ph,0,PI);
       x+=Math.cos(ph)*ds;y+=Math.sin(ph)*ds;
       k+=3;p[k]=x;p[k+1]=y;p[k+2]=z;
@@ -939,7 +1100,10 @@ function goTo(n){
 function stepFwd(){next();ui()}
 function stepBack(){prev();ui()}
 
+let nLprev=-1;
 function tickLeaves(t,dt){
+  let nLn=0;for(const l of leaves)nLn+=l.th/PI;
+  const reflow=Math.abs(nLn-nLprev)>2e-4&&BC.gutter>0;nLprev=nLn;
   for(const lf of leaves){
     const pth=lf.th,pl=lf.lead,pv=lf.vg;
     if(lf.anim){
@@ -957,7 +1121,7 @@ function tickLeaves(t,dt){
       const rest=lf.target,goal=rest===0?lf.hover:PI-lf.hover;
       if(Math.abs(lf.th-goal)>1e-4){lf.th+=(goal-lf.th)*(1-Math.exp(-10*dt));lf.dir=goal>rest?1:-1;lf.lead=0.6*(lf.hover>0?1:0)}else lf.th=goal;
     }
-    if(lf.th!==pth||lf.lead!==pl||lf.vg!==pv||lf.dirty){shape(lf);lf.dirty=false}
+    if(lf.th!==pth||lf.lead!==pl||lf.vg!==pv||lf.dirty||reflow){shape(lf);lf.dirty=false}
   }
 }
 function sweepTex(){
@@ -1301,7 +1465,7 @@ function loadBook(id,keep,soft,forceC){
   for(const k in thumbs)thumbs[k].dispose();thumbs={};
   if(innerFtex)innerFtex.dispose();
   disposeMeshes();
-  BK=nb;leafData();
+  BK=nb;loadPaper();leafData();
   if(!soft){bookG.visible=false;$('bload').classList.add('on');$('bbar').style.width='0'}
   const m=new THREE.LoadingManager(),ld=new THREE.TextureLoader(m);
   m.onProgress=(u,a,b)=>{$('bbar').style.width=(a/b*100)+'%'};
@@ -1356,9 +1520,10 @@ function hydrate(rec,into){
   if(into&&into.files)for(const g of ['p','t'])for(const k in into.files[g])URL.revokeObjectURL(into.files[g][k]);
   const files={p:{},t:{}};
   for(const k in rec.pages){files.p[k]=URL.createObjectURL(rec.pages[k].p);files.t[k]=URL.createObjectURL(rec.pages[k].t)}
-  const paper=[rec.coverPaper,rec.innerPaper].filter(Boolean).join(' · ');
-  const b={id:rec.id,tag:rec.name,short:rec.name,name:'내 시안',ed:rec.updated&&rec.updated!==rec.created?`${fmtD(rec.updated)} 수정`:`${fmtD(rec.created)} 추가`,
-    first:3,last:2+rec.inner,spec:paper||`PDF ${rec.src}`,nmap:Object.fromEntries(Object.entries(rec.pages).filter(([k,v])=>v&&v.n).map(([k,v])=>[k,v.n])),memo:rec.memo||'',bind:rec.bind||'',hasPdf:!!rec.pdf,ready:true,files,user:true,created:rec.created,updated:rec.updated||rec.created};
+  const b={id:rec.id,tag:rec.name,short:rec.name,name:rec.orig?rec.origName:'내 시안',
+    ed:rec.orig?`${rec.origEd} · 수정됨`:(rec.updated&&rec.updated!==rec.created?`${fmtD(rec.updated)} 수정`:`${fmtD(rec.created)} 추가`),
+    first:3,last:2+rec.inner,nmap:Object.fromEntries(Object.entries(rec.pages).filter(([k,v])=>v&&v.n).map(([k,v])=>[k,v.n])),
+    memo:rec.memo||'',bind:rec.bind||'',hasPdf:!!rec.pdf,ready:true,files,user:true,orig:!!rec.orig,created:rec.created,updated:rec.updated||rec.created};
   return into?Object.assign(into,b):b;
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -1379,10 +1544,10 @@ function renderShelf(){
   if(libS==='new')list=[...list].sort((a,b)=>(b.updated||0)-(a.updated||0));
   if(libS==='name')list=[...list].sort((a,b)=>a.tag.localeCompare(b.tag,'ko'));
   const slot=b=>{const n=pad(BOOKS.indexOf(b)+1);
-    const acts=b.user?
+    const acts=b.user&&!b.orig?
       `<button class="act pri" data-a="open">${IC.open}열기</button><button class="act" data-a="edit">${IC.edit}편집</button><button class="act" data-a="dup" title="사본 만들기">${IC.dup}복제</button>${b.hasPdf?`<button class="act" data-a="pdf" title="올린 PDF 내려받기">${IC.dl}PDF</button>`:''}<button class="act del" data-a="del" aria-label="${esc(b.tag)} 삭제">${IC.del}삭제</button>`:
-      `<button class="act pri" data-a="open">${IC.open}열기</button><button class="act" data-a="dup" title="원본은 그대로 두고 사본을 만들어 편집합니다">${IC.edit}사본으로 편집</button>`;
-    return`<div class="slot" data-id="${b.id}"><button class="open" data-a="open" aria-label="${esc(b.tag)} 펼쳐 보기"><span class="pl"><span class="no">${n}</span><span class="kind ${b.user?'u':''}">${b.user?'내 시안':'원본'}</span><span class="cv"><img src="${U(b,'p','cover')}" alt="" loading="lazy"></span><span class="peek">펼쳐 보기 ${IC.arrowR.replace('<svg','<svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8"')}</span></span></button><span class="tx"><b>${esc(b.tag)}</b><em>${b.last-b.first+1}p</em><small>${esc(b.user?b.ed:b.name+' · '+b.ed)}${b.spec?' · '+esc(b.spec):''}</small>${b.memo?`<small class="memo">${esc(b.memo)}</small>`:''}</span><span class="acts">${acts}</span></div>`};
+      `<button class="act pri" data-a="open">${IC.open}열기</button><button class="act" data-a="edit">${IC.edit}편집</button>${b.orig?`<button class="act del" data-a="reset" title="수정한 내용을 버리고 처음 상태로">${IC.dup}원본 복원</button>`:''}`;
+    return`<div class="slot" data-id="${b.id}"><button class="open" data-a="open" aria-label="${esc(b.tag)} 펼쳐 보기"><span class="pl"><span class="no">${n}</span><span class="kind ${b.user&&!b.orig?'u':''}">${b.user&&!b.orig?'내 시안':'원본'}</span><span class="cv"><img src="${U(b,'p','cover')}" alt="" loading="lazy"></span><span class="peek">펼쳐 보기 ${IC.arrowR.replace('<svg','<svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8"')}</span></span></button><span class="tx"><b>${esc(b.tag)}</b><em>${b.last-b.first+1}p</em><small>${esc(b.user&&!b.orig?b.ed:b.name+' · '+b.ed)} · ${esc(specOf(b.id))}</small>${b.memo?`<small class="memo">${esc(b.memo)}</small>`:''}</span><span class="acts">${acts}</span></div>`};
   track.innerHTML=(list.length?list.map(slot).join(''):`<p class="empty">아직 내 시안이 없습니다. 오른쪽 위 버튼이나 아래 + 칸으로 PDF를 올려 보세요.</p>`)+
     `<div class="slot add" id="addSlot"><button class="open" data-a="add" aria-label="PDF로 새 시안 만들기"><span class="pl"><span class="no">${pad(rb.length+1)}</span><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="tip">눌러서 고르거나 PDF를 끌어다 놓기</span></span></button><span class="tx"><b>새 시안 추가</b><em>PDF</em><small>올리면 바로 책으로 만들어집니다</small></span></div>`;
 }
@@ -1404,9 +1569,10 @@ track.onclick=e=>{
   else if(act==='edit'){openBook(id,false);setTimeout(startEdit,450)}
   else if(act==='dup')duplicate(b,!b.user);
   else if(act==='pdf')downloadPdf(id);
-  else if(act==='del'){
-    if(!a.classList.contains('ask')){a.classList.add('ask');a.lastChild.textContent='한 번 더 누르면 삭제';clearTimeout(a._t);a._t=setTimeout(()=>{a.classList.remove('ask');a.lastChild.textContent='삭제'},2600);return}
-    removeBook(id);
+  else if(act==='del'||act==='reset'){
+    const lab=act==='del'?'삭제':'원본 복원';
+    if(!a.classList.contains('ask')){a.classList.add('ask');a.lastChild.textContent='한 번 더 누르면 '+lab;clearTimeout(a._t);a._t=setTimeout(()=>{a.classList.remove('ask');a.lastChild.textContent=lab},2600);return}
+    act==='del'?removeBook(id):resetOrig(id);
   }
 };
 /* drop a PDF anywhere on the library */
@@ -1425,6 +1591,15 @@ async function removeBook(id){
   for(const g of ['p','t'])for(const k in b.files[g])URL.revokeObjectURL(b.files[g][k]);
   try{await DB.del(id)}catch(e){}
   renderShelf();storageNote();toast(`‘${b.tag}’을(를) 삭제했습니다`);
+}
+async function resetOrig(id){
+  const b=BOOKS.find(x=>x.id===id),def=BUILTIN.find(x=>x.id===id);if(!b||!def)return;
+  try{await DB.del(id)}catch(e){}
+  if(b.files)for(const g of ['p','t'])for(const k in b.files[g])URL.revokeObjectURL(b.files[g][k]);
+  const reading=BK===b&&!document.body.classList.contains('shelf'),c=reading?cur():0;
+  for(const k of Object.keys(b))delete b[k];Object.assign(b,def);
+  renderShelf();storageNote();toast('원본 상태로 되돌렸습니다');
+  if(reading){loadBook(id,true,true,c);syncVersionUI();ui()}
 }
 async function downloadPdf(id){
   const r=await DB.get(id);if(!r||!r.pdf)return toast('저장된 PDF가 없습니다');
@@ -1526,32 +1701,70 @@ const SICON={
   rm:'<svg viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4h5v2.5M6.5 6.5l.9 13.5h9.2l.9-13.5"/></svg>',
   file:'<svg viewBox="0 0 24 24"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M12 11v6M9 14h6"/></svg>',
   blank:'<svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="1.2"/></svg>',
-  back:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'};
+  back:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'.replace('6 6 6','6 6 6'),
+  save:'<svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3V19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4.5v5h7v-5M8 20v-6h8v6"/></svg>'};
 const pageName=k=>k==='cover'?'앞표지':k==='back'?'뒤표지':k==='innerF'?'책날개':k==='innerB'?'뒤표지 안쪽':`${+k}쪽`;
 const innerIdx=k=>/^\d/.test(k)?+k-3:-1;
+async function draftFromBuiltin(b){
+  const keys=['cover','back','flap'];for(let n=b.first;n<=b.last;n++)keys.push(pad(n));
+  const pages={};
+  await Promise.all(keys.map(async k=>{const [p,t]=await Promise.all([fetch(U(b,'p',k)).then(r=>r.blob()),fetch(U(b,'t',k)).then(r=>r.blob())]);pages[k]={p,t};const pn=pdfPage(b,k);if(pn)pages[k].n=pn}));
+  let pdf=null;if(b.pdf){try{pdf=await (await fetch(b.pdf)).blob()}catch(e){}}
+  const now=Date.now();
+  return{id:b.id,orig:true,origName:b.name,origEd:b.ed,name:b.tag,memo:'',bind:'',created:now,updated:now,src:'원본',inner:b.last-b.first+1,pages,pdf,pdfName:b.tag};
+}
 async function startEdit(){
-  if(!BK)return;
+  if(!BK||EDIT)return;
   if(view3d)setView3d(false);setPanel(false);closeAll();
-  if(!BK.user){EDIT={protect:true};}
-  else{const r=await DB.get(BK.id);if(!r)return toast('이 시안을 불러오지 못했습니다');EDIT={rec:r,undo:[],sel:EDIT&&EDIT.sel||'R',mode:'main'}}
+  let r;
+  try{
+    if(BK.user){r=await DB.get(BK.id)}
+    else{toast('편집을 준비하는 중…',8000);r=await draftFromBuiltin(BK);$('toast').classList.remove('on')}
+  }catch(e){console.error(e);return toast('편집을 시작하지 못했습니다')}
+  if(!r)return toast('이 시안을 불러오지 못했습니다');
+  EDIT={rec:r,undo:[],sel:'R',mode:'main',dirty:false,pristine:BK.user?null:{...BK},tgt:BK};
   document.body.classList.add('editing');$('bEdit').setAttribute('aria-pressed',true);$('edSheet').hidden=false;
-  fillInfo();drawSheet();
+  fillInfo();drawSheet();setTimeout(()=>{if(EDIT)frameGoal()},0);
 }
 function endEdit(){
   EDIT=null;document.body.classList.remove('editing');$('bEdit').setAttribute('aria-pressed',false);$('edSheet').hidden=true;$('esInfo').hidden=true;$('esInfoBtn').setAttribute('aria-expanded',false);markSel();
 }
-$('bEdit').onclick=()=>EDIT?endEdit():startEdit();
-$('esDone').onclick=endEdit;
+$('bEdit').onclick=()=>EDIT?requestExit():startEdit();
+$('esDone').onclick=()=>requestExit();
+/* nothing is final until 저장: an unsaved session falls back to the last saved state */
+async function saveEdit(){
+  if(!EDIT)return true;
+  if(!EDIT.dirty){toast('이미 저장되어 있습니다');return true}
+  const r=EDIT.rec;r.updated=Date.now();
+  try{await DB.put(r)}catch(e){console.error(e);toast('저장하지 못했습니다 · 저장 공간을 확인해 주세요',3600);return false}
+  EDIT.dirty=false;EDIT.pristine=null;hydrate(r,BK);renderShelf();storageNote();drawSheet();
+  const s=$('esSave');s.textContent='저장했습니다';s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),2200);
+  toast('저장했습니다');return true;
+}
+async function discardEdit(){
+  if(!EDIT)return;
+  const id=BK.id,saved=await DB.get(id),c=cur();
+  if(saved)hydrate(saved,BK);
+  else if(EDIT.pristine){for(const k of Object.keys(BK)){if(k==='files'&&BK.files){for(const g of ['p','t'])for(const kk in BK.files[g])URL.revokeObjectURL(BK.files[g][kk])}delete BK[k]}Object.assign(BK,EDIT.pristine)}
+  loadBook(id,true,true,c);syncVersionUI();ui();
+}
+function requestExit(after){
+  if(!EDIT){after&&after();return}
+  if(EDIT.dirty){EDIT.mode='exit';EDIT.after=after;drawSheet();return}
+  endEdit();after&&after();
+}
+addEventListener('beforeunload',e=>{if(EDIT&&EDIT.dirty){e.preventDefault();e.returnValue=''}});
 function sides(){const c=cur(),s=spread(c);return s.length===1?[{side:c===0?'R':'L',k:s[0]}]:[{side:'L',k:s[0]},{side:'R',k:s[1]}]}
 function drawSheet(){
   if(!EDIT||!BK)return;
-  $('esName').textContent=BK.tag;
-  if(EDIT.protect){
-    $('esBody').innerHTML=`<div class="protect"><div><b>원본 시안은 직접 바꿀 수 없습니다</b><span>사본을 만들면 지금 이 쪽에서 바로 편집을 이어갈 수 있습니다</span></div><button class="bigbtn pri" id="esCopy">${SICON.file}사본 만들고 편집</button></div>`;
-    $('esCopy').onclick=async()=>{const c=cur();const nb=await duplicate(BK,false);if(!nb)return;EDIT=null;loadBook(nb.id,false,false,c);setHash(nb.id);syncVersionUI();ui();startEdit()};
-    $('esUndo').disabled=true;$('esInfoBtn').disabled=true;markSel();return;
+  $('esName').textContent=EDIT.rec.name||BK.tag;
+  $('esUndo').disabled=!EDIT.undo.length;$('esInfoBtn').disabled=false;
+  const sv=$('esSaveBtn');sv.disabled=!EDIT.dirty;sv.classList.toggle('dirtyb',EDIT.dirty);sv.querySelector('span').textContent=EDIT.dirty?'저장':'저장됨';
+  $('esState').textContent=EDIT.dirty?'저장하지 않은 변경이 있습니다':'';
+  if(EDIT.mode==='exit'){
+    $('esBody').innerHTML=`<div class="exitq"><b>저장하지 않은 변경이 있습니다</b><span>저장하지 않으면 마지막으로 저장한 상태로 되돌아갑니다</span></div><div class="acts3"><button class="bigbtn pri" data-op="exSave">${SICON.save}저장하고 닫기</button><button class="bigbtn warn" data-op="exDiscard">${SICON.rm}저장 안 함</button><button class="bigbtn ghost" data-op="cancel">${SICON.back}계속 편집</button></div>`;
+    return;
   }
-  $('esInfoBtn').disabled=false;$('esUndo').disabled=!EDIT.undo.length;
   const sd=sides();if(!sd.some(s=>s.side===EDIT.sel))EDIT.sel=sd[sd.length-1].side;
   const cur_=sd.find(s=>s.side===EDIT.sel),k=cur_.k,c=cur();
   const thumb=k=>k==='innerB'?`<i class="ep"></i>`:`<img src="${U(BK,'t',k==='innerF'?'flap':k)}" alt="">`;
@@ -1573,8 +1786,10 @@ function drawSheet(){
 }
 $('esBody').onclick=e=>{
   const s=e.target.closest('.pgsel');if(s){EDIT.sel=s.dataset.side;EDIT.mode='main';drawSheet();return}
-  const b=e.target.closest('[data-op]');if(!b||b.disabled||!EDIT||EDIT.protect)return;
+  const b=e.target.closest('[data-op]');if(!b||b.disabled||!EDIT)return;
   const op=b.dataset.op,k=sides().find(x=>x.side===EDIT.sel).k,j=innerIdx(k);
+  if(op==='exSave'){saveEdit().then(ok=>{if(ok){const a=EDIT&&EDIT.after;endEdit();a&&a()}});return}
+  if(op==='exDiscard'){discardEdit().then(()=>{const a=EDIT&&EDIT.after;endEdit();a&&a();toast('마지막 저장 상태로 되돌렸습니다')});return}
   if(op==='add'){EDIT.mode='add';drawSheet();return}
   if(op==='cancel'){EDIT.mode='main';drawSheet();return}
   if(op==='rep'||op==='repFlap'||op==='addFile'){pickFile(op==='addFile'?'add':'rep',op==='repFlap'?'flap':k,j);return}
@@ -1605,20 +1820,20 @@ async function mutate(fn,focusJ,msg){
   const r=EDIT.rec;
   if(!padPg)padPg={...(await pair(whiteC())),pad:true};
   EDIT.undo.push({pages:{...r.pages},inner:r.inner});if(EDIT.undo.length>30)EDIT.undo.shift();
-  await fn(r);r.updated=Date.now();
-  await saveRec(r,focusJ);
+  await fn(r);EDIT.dirty=true;
+  applyDraft(r,focusJ);
   if(msg)toast(msg);
 }
-async function saveRec(r,focusJ){
-  try{await DB.put(r)}catch(e){toast('저장하지 못했습니다');return}
+/* show the draft on the book right away; the database is touched only by 저장 */
+function applyDraft(r,focusJ){
   hydrate(r,BK);
   let c=cur();
   if(focusJ!=null&&focusJ>=0){const li=Math.floor(focusJ/2)+1;if(focusJ%2===0){c=li;EDIT.sel='R'}else{c=li+1;EDIT.sel='L'}}
   c=Math.min(c,r.inner/2+1);
   loadBook(BK.id,true,true,c);syncVersionUI();ui();drawSheet();
-  const s=$('esSave');s.textContent='저장됨';s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),1600);
 }
-$('esUndo').onclick=async()=>{if(!EDIT||!EDIT.undo.length)return;const r=EDIT.rec,u=EDIT.undo.pop();r.pages=u.pages;r.inner=u.inner;r.updated=Date.now();await saveRec(r,null);toast('되돌렸습니다')};
+$('esUndo').onclick=()=>{if(!EDIT||!EDIT.undo.length)return;const r=EDIT.rec,u=EDIT.undo.pop();r.pages=u.pages;r.inner=u.inner;EDIT.dirty=true;applyDraft(r,null);toast('되돌렸습니다')};
+$('esSaveBtn').onclick=()=>saveEdit();
 /* the selected page glows softly on the book itself */
 let selMesh=null;
 function markSel(){
@@ -1628,22 +1843,20 @@ function markSel(){
   if(selMesh&&selMesh.material.emissive)selMesh.material.emissive.setHex(0x2f6bff);else selMesh=null;
 }
 function pulseSel(t){if(selMesh)selMesh.material.emissiveIntensity=.045+.035*Math.sin(t*.004)}
-/* title, memo, paper and default binding */
+/* title, memo and default binding (paper is chosen in the 제본·종이 panel) */
 function fillInfo(){
   const r=EDIT&&EDIT.rec;if(!r)return;
-  $('iName').value=r.name||'';$('iMemo').value=r.memo||'';$('iCover').value=r.coverPaper||'';$('iInner').value=r.innerPaper||'';
+  $('iName').value=r.name||'';$('iMemo').value=r.memo||'';
   $('iBind').innerHTML=`<option value="">마지막에 고른 제본</option>`+BGROUPS.map(([g,t])=>`<optgroup label="${t}">${BINDS.filter(b=>b.g===g).map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</optgroup>`).join('');$('iBind').value=r.bind||'';
 }
 $('esInfoBtn').onclick=()=>{const h=$('esInfo').hidden;$('esInfo').hidden=!h;$('esInfoBtn').setAttribute('aria-expanded',h)};
-let infoT=0;
-for(const id of ['iName','iMemo','iCover','iInner','iBind'])$(id).addEventListener('input',()=>{clearTimeout(infoT);infoT=setTimeout(async()=>{
+for(const id of ['iName','iMemo','iBind'])$(id).addEventListener('input',()=>{
   const r=EDIT&&EDIT.rec;if(!r)return;
-  Object.assign(r,{name:$('iName').value.trim()||r.name,memo:$('iMemo').value.trim(),coverPaper:$('iCover').value.trim(),innerPaper:$('iInner').value.trim(),bind:$('iBind').value,updated:Date.now()});
-  try{await DB.put(r)}catch(e){}
-  BK.tag=BK.short=r.name;BK.memo=r.memo;BK.bind=r.bind;BK.spec=[r.coverPaper,r.innerPaper].filter(Boolean).join(' · ')||BK.spec;
+  Object.assign(r,{name:$('iName').value.trim()||r.name,memo:$('iMemo').value.trim(),bind:$('iBind').value});
+  BK.tag=BK.short=r.name;BK.memo=r.memo;BK.bind=r.bind;EDIT.dirty=true;
   if(id==='iBind'&&r.bind)setBinding(r.bind);
-  ui();drawSheet();const s=$('esSave');s.textContent='저장됨';s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),1600);
-},450)});
+  ui();drawSheet();
+});
 
 /* ---------- zoom: pages drawn from the PDF itself, re-rendered sharp at every zoom ---------- */
 const pdfDocs={};
@@ -1652,7 +1865,7 @@ async function bookDoc(b){
   if(pdfDocs[b.id])return pdfDocs[b.id];
   let data=null;
   if(b.user){const r=await DB.get(b.id);if(r&&r.pdf)data=await r.pdf.arrayBuffer()}
-  else if(b.pdf){data=await (await fetch(b.pdf)).arrayBuffer()}
+  if(!data&&typeof b.pdf==='string'){data=await (await fetch(b.pdf)).arrayBuffer()}
   if(!data)return null;
   await ensurePdfjs();
   return pdfDocs[b.id]=pdfjs.getDocument({data,cMapUrl:'./lib/pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'./lib/pdfjs/standard_fonts/'}).promise;
@@ -1718,7 +1931,7 @@ function neighbour(dir){const rb=readyB();if(!BK)return null;return rb[rb.indexO
 function dragSlide(px){const dir=px<0?1:-1,ok=!!neighbour(dir);slideT=px/innerWidth*4.2*(ok?1:.25)}
 function switchVersion(dir){
   const nb=neighbour(dir);
-  if(!nb||switching){slideT=-dir*.35;setTimeout(()=>{if(!switching)slideT=0},180);return}
+  if(!nb||switching||EDIT){slideT=-dir*.35;setTimeout(()=>{if(!switching)slideT=0},180);return}
   switching=true;snd.unlock();snd.flip(true,true);
   slideT=-dir*3.6;
   setTimeout(()=>{
@@ -1729,7 +1942,7 @@ function switchVersion(dir){
 /* a trackpad swipe arrives as many wheel events plus momentum; treat it as one gesture until it goes quiet */
 const wg={acc:0,fired:false,t:0,h:0};
 addEventListener('wheel',e=>{
-  if(view3d||document.body.classList.contains('shelf')||document.querySelector('.ov.open')||!BK)return;
+  if(view3d||EDIT||document.body.classList.contains('shelf')||document.querySelector('.ov.open')||!BK)return;
   const n=performance.now();
   if(n-wg.t>350){wg.acc=0;wg.fired=false}
   wg.t=n;
@@ -1755,7 +1968,7 @@ function syncVersionUI(){
 }
 $('vtabL').onclick=()=>switchVersion(-1);$('vtabR').onclick=()=>switchVersion(1);
 addEventListener('keydown',e=>{if((e.key==='v'||e.key==='V')&&!document.body.classList.contains('shelf')&&!document.querySelector('.ov.open'))switchVersion(neighbour(1)?1:-1)});
-$('bShelf').onclick=()=>{setHash('shelf');showShelf()};
+$('bShelf').onclick=()=>{const go=()=>{setHash('shelf');showShelf()};if(EDIT){requestExit(go);return}go()};
 function route(){
   if(hashGuard)return;
   const h=({before:'v1',after:'v2'})[location.hash.slice(1)]||location.hash.slice(1);
@@ -1763,7 +1976,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 renderShelf();storageNote();
-DB.all().then(rs=>{rs.sort((a,b)=>a.created-b.created).forEach(r=>{if(!BOOKS.some(b=>b.id===r.id))BOOKS.push(hydrate(r))});renderShelf();storageNote();if(location.hash.slice(1).startsWith('u'))route()}).catch(()=>{});
+DB.all().then(rs=>{rs.sort((a,b)=>a.created-b.created).forEach(r=>{const ex=BOOKS.find(b=>b.id===r.id);if(ex){if(r.orig)hydrate(r,ex)}else BOOKS.push(hydrate(r))});renderShelf();storageNote();if(location.hash.slice(1).startsWith('u'))route()}).catch(()=>{});
 mgr.onLoad=()=>{
   frameGoal();camT.copy(camG);camD=camDG;
   $('load').style.opacity=0;setTimeout(()=>$('load').remove(),1200);
