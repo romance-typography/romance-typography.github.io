@@ -27,7 +27,16 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 .mark b{font-size:17px;font-weight:650;letter-spacing:-.02em}
 .mark button{font-size:14px;font-weight:500;color:var(--sub);padding:4px 8px;margin:-4px -8px;border-radius:6px}
 .mark button:hover{color:var(--ink);background:var(--soft)}
-.tools{display:flex;gap:4px}
+.tools{display:flex;gap:2px;align-items:center}
+.tools .sep{width:14px}
+.tb .lb{display:none}
+@media(min-width:1180px){.tools .tb{width:auto;display:inline-flex;align-items:center;padding:0 11px 0 9px;gap:6px;flex:none}.tb .lb{display:inline;white-space:nowrap;font-size:13px;font-weight:550}.tb svg{flex:none}.tb::after{display:none}}
+.tb[aria-pressed=true]{background:var(--ink);color:#fff}
+.back{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 8px;margin-right:6px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:550;color:var(--ink)!important;transition:background .2s}
+.back:hover{background:#ececec}
+.back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ctip{position:fixed;z-index:7;left:0;top:0;pointer-events:none;padding:5px 10px;border-radius:999px;background:rgba(17,17,17,.86);color:#fff;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;transition:opacity .2s;translate:14px 16px}
+#ctip.on{opacity:1}
 .tb{position:relative;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--ink);transition:background .2s}
 .tb:hover{background:var(--soft)}
 .tb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -36,18 +45,21 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 .tb::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;translate:-50% -3px;white-space:nowrap;font-size:12px;font-weight:500;color:#fff;background:var(--ink);padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s,translate .15s}
 .tb:hover::after,.tb:focus-visible::after{opacity:1;translate:-50% 0}
 body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
-@media(max-width:620px){.head{padding:12px 12px}.mark{flex-direction:column;gap:0}.mark button{margin:0 -8px}#bFull,#bSnd{display:none}.tb::after{display:none}}
+@media(max-width:620px){.back span{display:none}.back{padding:0 8px}.tools .sep{width:4px}#bZoom{display:none}.head{padding:12px 12px}.mark{flex-direction:column;gap:0}.mark button{margin:0 -8px}#bFull,#bSnd{display:none}.tb::after{display:none}}
 </style>
 <header class="head">
-  <div class="mark"><b>Romance of Typography</b><button id="edLabel" title="다른 버전 보기">Version 1</button><span class="vdots" id="vdots" aria-hidden="true"></span></div>
+  <div class="mark"><button class="back" id="bShelf" aria-label="라이브러리로 돌아가기"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span>라이브러리</span></button><b>Romance of Typography</b><button id="edLabel" title="다른 버전 보기">Version 1</button><span class="vdots" id="vdots" aria-hidden="true"></span></div>
   <nav class="tools">
-    <button class="tb" id="bBind" data-tip="제본 형태" aria-label="제본 형태 설정" aria-pressed="false" aria-controls="bindPanel"><svg viewBox="0 0 24 24"><path d="M6 3.5h11.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H6"/><path d="M6 3.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2"/><path d="M6 6.5v1M6 11.5v1M6 16.5v1"/></svg></button>
-    <button class="tb" id="b3d" data-tip="360° 돌려 보기" aria-label="360도 돌려 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V21"/></svg></button>
-    <button class="tb" id="bShelf" data-tip="처음으로" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="1"/><rect x="13.5" y="4" width="7" height="16" rx="1"/></svg></button>
-    <button class="tb" id="bIdx" data-tip="차례" aria-label="차례"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-    <button class="tb" id="bZoom" data-tip="크게 보기" aria-label="크게 보기"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>
-    <button class="tb" id="bSnd" data-tip="종이 소리" aria-label="종이 소리" aria-pressed="true"><svg class="on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
-    <button class="tb" id="bFull" data-tip="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="tb" id="bEdit" data-tip="페이지 편집" aria-label="이 시안 페이지 편집"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span class="lb">편집</span></button>
+    <button class="tb" id="bBind" data-tip="제본 형태" aria-label="제본 형태 설정" aria-pressed="false" aria-controls="bindPanel"><svg viewBox="0 0 24 24"><path d="M6 3.5h11.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H6"/><path d="M6 3.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2"/><path d="M6 6.5v1M6 11.5v1M6 16.5v1"/></svg><span class="lb">제본</span></button>
+    <i class="sep"></i>
+    <button class="tb" id="b3d" data-tip="360° 돌려 보기" aria-label="360도 돌려 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V21"/></svg><span class="lb">360°</span></button>
+    
+    <button class="tb" id="bIdx" data-tip="차례" aria-label="차례"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lb">차례</span></button>
+    <button class="tb" id="bZoom" data-tip="크게 보기" aria-label="크게 보기"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="lb">확대</span></button>
+    <i class="sep"></i>
+    <button class="tb" id="bSnd" data-tip="종이 소리" aria-label="종이 소리" aria-pressed="true"><svg class="on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg><span class="lb">소리</span></button>
+    <button class="tb" id="bFull" data-tip="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lb">전체</span></button>
   </nav>
 </header>
 
@@ -72,11 +84,12 @@ body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
 body.pnlon .panel{transform:none;visibility:visible}
 .pnh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:20px 18px 14px;border-bottom:1px solid var(--line)}
 .pnh b{font-size:16px;font-weight:650;letter-spacing:-.02em}.pnh p{margin:3px 0 0;font-size:12px;color:var(--sub)}
-.opts{overflow:auto;padding:12px;display:grid;gap:8px;align-content:start}
-.opt{display:grid;grid-template-columns:64px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid var(--line);text-align:left;transition:border-color .2s,background .2s}
+.opts{overflow:auto;padding:6px 12px 24px;display:grid;gap:22px;align-content:start}
+.bgrp{display:grid;gap:6px}.bgh{margin:10px 4px 2px;display:flex;align-items:baseline;gap:8px}.bgh b{font-size:12px;font-weight:700;letter-spacing:.04em}.bgh span{font-size:11px;color:var(--sub)}
+.opt{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid transparent;background:#f7f7f6;text-align:left;transition:border-color .2s,background .2s}
 .opt:hover{background:var(--soft)}
 .opt[aria-checked=true]{border-color:var(--ink);background:#fafafa}
-.opt svg.il{width:64px;height:52px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.opt svg.il{width:56px;height:46px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
 .opt b{display:block;font-size:14px;font-weight:650}.opt b small{font-size:11px;font-weight:500;color:var(--sub);margin-left:6px}
 .opt span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
 .opt i{width:20px;height:20px;border-radius:50%;border:1.5px solid #cfcfcf;display:grid;place-items:center}
@@ -130,7 +143,7 @@ canvas#gl.pan{cursor:grab}canvas#gl.panning{cursor:grabbing}
 <div class="hint off" id="hint"><svg viewBox="0 0 30 14"><path d="M6 2 1.5 7 6 12M24 2l4.5 5L24 12M2 7h26"/></svg><span id="hintTxt">트랙패드를 좌우로 밀면 다른 버전으로 넘어갑니다</span></div>
 <div id="vtoast" aria-live="polite"></div>
 <aside class="panel" id="bindPanel" aria-label="제본 형태" aria-hidden="true">
-  <div class="pnh"><div><b>제본 형태</b><p>누르면 바로 바뀝니다 · 실제 사양은 무선 제본</p></div><button class="x" id="bindClose" aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
+  <div class="pnh"><div><b>제본 형태</b><p>누르면 바로 바뀝니다 · 지금 <span id="bindNow">무선 제본</span></p></div><button class="x" id="bindClose" aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
   <div class="opts" id="bindOpts"></div>
 </aside>
 <div class="gizmo" id="gizmo" role="group" aria-label="시점 기즈모">
@@ -222,43 +235,122 @@ button.bk:focus-visible{outline:none}
 .bk.soon{opacity:.5;cursor:default}
 .bk.soon .ph{position:absolute;inset:8%;display:grid;place-items:center;border:1px dashed #b9bfcc;font-size:14px;color:#7a8296}
 @media(max-width:620px){.books{--cw:max(110px,min(42vw,calc((100dvh - 360px)/1.42)));gap:18px}.bk b{font-size:15px}.bk small{font-size:11px}.bk .go{height:32px;padding:0 12px;font-size:12px}}
-/* library: every shelf slot shares one rhythm — index · cover on a tinted plinth · title · meta — so items read as separate without drawn lines */
-.lib{max-width:1240px;margin:0 auto;padding:clamp(28px,6vh,72px) clamp(18px,4vw,48px) 80px}
-.lh{margin-bottom:clamp(28px,5vh,56px)}
+/* library: one rhythm per slot — index · cover on a tinted plinth · title · meta · actions — so items separate without drawn lines */
+.lib{max-width:1240px;margin:0 auto;padding:clamp(28px,6vh,64px) clamp(18px,4vw,48px) 80px}
+.lh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .lh .eyebrow{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
 .lh h1{margin:0;font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
 .lh .by{margin:12px 0 0;font-size:14px;color:var(--sub)}
-.shelfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(14px,2vw,24px) clamp(14px,2vw,24px)}
-.slot{position:relative;display:grid;grid-template-rows:auto auto auto;gap:0;text-align:left;border-radius:18px;padding:12px 12px 16px;transition:background .25s}
-.slot .pl{position:relative;display:grid;place-items:center;aspect-ratio:4/4.6;border-radius:12px;background:#f3f3f1;overflow:hidden;transition:background .3s}
+.addbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;transition:transform .2s,box-shadow .2s}
+.addbtn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.addbtn svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.chips{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#f3f3f2}
+.chips button{height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:550;color:var(--sub);transition:background .2s,color .2s}
+.chips button em{font-style:normal;font-variant-numeric:tabular-nums;margin-left:3px;color:#a5a5a5}
+.chips button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.chips button[aria-selected=true] em{color:var(--sub)}
+.sort{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+.sort select{appearance:none;height:36px;padding:0 32px 0 14px;border-radius:999px;border:0;background:#f3f3f2;font:inherit;font-weight:550;color:var(--ink);cursor:pointer}
+.sort svg{position:absolute;right:11px;width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:1.8;pointer-events:none}
+.shelfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,228px),1fr));gap:clamp(14px,2vw,22px)}
+.slot{position:relative;display:grid;align-content:start;border-radius:18px;padding:10px 10px 12px;transition:background .25s}
+.slot:hover,.slot:focus-within{background:#fafafa}
+.slot .pl{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/4.6;border-radius:12px;background:#f3f3f1;overflow:hidden;transition:background .3s}
 .slot:nth-child(4n+2) .pl{background:#f0f1f3}.slot:nth-child(4n+3) .pl{background:#f4f2ef}.slot:nth-child(4n+4) .pl{background:#eff2f0}
 .slot .no{position:absolute;left:14px;top:12px;z-index:2;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#9a9a9a}
-.slot .kind{position:absolute;right:12px;top:10px;z-index:2;font-size:11px;font-weight:600;color:#8a8a8a;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.75)}
-.slot .cv{position:relative;width:58%;aspect-ratio:148/210;transition:transform .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.14)) drop-shadow(0 12px 18px rgba(0,0,0,.14))}
+.slot .kind{position:absolute;right:12px;top:10px;z-index:2;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.8);color:#7a7a7a}
+.slot .kind.u{background:#111;color:#fff}
+.slot .cv{position:relative;width:56%;aspect-ratio:148/210;transition:transform .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.14)) drop-shadow(0 12px 18px rgba(0,0,0,.14))}
 .slot .cv::before{content:"";position:absolute;inset:1px -3px -3px 1px;background:linear-gradient(90deg,transparent 96%,#ecebe7 96%,#d6d3cd),linear-gradient(0deg,#dcd9d3 0 3px,transparent 3px);border-radius:0 2px 2px 0}
 .slot .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#e8ebf2}
 .slot .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.12) 1.4%,rgba(0,0,0,.05) 3%,transparent 6%)}
+.slot .peek{position:absolute;left:50%;bottom:14px;z-index:2;translate:-50% 6px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;opacity:0;transition:opacity .25s,translate .25s;white-space:nowrap}
+.slot .open{display:block;width:100%;border-radius:12px;text-align:left}
+.slot .open:hover .cv,.slot .open:focus-visible .cv{transform:translateY(-6px) rotate(-1.2deg)}
+.slot .open:hover .peek,.slot .open:focus-visible .peek{opacity:1;translate:-50% 0}
+.slot .open:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.slot.pick .cv{transform:scale(1.05) translateY(-8px)}
 .slot .tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;padding:14px 4px 0}
 .slot .tx b{font-size:15px;font-weight:650;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot .tx em{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;color:var(--sub);align-self:center}
 .slot .tx small{grid-column:1/-1;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-button.slot:hover,button.slot:focus-visible{background:#fafafa;outline:none}
-button.slot:hover .cv,button.slot:focus-visible .cv{transform:translateY(-6px) rotate(-1.2deg)}
-.slot.pick .cv{transform:scale(1.05) translateY(-8px)}
-.slot .del{position:absolute;right:20px;bottom:20px;z-index:3;height:28px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--sub);opacity:0;transition:opacity .2s,background .2s,color .2s}
-.slot:hover .del,.slot:focus-within .del,.slot .del.ask{opacity:1}
-.slot .del:hover{background:#f1f1f1;color:var(--ink)}
-.slot .del.ask{background:#d9342b;color:#fff}
+.slot .tx small.memo{color:#8b8b8b}
+.slot .acts{display:flex;gap:4px;padding:10px 0 0;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:550;color:#444;background:#f2f2f1;transition:background .2s,color .2s}
+.act svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act:hover{background:#e7e7e6;color:var(--ink)}
+.act.pri{background:var(--ink);color:#fff}.act.pri:hover{background:#333}
+.act.del{margin-left:auto;background:transparent;color:#9a9a9a}.act.del:hover{background:#fdecea;color:#c0392b}
+.act.del.ask{background:#d9342b;color:#fff}
+.slot.add .open{cursor:pointer}
 .slot.add .pl{background:transparent;background-image:radial-gradient(circle,#cfcfcf 1.2px,transparent 1.4px);background-size:14px 14px}
 .slot.add .plus{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .3s}
 .slot.add .plus svg{width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
-button.slot.add:hover .plus{transform:scale(1.08) rotate(90deg)}
-.slot.add.drag .pl{background-color:#f3f5fb}
+.slot.add .open:hover .plus{transform:scale(1.08) rotate(90deg)}
+.slot.add .tip{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:var(--sub)}
 .slot.busy{pointer-events:none}
-.slot.busy .pl{background:#f3f3f1}
 .slot .prog{display:grid;justify-items:center;gap:10px;font-size:12px;color:var(--sub);text-align:center;padding:0 16px}
-.slot .prog i{display:block;width:120px;height:3px;border-radius:3px;background:#e2e2e2;overflow:hidden}.slot .prog u{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.slot .prog i,.busy i{display:block;width:120px;height:3px;border-radius:3px;background:#e2e2e2;overflow:hidden}.slot .prog u,.busy u{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
 .slot .err{color:#c0392b}
+.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--sub);font-size:14px}
+.snote{margin:28px 4px 0;font-size:12px;color:#9a9a9a}
+.dropzone{position:fixed;inset:12px;z-index:25;display:grid;place-items:center;border-radius:24px;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 2px var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
+.dropzone.on{opacity:1}
+.dropzone div{display:grid;justify-items:center;gap:8px;text-align:center}
+.dropzone svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.2s ease-in-out infinite}
+.dropzone b{font-size:20px;letter-spacing:-.02em}.dropzone span{font-size:13px;color:var(--sub)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+/* editor */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;background:#f2f2f1;transition:background .2s}
+.btn:hover{background:#e7e7e6}
+.btn.pri{background:var(--ink);color:#fff;padding:0 20px}.btn.pri:hover{background:#333}
+.btn.ghost{background:transparent}.btn.ghost:hover{background:#f2f2f1}
+.edact{display:flex;align-items:center;gap:6px}
+.dirty{font-size:12px;color:#b26b00;margin-right:6px;opacity:0;transition:opacity .2s}.dirty.on{opacity:1}
+.edn{font-weight:400;color:var(--sub);margin-left:6px}
+.edbody{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:0}
+.edside{overflow:auto;padding:22px clamp(16px,2.4vw,28px);display:grid;gap:16px;align-content:start;background:#fafafa}
+.fld{display:grid;gap:6px}.fld span{font-size:12px;font-weight:600;color:var(--sub)}
+.fld input,.fld textarea,.fld select{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid transparent;background:#fff;font:inherit;font-size:14px;color:var(--ink);box-shadow:0 0 0 1px #e8e8e8;transition:box-shadow .2s,border-color .2s;resize:vertical}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--ink);box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.edtools{display:grid;gap:8px}.edtools .btn{justify-content:flex-start;background:#fff;box-shadow:0 0 0 1px #e8e8e8}.edtools .btn:hover{background:#f4f4f4}
+.cap{margin:10px 0 0;font-size:11px;font-weight:700;letter-spacing:.06em;color:#9a9a9a}
+.edstat{margin:4px 0 0;font-size:12px;color:var(--sub);line-height:1.5}
+.edpages{overflow:auto;padding:22px clamp(16px,3vw,36px) 60px;display:grid;gap:30px;align-content:start}
+.egrp{display:grid;gap:12px}.egrp>p{margin:0;display:flex;gap:8px;align-items:baseline}.egrp>p b{font-size:13px;font-weight:700}.egrp>p span{font-size:12px;color:var(--sub)}
+.etiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:18px 12px}
+.etile{position:relative;display:grid;gap:6px;justify-items:center;border-radius:12px;padding:8px 8px 6px;transition:background .2s,opacity .2s}
+.etile:hover{background:#f6f6f5}
+.etile .im{position:relative;width:100%;aspect-ratio:148/210;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 4px 10px rgba(0,0,0,.06);overflow:hidden}
+.etile.flapt .im{aspect-ratio:70/210;width:48%}
+.etile .im img{width:100%;height:100%;object-fit:cover;display:block}
+.etile .lbl{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.etile .lbl small{font-weight:400;color:var(--sub);margin-left:4px}
+.etile .grip{position:absolute;left:12px;top:12px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:grab;opacity:0;transition:opacity .2s}
+.etile .grip svg{width:12px;height:12px;fill:#666}
+.etile .ops{position:absolute;left:8px;right:8px;bottom:30px;display:flex;justify-content:center;gap:4px;opacity:0;translate:0 4px;transition:opacity .2s,translate .2s}
+.etile:hover .ops,.etile:focus-within .ops{opacity:1;translate:0 0}
+.etile:hover .grip{opacity:1}
+.etile .ops button{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(17,17,17,.88);color:#fff}
+.etile .ops button:hover{background:#000}
+.etile .ops button.rm:hover{background:#c0392b}
+.etile .ops svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.etile[draggable=true]{cursor:grab}
+.etile.dragging{opacity:.35}
+.etile.over-l::before,.etile.over-r::after{content:"";position:absolute;top:8px;bottom:30px;width:3px;border-radius:3px;background:#2f6bff}
+.etile.over-l::before{left:-7px}.etile.over-r::after{right:-7px}
+.etile.hl .im{outline:2px solid #2f6bff;outline-offset:3px}
+.etile.new .im{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}}
+.etile.pad .im{background:repeating-linear-gradient(45deg,#fff 0 8px,#f6f6f6 8px 16px)}
+.ov .busy{position:absolute;inset:0;z-index:5;display:none;place-items:center;align-content:center;gap:12px;background:rgba(255,255,255,.8);font-size:13px;color:var(--sub)}
+.ov .busy.on{display:grid}
+.toast{position:fixed;left:50%;bottom:28px;z-index:40;translate:-50% 10px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,translate .3s;white-space:nowrap}
+.toast.on{opacity:1;translate:-50% 0}
+@media(max-width:760px){.edbody{grid-template-columns:1fr;overflow:auto}.edside,.edpages{overflow:visible}.etiles{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.etile .ops{opacity:1;translate:0 0}.ovh p{display:none}}
+
 #bload{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:10;display:grid;justify-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s;font-size:12px;color:var(--sub)}
 #bload.on{opacity:1}
 #bload i{display:block;width:120px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}#bload i u{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
@@ -266,14 +358,56 @@ button.slot.add:hover .plus{transform:scale(1.08) rotate(90deg)}
 <section id="shelf" aria-label="라이브러리">
   <div class="lib">
     <header class="lh">
-      <p class="eyebrow">Library</p>
-      <h1>Romance of Typography</h1>
-      <p class="by">김태형 · A5 책 제본 시안 보관함 — <span id="libCount"></span></p>
+      <div>
+        <p class="eyebrow">Library</p>
+        <h1>Romance of Typography</h1>
+        <p class="by">김태형 · A5 책 제본 시안 보관함</p>
+      </div>
+      <button class="addbtn" id="addTop"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>PDF로 새 시안</button>
     </header>
+    <div class="lbar">
+      <div class="chips" role="tablist" aria-label="보기 필터" id="libFilter">
+        <button role="tab" data-f="all" aria-selected="true">전체 <em id="cAll"></em></button>
+        <button role="tab" data-f="orig" aria-selected="false">원본 <em id="cOrig"></em></button>
+        <button role="tab" data-f="user" aria-selected="false">내 시안 <em id="cUser"></em></button>
+      </div>
+      <label class="sort"><span>정렬</span><select id="libSort"><option value="added">추가한 순</option><option value="new">최근 수정 순</option><option value="name">이름 순</option></select><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></label>
+    </div>
     <div class="shelfgrid" id="shelfRow"></div>
+    <p class="snote" id="libNote"></p>
   </div>
+  <div class="dropzone" id="dropZone" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5"/></svg><b>여기에 PDF를 놓으세요</b><span>놓는 즉시 새 시안 책으로 만들어집니다</span></div></div>
   <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden>
 </section>
+<div class="ov" id="ovEdit" role="dialog" aria-label="시안 편집">
+  <div class="ovh"><div><h2>시안 편집 <span id="edName" class="edn"></span></h2><p>쪽을 끌어 순서를 바꾸고, 쪽 위에 마우스를 올리면 교체 · 삭제할 수 있습니다</p></div>
+    <div class="edact"><span class="dirty" id="edDirty">저장하지 않은 변경</span><button class="btn ghost" id="edCancel" data-close>취소</button><button class="btn pri" id="edSave">저장</button></div></div>
+  <div class="edbody">
+    <aside class="edside">
+      <label class="fld"><span>제목</span><input id="fName" maxlength="60" autocomplete="off"></label>
+      <label class="fld"><span>메모</span><textarea id="fMemo" rows="3" maxlength="200" placeholder="이 시안에서 바꾼 점을 적어 두세요"></textarea></label>
+      <div class="two">
+        <label class="fld"><span>표지 종이</span><input id="fCover" maxlength="40" placeholder="블루펄 200g"></label>
+        <label class="fld"><span>내지 종이</span><input id="fInner" maxlength="40" placeholder="미색 모조 100g"></label>
+      </div>
+      <label class="fld"><span>열 때 기본 제본</span><select id="fBind"></select></label>
+      <div class="edtools">
+        <p class="cap">쪽 더하기</p>
+        <button class="btn" id="edAddFile"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>PDF · 이미지로 쪽 추가</button>
+        <button class="btn" id="edAddBlank"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="1"/></svg>빈 쪽 추가</button>
+        <p class="cap">통째로 바꾸기</p>
+        <button class="btn" id="edReplaceAll"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>새 PDF로 전체 교체</button>
+      </div>
+      <p class="edstat" id="edStat"></p>
+    </aside>
+    <div class="edpages" id="edPages"></div>
+  </div>
+  <input type="file" id="edFile" accept="application/pdf,.pdf,image/*" hidden>
+  <div class="busy" id="edBusy"><i><u></u></i><span>처리 중</span></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<div id="ctip" aria-hidden="true"></div>
 <div id="bload" aria-live="polite"><i><u id="bbar"></u></i><span>책을 펼치는 중</span></div>
 <div class="fail" id="fail">이 기기에서는 3D 보기를 지원하지 않습니다.</div>
 
@@ -301,10 +435,16 @@ const U=(b,dir,k)=>b.files?(dir==='t'?(b.files.t[k]||b.files.p[k]):(b.files.p[k]
 const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
 /* binding presets: gutter = how much the pages curve up into the spine; cover stiffness; board overhang */
 const BINDS=[
-  {id:'perfect',name:'무선 제본',en:'Perfect binding',desc:'책등을 접착제로 붙인 단행본 방식',gutter:1,stiff:.86,over:0},
-  {id:'saddle',name:'중철 제본',en:'Saddle stitch',desc:'가운데를 철심으로 박은 얇은 책자',gutter:.7,stiff:.4,over:0,staples:true},
-  {id:'hard',name:'양장 제본',en:'Hardcover',desc:'두꺼운 보드로 표지를 감싼 하드커버',gutter:1,stiff:.985,over:1},
-  {id:'spiral',name:'스프링 제본',en:'Spiral binding',desc:'링으로 엮어 완전히 펼쳐지는 방식',gutter:0,stiff:.86,over:0,coil:true}];
+  {id:'perfect',g:'soft',name:'무선 제본',en:'Perfect',desc:'책등을 접착제로 붙인 단행본 방식 · 실제 사양',gutter:1,stiff:.86,over:0},
+  {id:'saddle',g:'soft',name:'중철 제본',en:'Saddle stitch',desc:'가운데를 철심 두 개로 박은 얇은 책자',gutter:.7,stiff:.4,over:0,staples:true},
+  {id:'sewn',g:'soft',name:'누드 사철',en:'Exposed sewn',desc:'실로 엮은 책등이 드러나 평평하게 펼쳐짐',gutter:.42,stiff:.55,over:0,threads:true},
+  {id:'hard',g:'hard',name:'각양장',en:'Square-back',desc:'두꺼운 보드와 평평한 책등의 하드커버',gutter:1,stiff:.985,over:1,spine:'flat'},
+  {id:'round',g:'hard',name:'둥근 양장',en:'Round-back',desc:'책등을 둥글게 굴린 클래식 하드커버',gutter:1.15,stiff:.985,over:1,spine:'round'},
+  {id:'spiral',g:'metal',name:'스프링',en:'Spiral',desc:'코일 한 줄로 엮어 360° 넘어가는 방식',gutter:0,stiff:.86,over:0,coil:'spiral'},
+  {id:'wireo',g:'metal',name:'트윈링',en:'Wire-O',desc:'은색 이중 링 · 좌우 페이지 높이가 맞음',gutter:0,stiff:.86,over:0,coil:'wireo'},
+  {id:'binder',g:'metal',name:'3공 바인더',en:'Ring binder',desc:'큰 링 세 개 · 낱장을 끼우고 뺄 수 있음',gutter:0,stiff:.9,over:0,coil:'binder'},
+  {id:'bolt',g:'metal',name:'볼트 제본',en:'Screw post',desc:'금속 나사 두 개로 조인 견본집 방식',gutter:1.25,stiff:.8,over:0,posts:true}];
+const BGROUPS=[['soft','소프트커버','종이 표지'],['hard','하드커버','보드 표지'],['metal','링 · 금속','펼침이 자유로운 방식']];
 let BC=BINDS[0];try{BC=BINDS.find(b=>b.id===localStorage.getItem('rot-bind'))||BINDS[0]}catch(e){}
 const leaves=[];
 function leafData(){
@@ -507,23 +647,71 @@ function buildMeshes(){
     bookG.add(lf.fm,lf.bm);applyTex(lf);
   }
 }
-/* binding hardware: staples for saddle stitch, wire rings for spiral */
+/* binding hardware: staples, threads, spines, coils, rings and posts */
 const metal=new THREE.MeshStandardMaterial({color:0xc4c8ce,metalness:.9,roughness:.32});
 const wire=new THREE.MeshStandardMaterial({color:0x2b2d31,metalness:.75,roughness:.35});
+const thread=new THREE.MeshStandardMaterial({color:0xe9dfca,roughness:.9});
+const signat=new THREE.MeshStandardMaterial({color:0xf3ead6,roughness:.95});
+const cloth=new THREE.MeshStandardMaterial({color:0x2d3f78,roughness:.75,side:THREE.DoubleSide});
 const staples=new THREE.Group();
 for(const zz of [-.27,.27]){const m=new THREE.Mesh(new THREE.BoxGeometry(.006,.003,.15),metal);m.position.set(.002,0,zz*H);m.castShadow=true;staples.add(m)}
 bookG.add(staples);
-const coil=new THREE.Group();bookG.add(coil);
-function buildCoil(){
-  coil.clear();
-  const top=zr(0),R=Math.max(.04,top/2+.03),n=24,tg=new THREE.TorusGeometry(R,.0055,8,32);
-  for(let k=0;k<n;k++){const m=new THREE.Mesh(tg,wire);m.position.set(-.012,top/2,(k/(n-1)-.5)*H*.92);m.castShadow=true;coil.add(m)}
+const coil=new THREE.Group(),spineG=new THREE.Group(),posts=new THREE.Group();bookG.add(coil,spineG,posts);
+const clearG=g=>{g.traverse(o=>{if(o.geometry)o.geometry.dispose()});g.clear()};
+function buildCoil(kind){
+  clearG(coil);const top=zr(0);
+  if(kind==='binder'){
+    const R=top/2+.07,tg=new THREE.TorusGeometry(R,.011,12,48);
+    for(const z of [-.36,0,.36]){const m=new THREE.Mesh(tg,metal);m.position.set(-.02,top/2,z*H);m.castShadow=true;coil.add(m)}
+    return;
+  }
+  const twin=kind==='wireo',R=Math.max(.04,top/2+.03),n=twin?17:24,tg=new THREE.TorusGeometry(R,twin?.0042:.0055,8,32),mat=twin?metal:wire;
+  for(let k=0;k<n;k++){const z=(k/(n-1)-.5)*H*.92;
+    for(const dz of twin?[-.009,.009]:[0]){const m=new THREE.Mesh(tg,mat);m.position.set(-.012,top/2,z+dz);m.castShadow=true;coil.add(m)}}
+}
+function buildSpine(kind){
+  clearG(spineG);const top=zr(0),hh=H+(BC.over?.09:0);
+  if(kind==='flat'){const m=new THREE.Mesh(new THREE.BoxGeometry(.014,top+.02,hh),cloth);m.position.set(-.007,top/2,0);m.castShadow=true;spineG.add(m)}
+  if(kind==='round'){const r=top/2+.012,m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hh,28,1,true,Math.PI,Math.PI),cloth);m.rotation.x=Math.PI/2;m.position.set(0,top/2,0);m.castShadow=true;spineG.add(m)}
+  if(kind==='threads'){
+    /* exposed signatures: cream folds with kettle stitches running through them */
+    const sig=Math.max(3,Math.round(L/3)),blk=new THREE.Mesh(new THREE.BoxGeometry(.003,top,H*.995),signat);blk.position.set(-.0016,top/2,0);spineG.add(blk);
+    const sg=new THREE.BoxGeometry(.0016,.0016,.05);
+    for(let j=0;j<sig;j++){const y=(j+.5)/sig*top;for(const z of [-.42,-.21,0,.21,.42]){const m=new THREE.Mesh(sg,thread);m.position.set(-.0034,y,z*H);spineG.add(m)}}
+    for(const z of [-.42,.42]){const m=new THREE.Mesh(new THREE.BoxGeometry(.0016,top*.96,.0016),thread);m.position.set(-.0034,top/2,z*H);spineG.add(m)}
+  }
+}
+function buildPosts(){
+  clearG(posts);const top=zr(0);
+  const cg=new THREE.CylinderGeometry(.009,.009,top+.012,20),hg=new THREE.CylinderGeometry(.024,.024,.004,32);
+  for(const z of [-.3,.3]){
+    const c=new THREE.Mesh(cg,metal);c.position.set(.045,top/2,z*H);posts.add(c);
+    for(const y of [-.001,top+.004]){const h=new THREE.Mesh(hg,metal);h.position.set(.045,y,z*H);h.castShadow=true;posts.add(h)}
+  }
+}
+/* spine-side hardware only makes sense while the book is shut; mirror it when shut from the back */
+let spineTint=false;
+function updSpine(){
+  if(!leaves.length||(!spineG.children.length&&!posts.children.length))return;
+  const fc=leaves[0].th<.18,bc=leaves[L-1].th>PI-.18;
+  spineG.visible=fc||bc;spineG.scale.x=bc&&!fc?-1:1;
+  posts.visible=fc||bc;posts.scale.x=bc&&!fc?-1:1;
+  if(!spineTint&&thumbs.cover&&thumbs.cover.image&&thumbs.cover.image.width){
+    spineTint=true;
+    try{const im=thumbs.cover.image,c=document.createElement('canvas');c.width=4;c.height=16;const x=c.getContext('2d');x.drawImage(im,0,0,Math.max(1,im.width*.04),im.height,0,0,4,16);
+      const d=x.getImageData(0,0,4,16).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;
+      cloth.color.setRGB(r/n/255,g/n/255,b/n/255,THREE.SRGBColorSpace)}catch(e){}}
 }
 function applyBinding(){
-  for(const lf of leaves){if(!lf.cover)continue;lf.stiff=BC.stiff;lf.w=W+(BC.over?.05:0);lf.h=H+(BC.over?.09:0);lf.dirty=true}
+  for(const lf of leaves){if(!lf.cover)continue;lf.stiff=BC.stiff;lf.w=W+(BC.over?.05:0);lf.h=H+(BC.over?.09:0)}
   for(const lf of leaves)lf.dirty=true;
-  staples.visible=!!BC.staples&&!!leaves.length;staples.children.forEach(m=>m.position.y=ROOT+T*.32*(L/2)+.002);
-  coil.visible=!!BC.coil&&!!leaves.length;if(BC.coil&&leaves.length)buildCoil();
+  const has=!!leaves.length;
+  staples.visible=!!BC.staples&&has;staples.children.forEach(m=>m.position.y=ROOT+T*.32*(L/2)+.002);
+  coil.visible=!!BC.coil&&has;if(BC.coil&&has)buildCoil(BC.coil);else clearG(coil);
+  if(has&&(BC.spine||BC.threads))buildSpine(BC.spine||'threads');else clearG(spineG);
+  if(has&&BC.posts)buildPosts();else clearG(posts);
+  spineTint=false;updSpine();
+  const bn=document.getElementById('bindNow');if(bn)bn.textContent=BC.name;
   updBlocks();
 }
 function disposeMeshes(){
@@ -731,9 +919,11 @@ canvas.addEventListener('pointermove',e=>{
       else cursor='pointer';
     }
     canvas.style.cursor=onBook(p)?cursor:'grab';
+    const tipT=!onBook(p)?(BOOKS.filter(b=>b.ready).length>1&&!view3d?'끌어서 다른 시안 보기':''):cursor==='grab'?'끌어서 넘기기':'';
+    const ct=$('ctip');ct.textContent=tipT;ct.classList.toggle('on',!!tipT);ct.style.left=e.clientX+'px';ct.style.top=e.clientY+'px';
   }
 });
-function endPointer(e){
+function endPointer(e){$('ctip').classList.remove('on');
   if(!down||view3d){down=null;return}
   if(down.pan){
     canvas.classList.remove('panning');
@@ -851,7 +1041,7 @@ function showHint(txt,ms=5200){$('hintTxt').textContent=txt;$('hint').classList.
 function hideHint(){$('hint').classList.add('off')}
 
 const open=id=>{$(id).classList.add('open');$(id).querySelector('[data-close]').focus()};
-const closeAll=()=>{document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));canvas.focus()};
+const closeAll=()=>{if($('ovEdit').classList.contains('open')){askCancel();return}document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));canvas.focus()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 const thumbImg=k=>k==='innerB'?`<i class="blank"></i>`:k==='innerF'?`<img src="${U(BK,'t','flap')}" alt="" style="width:${Math.round(118*.7048)}px;object-fit:cover;object-position:left;background:${endpaperColor}">`:`<img src="${U(BK,'t',imgKey(k))}" alt="" loading="lazy" ${/^\d/.test(k)?'class="ink"':''}>`;
 function buildGrid(){
@@ -919,13 +1109,19 @@ $('b3d').onclick=()=>setView3d(!view3d);
 const BIND_IL={
   perfect:'<rect x="14" y="8" width="40" height="36" rx="1.5"/><path d="M14 8v36M18 8v36" stroke-width="2.2"/>',
   saddle:'<path d="M32 10 8 16v26l24-6 24 6V16z"/><path d="M32 10v26"/><path d="M30.5 16h3M30.5 29h3" stroke-width="2.4"/>',
+  sewn:'<rect x="16" y="8" width="38" height="36" rx="1.5"/><path d="M11 8h5v36h-5z"/><path d="M11 14h5M11 22h5M11 30h5M11 38h5" stroke-dasharray="1.6 1.4"/>',
   hard:'<rect x="10" y="5" width="46" height="42" rx="2"/><rect x="15" y="9" width="38" height="34" rx="1"/><path d="M10 5v42" stroke-width="3"/>',
-  spiral:'<rect x="18" y="8" width="38" height="36" rx="1.5"/><path d="M18 12c-6 0-6 4 0 4M18 19c-6 0-6 4 0 4M18 26c-6 0-6 4 0 4M18 33c-6 0-6 4 0 4"/>'};
-$('bindOpts').innerHTML=BINDS.map(b=>`<button class="opt" role="radio" data-id="${b.id}" aria-checked="${b.id===BC.id}"><svg class="il" viewBox="0 0 64 52">${BIND_IL[b.id]}</svg><span><b>${b.name}<small>${b.en}</small></b><span>${b.desc}</span></span><i></i></button>`).join('');
+  round:'<rect x="14" y="5" width="42" height="42" rx="2"/><path d="M14 5c-7 4-7 38 0 42"/><rect x="18" y="9" width="35" height="34" rx="1"/>',
+  spiral:'<rect x="18" y="8" width="38" height="36" rx="1.5"/><path d="M18 12c-6 0-6 4 0 4M18 19c-6 0-6 4 0 4M18 26c-6 0-6 4 0 4M18 33c-6 0-6 4 0 4"/>',
+  wireo:'<rect x="18" y="8" width="38" height="36" rx="1.5"/><path d="M18 11c-6 0-6 4 0 4M18 13.5c-6 0-6 4 0 4M18 23c-6 0-6 4 0 4M18 25.5c-6 0-6 4 0 4M18 35c-6 0-6 4 0 4M18 37.5c-6 0-6 4 0 4"/>',
+  binder:'<rect x="20" y="6" width="36" height="40" rx="1.5"/><circle cx="20" cy="13" r="5"/><circle cx="20" cy="26" r="5"/><circle cx="20" cy="39" r="5"/>',
+  bolt:'<rect x="12" y="8" width="42" height="36" rx="1.5"/><circle cx="20" cy="15" r="3"/><circle cx="20" cy="37" r="3"/><path d="M18 15h4M18 37h4"/>'};
+$('bindOpts').innerHTML=BGROUPS.map(([g,t,sub])=>`<div class="bgrp"><p class="bgh"><b>${t}</b><span>${sub}</span></p>${BINDS.filter(b=>b.g===g).map(b=>`<button class="opt" role="radio" data-id="${b.id}" aria-checked="${b.id===BC.id}"><svg class="il" viewBox="0 0 64 52">${BIND_IL[b.id]}</svg><span><b>${b.name}<small>${b.en}</small></b><span>${b.desc}</span></span><i></i></button>`).join('')}</div>`).join('');
 $('bindOpts').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;const nb=BINDS.find(b=>b.id===o.dataset.id);if(nb===BC)return;
   BC=nb;try{localStorage.setItem('rot-bind',nb.id)}catch(err){}
   document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked',x.dataset.id===nb.id));
-  applyBinding();snd.unlock();snd.land(nb.id==='hard')};
+  applyBinding();snd.unlock();snd.land(nb.over>0)};
+function setBinding(id){const nb=BINDS.find(b=>b.id===id);if(!nb||nb===BC)return;BC=nb;document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked',x.dataset.id===nb.id));if(leaves.length)applyBinding()}
 function setPanel(on){document.body.classList.toggle('pnlon',on);$('bBind').setAttribute('aria-pressed',on);$('bindPanel').setAttribute('aria-hidden',!on)}
 $('bBind').onclick=()=>setPanel(!document.body.classList.contains('pnlon'));
 $('bindClose').onclick=()=>setPanel(false);
@@ -972,7 +1168,7 @@ function loop(){
   if(leaves.length){const a=leaves[0].th/PI,b=leaves[L-1].th/PI,e=x=>x*x*(3-2*x);bookG.position.x=-W/2*(1-e(a))+W/2*e(b)+slideX}
   aoMesh.visible=bookG.visible;
   aoMesh.position.x+=(aoTarget.x+bookG.position.x-aoMesh.position.x)*(1-Math.exp(-12*dt));
-  canvas.classList.toggle('pan',!!BK&&!document.body.classList.contains('shelf'));aoMesh.scale.x+=(aoTarget.y-aoMesh.scale.x)*(1-Math.exp(-6*dt));
+  updSpine();canvas.classList.toggle('pan',!!BK&&!document.body.classList.contains('shelf'));aoMesh.scale.x+=(aoTarget.y-aoMesh.scale.x)*(1-Math.exp(-6*dt));
   renderer.render(scene,camera);
   window.__frames=(window.__frames||0)+1;
   requestAnimationFrame(loop);
@@ -1020,7 +1216,7 @@ function showShelf(){
 function openBook(id,keep){
   if(!BOOKS.find(b=>b.id===id&&b.ready))return;
   const same=BK&&BK.id===id;
-  if(!same)loadBook(id,keep);
+  if(!same){const bk=BOOKS.find(b=>b.id===id);if(bk&&bk.bind)setBinding(bk.bind);loadBook(id,keep)}
   document.body.classList.remove('shelf');$('shelf').classList.remove('open');
   setHash(id);ui();canvas.focus();
   syncVersionUI();
@@ -1032,88 +1228,275 @@ const track=$('shelfRow');
 /* uploaded books live in this browser's IndexedDB as page images rendered from the PDF */
 const DB={db:null,
   open(){return this.db||(this.db=new Promise((ok,no)=>{const r=indexedDB.open('rot-library',1);r.onupgradeneeded=()=>r.result.createObjectStore('books',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
-  async all(){const d=await this.open();return new Promise((ok,no)=>{const q=d.transaction('books').objectStore('books').getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>no(q.error)})},
-  async put(v){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('books','readwrite');t.objectStore('books').put(v);t.oncomplete=ok;t.onerror=()=>no(t.error)})},
-  async del(id){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('books','readwrite');t.objectStore('books').delete(id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}};
-function hydrate(rec){
+  async req(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('books',mode),st=t.objectStore('books'),q=fn(st);let v;if(q)q.onsuccess=()=>v=q.result;t.oncomplete=()=>ok(v);t.onerror=()=>no(t.error)})},
+  all(){return this.req('readonly',st=>st.getAll()).then(v=>v||[])},
+  get(id){return this.req('readonly',st=>st.get(id))},
+  put(v){return this.req('readwrite',st=>{st.put(v)})},
+  del(id){return this.req('readwrite',st=>{st.delete(id)})}};
+const fmtD=t=>{const d=new Date(t);return`${d.getMonth()+1}월 ${d.getDate()}일`};
+function hydrate(rec,into){
+  if(into&&into.files)for(const g of ['p','t'])for(const k in into.files[g])URL.revokeObjectURL(into.files[g][k]);
   const files={p:{},t:{}};
   for(const k in rec.pages){files.p[k]=URL.createObjectURL(rec.pages[k].p);files.t[k]=URL.createObjectURL(rec.pages[k].t)}
-  const d=new Date(rec.created);
-  return{id:rec.id,tag:rec.name,short:rec.name,name:'내 시안',ed:`${d.getMonth()+1}월 ${d.getDate()}일 추가`,first:3,last:2+rec.inner,spec:`PDF ${rec.src} · 내지 ${rec.inner}쪽`,ready:true,files,user:true,created:rec.created};
+  const paper=[rec.coverPaper,rec.innerPaper].filter(Boolean).join(' · ');
+  const b={id:rec.id,tag:rec.name,short:rec.name,name:'내 시안',ed:rec.updated&&rec.updated!==rec.created?`${fmtD(rec.updated)} 수정`:`${fmtD(rec.created)} 추가`,
+    first:3,last:2+rec.inner,spec:paper||`PDF ${rec.src}`,memo:rec.memo||'',bind:rec.bind||'',hasPdf:!!rec.pdf,ready:true,files,user:true,created:rec.created,updated:rec.updated||rec.created};
+  return into?Object.assign(into,b):b;
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const IC={
+  open:'<svg viewBox="0 0 16 16"><path d="M2 3.5h4.5A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>',
+  edit:'<svg viewBox="0 0 16 16"><path d="M2.5 13.5h2.8L13 5.8 10.2 3 2.5 10.7z"/></svg>',
+  dup:'<svg viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1 1 0 0 0 10 2.5H3.5a1 1 0 0 0-1 1V10a1 1 0 0 0 1 1H5"/></svg>',
+  dl:'<svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>',
+  del:'<svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>',
+  arrowR:'<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'};
+let libF='all',libS='added';
+try{libS=localStorage.getItem('rot-sort')||'added'}catch(e){}
+$('libSort').value=libS;
 function renderShelf(){
-  const rb=BOOKS.filter(b=>b.ready);
-  $('libCount').textContent=`시안 ${rb.length}권`;
-  track.innerHTML=rb.map((b,i)=>`<button class="slot" data-id="${b.id}" aria-label="${esc(b.tag)} 펼쳐 보기"><span class="pl"><span class="no">${pad(i+1)}</span><span class="kind">${b.user?'업로드':'원본'}</span><span class="cv"><img src="${U(b,'p','cover')}" alt="" loading="lazy"></span></span><span class="tx"><b>${esc(b.tag)}</b><em>${(b.last-b.first+1)}p</em><small>${esc(b.name)} · ${esc(b.ed)}</small></span>${b.user?`<span class="del" role="button" tabindex="0" data-del="${b.id}">삭제</span>`:''}</button>`).join('')+
-  `<button class="slot add" id="addSlot" aria-label="PDF로 새 책 만들기"><span class="pl"><span class="no">${pad(rb.length+1)}</span><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="tx"><b>새 시안 추가</b><em>PDF</em><small>PDF를 올리면 바로 책으로 만들어집니다</small></span></button>`;
+  const rb=BOOKS.filter(b=>b.ready),nu=rb.filter(b=>b.user).length;
+  $('cAll').textContent=rb.length;$('cOrig').textContent=rb.length-nu;$('cUser').textContent=nu;
+  let list=rb.filter(b=>libF==='all'||(libF==='user')===!!b.user);
+  if(libS==='new')list=[...list].sort((a,b)=>(b.updated||0)-(a.updated||0));
+  if(libS==='name')list=[...list].sort((a,b)=>a.tag.localeCompare(b.tag,'ko'));
+  const slot=b=>{const n=pad(BOOKS.indexOf(b)+1);
+    const acts=b.user?
+      `<button class="act pri" data-a="open">${IC.open}열기</button><button class="act" data-a="edit">${IC.edit}편집</button><button class="act" data-a="dup" title="사본 만들기">${IC.dup}복제</button>${b.hasPdf?`<button class="act" data-a="pdf" title="올린 PDF 내려받기">${IC.dl}PDF</button>`:''}<button class="act del" data-a="del" aria-label="${esc(b.tag)} 삭제">${IC.del}삭제</button>`:
+      `<button class="act pri" data-a="open">${IC.open}열기</button><button class="act" data-a="dup" title="원본은 그대로 두고 사본을 만들어 편집합니다">${IC.edit}사본으로 편집</button>`;
+    return`<div class="slot" data-id="${b.id}"><button class="open" data-a="open" aria-label="${esc(b.tag)} 펼쳐 보기"><span class="pl"><span class="no">${n}</span><span class="kind ${b.user?'u':''}">${b.user?'내 시안':'원본'}</span><span class="cv"><img src="${U(b,'p','cover')}" alt="" loading="lazy"></span><span class="peek">펼쳐 보기 ${IC.arrowR.replace('<svg','<svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8"')}</span></span></button><span class="tx"><b>${esc(b.tag)}</b><em>${b.last-b.first+1}p</em><small>${esc(b.user?b.ed:b.name+' · '+b.ed)}${b.spec?' · '+esc(b.spec):''}</small>${b.memo?`<small class="memo">${esc(b.memo)}</small>`:''}</span><span class="acts">${acts}</span></div>`};
+  track.innerHTML=(list.length?list.map(slot).join(''):`<p class="empty">아직 내 시안이 없습니다. 오른쪽 위 버튼이나 아래 + 칸으로 PDF를 올려 보세요.</p>`)+
+    `<div class="slot add" id="addSlot"><button class="open" data-a="add" aria-label="PDF로 새 시안 만들기"><span class="pl"><span class="no">${pad(rb.length+1)}</span><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="tip">눌러서 고르거나 PDF를 끌어다 놓기</span></span></button><span class="tx"><b>새 시안 추가</b><em>PDF</em><small>올리면 바로 책으로 만들어집니다</small></span></div>`;
+}
+$('libFilter').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;libF=b.dataset.f;document.querySelectorAll('#libFilter [data-f]').forEach(x=>x.setAttribute('aria-selected',x===b));renderShelf()};
+$('libSort').onchange=e=>{libS=e.target.value;try{localStorage.setItem('rot-sort',libS)}catch(err){}renderShelf()};
+$('addTop').onclick=()=>$('pdfIn').click();
+function toast(t,ms=2400){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),ms)}
+async function storageNote(){
+  let t='‘내 시안’은 이 브라우저에만 저장되어 다른 사람에게는 보이지 않습니다.';
+  try{const e=await navigator.storage.estimate();t+=` 사용 중 ${Math.max(1,Math.round(e.usage/1048576))}MB`}catch(err){}
+  $('libNote').textContent=t;
 }
 track.onclick=e=>{
-  const d=e.target.closest('[data-del]');
-  if(d){e.stopPropagation();
-    if(!d.classList.contains('ask')){d.classList.add('ask');d.textContent='한 번 더 누르면 삭제';clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('ask');d.textContent='삭제'},2600);return}
-    removeBook(d.dataset.del);return}
-  const a=e.target.closest('#addSlot');if(a){$('pdfIn').click();return}
-  const b=e.target.closest('button.slot');if(!b||b.classList.contains('busy'))return;
-  snd.unlock();b.classList.add('pick');setTimeout(()=>openBook(b.dataset.id,false),360);
+  const a=e.target.closest('[data-a]');if(!a)return;
+  const act=a.dataset.a;
+  if(act==='add'){$('pdfIn').click();return}
+  const sl=a.closest('.slot'),id=sl&&sl.dataset.id,b=BOOKS.find(x=>x.id===id);if(!b)return;
+  if(act==='open'){snd.unlock();sl.classList.add('pick');setTimeout(()=>openBook(id,false),360)}
+  else if(act==='edit')openEditor(id);
+  else if(act==='dup')duplicate(b,!b.user);
+  else if(act==='pdf')downloadPdf(id);
+  else if(act==='del'){
+    if(!a.classList.contains('ask')){a.classList.add('ask');a.lastChild.textContent='한 번 더 누르면 삭제';clearTimeout(a._t);a._t=setTimeout(()=>{a.classList.remove('ask');a.lastChild.textContent='삭제'},2600);return}
+    removeBook(id);
+  }
 };
-track.addEventListener('dragover',e=>{const a=e.target.closest('#addSlot');if(!a)return;e.preventDefault();a.classList.add('drag')});
-track.addEventListener('dragleave',e=>{const a=e.target.closest('#addSlot');if(a)a.classList.remove('drag')});
-track.addEventListener('drop',e=>{const a=e.target.closest('#addSlot');if(!a)return;e.preventDefault();a.classList.remove('drag');const f=[...e.dataTransfer.files].find(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));if(f)addPdf(f)});
+/* drop a PDF anywhere on the library */
+let dragN=0;
+const hasFiles=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
+addEventListener('dragenter',e=>{if(!document.body.classList.contains('shelf')||!hasFiles(e))return;dragN++;$('dropZone').classList.add('on')});
+addEventListener('dragleave',e=>{if(!hasFiles(e))return;if(--dragN<=0){dragN=0;$('dropZone').classList.remove('on')}});
+addEventListener('dragover',e=>{if(document.body.classList.contains('shelf')&&hasFiles(e))e.preventDefault()});
+addEventListener('drop',e=>{if(!document.body.classList.contains('shelf')||!hasFiles(e))return;e.preventDefault();dragN=0;$('dropZone').classList.remove('on');
+  const f=[...e.dataTransfer.files].find(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));if(f)addPdf(f);else toast('PDF 파일만 올릴 수 있습니다')});
 $('pdfIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addPdf(f)};
 async function removeBook(id){
   const i=BOOKS.findIndex(b=>b.id===id);if(i<0)return;
-  const b=BOOKS[i];
-  if(BK===b){BK=null}
+  const b=BOOKS[i];if(BK===b)BK=null;
   BOOKS.splice(i,1);
   for(const g of ['p','t'])for(const k in b.files[g])URL.revokeObjectURL(b.files[g][k]);
   try{await DB.del(id)}catch(e){}
-  renderShelf();
+  renderShelf();storageNote();toast(`‘${b.tag}’을(를) 삭제했습니다`);
+}
+async function downloadPdf(id){
+  const r=await DB.get(id);if(!r||!r.pdf)return toast('저장된 PDF가 없습니다');
+  const a=document.createElement('a');a.href=URL.createObjectURL(r.pdf);a.download=(r.pdfName||r.name)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+/* ---------- rendering helpers ---------- */
+const BIG=mobile?1100:1700,A5H=Math.round(BIG*210/148);
+let pdfjs=null;
+async function openPdf(file){
+  if(!pdfjs){pdfjs=await import('./lib/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./lib/pdfjs/pdf.worker.min.mjs',location.href).href}
+  const doc=await pdfjs.getDocument({data:await file.arrayBuffer(),cMapUrl:'./lib/pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'./lib/pdfjs/standard_fonts/'}).promise;
+  const pages=[];for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n);const v=pg.getViewport({scale:1});pages.push({n,pg,w:v.width,h:v.height})}
+  const ws=pages.map(p=>p.w).sort((a,b)=>a-b);return{doc,pages,med:ws[Math.floor(ws.length/2)]};
+}
+async function renderPdfPage(p,width){const v=p.pg.getViewport({scale:width/p.w});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.pg.render({canvasContext:x,viewport:v}).promise;return c}
+const whiteC=(w=BIG,h=A5H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);return c};
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+async function pair(c){const t=document.createElement('canvas');t.width=Math.round(240*c.width/BIG);t.height=Math.max(1,Math.round(t.width*c.height/c.width));t.getContext('2d').drawImage(c,0,0,t.width,t.height);return{p:await toBlob(c),t:await toBlob(t)}}
+async function imageCanvas(file,flap){
+  const bm=await createImageBitmap(file),w=flap?Math.round(BIG*bm.width/bm.height*210/148*148/210):BIG,h=A5H;
+  const c=whiteC(Math.max(8,flap?Math.round(A5H*bm.width/bm.height):w),h),x=c.getContext('2d');
+  const s=Math.max(c.width/bm.width,c.height/bm.height);x.drawImage(bm,(c.width-bm.width*s)/2,(c.height-bm.height*s)/2,bm.width*s,bm.height*s);return c;
+}
+/* a file → page canvases: every page of a PDF, or one image */
+async function fileCanvases(file,flap,onp){
+  if(/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name)){
+    const {pages,med}=await openPdf(file),out=[];
+    for(const p of pages){onp&&onp(out.length+1,pages.length);out.push(await renderPdfPage(p,flap?Math.round(BIG*p.w/med):BIG))}
+    return out;
+  }
+  if(/^image\//.test(file.type))return[await imageCanvas(file,flap)];
+  throw new Error('지원하지 않는 파일');
 }
 /* PDF → book: cover first, back cover last, a narrow page becomes the flap, blank inner-cover pages are dropped */
-let pdfjs=null;
+async function pdfToBook(file,onp){
+  const {pages,med}=await openPdf(file),N=pages.length;
+  const flapP=pages.find(p=>p.w<med*.72&&N>2);
+  const reg=pages.filter(p=>p!==flapP);
+  const blank=async p=>{const c=await renderPdfPage(p,48),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let m=0;for(let i=0;i<d.length;i+=4)m=Math.max(m,255-Math.min(d[i],d[i+1],d[i+2]));return m<14};
+  const cover=reg[0],back=reg.length>1?reg[reg.length-1]:null;
+  let inner=reg.slice(1,reg.length>1?-1:1);
+  if(inner.length&&await blank(inner[0]))inner.shift();
+  if(inner.length&&await blank(inner[inner.length-1]))inner.pop();
+  const nIn=inner.length+(inner.length%2),out={pages:{},inner:nIn,src:`${N}쪽`};
+  const list=[['cover',cover],['back',back],['flap',flapP]];for(let i=0;i<nIn;i++)list.push([pad(3+i),inner[i]||null]);
+  let done=0;
+  for(const [k,p] of list){onp&&onp(++done,list.length);
+    if(k==='flap'&&!p)continue;
+    out.pages[k]=await pair(p?await renderPdfPage(p,k==='flap'?Math.round(BIG*p.w/med):BIG):whiteC());
+  }
+  if(!out.pages.back)out.pages.back=await pair(whiteC());
+  if(!out.pages.flap)out.pages.flap=await pair(Object.assign(whiteC(8,12),{}));
+  return out;
+}
 async function addPdf(file){
-  const add=$('addSlot');add.classList.add('busy');
+  if(libF==='orig'){libF='all';document.querySelectorAll('#libFilter [data-f]').forEach(x=>x.setAttribute('aria-selected',x.dataset.f==='all'));renderShelf()}
+  const add=$('addSlot');add.classList.add('busy');add.scrollIntoView({behavior:'smooth',block:'nearest'});
   add.querySelector('.pl').innerHTML=`<span class="prog"><i><u></u></i><span>PDF 여는 중</span></span>`;
   const bar=add.querySelector('u'),msg=add.querySelector('.prog span');
   try{
-    if(!pdfjs){pdfjs=await import('./lib/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./lib/pdfjs/pdf.worker.min.mjs',location.href).href}
-    const doc=await pdfjs.getDocument({data:await file.arrayBuffer(),cMapUrl:'./lib/pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'./lib/pdfjs/standard_fonts/'}).promise;
-    const N=doc.numPages,pages=[];
-    for(let n=1;n<=N;n++){const pg=await doc.getPage(n);const v=pg.getViewport({scale:1});pages.push({n,pg,w:v.width,h:v.height})}
-    const ws=pages.map(p=>p.w).sort((a,b)=>a-b),med=ws[Math.floor(ws.length/2)];
-    const flapP=pages.find(p=>p.w<med*.72&&pages.length>2);
-    let reg=pages.filter(p=>p!==flapP);
-    const render=async(p,width)=>{const v=p.pg.getViewport({scale:width/p.w});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.pg.render({canvasContext:x,viewport:v}).promise;return c};
-    const blank=async p=>{const c=await render(p,48),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let m=0;for(let i=0;i<d.length;i+=4)m=Math.max(m,255-Math.min(d[i],d[i+1],d[i+2]));return m<14};
-    const cover=reg[0],back=reg.length>1?reg[reg.length-1]:null;
-    let inner=reg.slice(1,reg.length>1?-1:1);
-    if(inner.length&&await blank(inner[0]))inner.shift();
-    if(inner.length&&await blank(inner[inner.length-1]))inner.pop();
-    const list=[['cover',cover],['back',back],['flap',flapP]];
-    const nIn=inner.length+(inner.length%2);
-    for(let i=0;i<nIn;i++)list.push([pad(3+i),inner[i]||null]);
-    const toBlob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.9));
-    const white=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);return c};
-    const big=mobile?1100:1700,rec={id:'u'+Date.now().toString(36),name:file.name.replace(/\.pdf$/i,'').replace(/_/g,' ').trim()||'새 시안',created:Date.now(),src:`${N}쪽`,inner:nIn,pages:{}};
-    let done=0;
-    for(const [k,p] of list){
-      msg.textContent=`책으로 만드는 중 ${++done}/${list.length}`;bar.style.width=(done/list.length*100)+'%';
-      if(!p&&k==='flap')continue;
-      const fw=k==='flap'&&p?Math.round(big*p.w/med):big;
-      const c=p?await render(p,fw):white(big,Math.round(big*210/148));
-      const t=document.createElement('canvas');t.width=Math.round(240*c.width/big);t.height=Math.round(t.width*c.height/c.width);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
-      rec.pages[k]={p:await toBlob(c),t:await toBlob(t)};
-    }
-    if(!rec.pages.back){const c=white(big,Math.round(big*210/148));rec.pages.back={p:await toBlob(c),t:await toBlob(c)}}
-    if(!rec.pages.flap){const c=document.createElement('canvas');c.width=8;c.height=12;const x=c.getContext('2d');x.fillStyle=endpaperColor;x.fillRect(0,0,8,12);const b=await toBlob(c);rec.pages.flap={p:b,t:b}}
-    try{await DB.put(rec)}catch(e){console.warn('saving failed',e)}
-    const nb=hydrate(rec);BOOKS.push(nb);renderShelf();
+    const bk=await pdfToBook(file,(d,n)=>{msg.textContent=`책으로 만드는 중 ${d}/${n}`;bar.style.width=(d/n*100)+'%'});
+    const now=Date.now(),rec={id:'u'+now.toString(36),name:file.name.replace(/\.pdf$/i,'').replace(/_/g,' ').trim()||'새 시안',memo:'',coverPaper:'',innerPaper:'',bind:'',created:now,updated:now,pdf:file,pdfName:file.name.replace(/\.pdf$/i,''),...bk};
+    try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    try{await DB.put(rec)}catch(e){console.warn('saving failed',e);toast('저장 공간이 부족해 이번 세션에만 보관됩니다',3600)}
+    const nb=hydrate(rec);BOOKS.push(nb);renderShelf();storageNote();
     const el=track.querySelector(`[data-id="${nb.id}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'nearest'});el.classList.add('pick');setTimeout(()=>el.classList.remove('pick'),700)}
+    toast(`‘${nb.tag}’ 책을 만들었습니다 · 표지를 눌러 펼쳐 보세요`,3200);
   }catch(err){
     console.error(err);msg.textContent='이 PDF를 읽지 못했습니다';msg.classList.add('err');setTimeout(renderShelf,2600);
   }
 }
+/* copy any book (an original is copied from its served images) */
+async function duplicate(b,thenEdit){
+  toast(b.user?'사본을 만드는 중…':'원본을 복제하는 중…',8000);
+  try{
+    const keys=['cover','back','flap'];for(let n=b.first;n<=b.last;n++)keys.push(pad(n));
+    const pages={};
+    let src=null;if(b.user){src=await DB.get(b.id)}
+    for(const k of keys){
+      if(src){pages[k]=src.pages[k];continue}
+      const [p,t]=await Promise.all([fetch(U(b,'p',k)).then(r=>r.blob()),fetch(U(b,'t',k)).then(r=>r.blob())]);pages[k]={p,t};
+    }
+    const now=Date.now(),rec={id:'u'+now.toString(36),name:`${b.tag} 사본`,memo:src?src.memo||'':'',coverPaper:src?src.coverPaper||'':b.user?'':'블루펄 200g',innerPaper:src?src.innerPaper||'':b.user?'':'미색 100g',bind:src?src.bind||'':'',
+      created:now,updated:now,src:src?src.src:'원본',inner:b.last-b.first+1,pages,pdf:src?src.pdf:null,pdfName:src?src.pdfName:null};
+    await DB.put(rec);const nb=hydrate(rec);BOOKS.push(nb);renderShelf();storageNote();
+    toast(thenEdit?'원본은 그대로 두고 사본을 만들었습니다 · 사본을 편집합니다':`‘${nb.tag}’을(를) 만들었습니다`,3000);
+    if(thenEdit)openEditor(nb.id);
+    return nb;
+  }catch(err){console.error(err);toast('복제하지 못했습니다')}
+}
+/* ---------- editor ---------- */
+let ED=null;
+const urls=[];const ou=b=>{const u=URL.createObjectURL(b);urls.push(u);return u};
+function bindSelect(){$('fBind').innerHTML=`<option value="">마지막에 고른 제본 사용</option>`+BGROUPS.map(([g,t])=>`<optgroup label="${t}">${BINDS.filter(b=>b.g===g).map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</optgroup>`).join('')}
+bindSelect();
+async function openEditor(id,hl){
+  const b=BOOKS.find(x=>x.id===id);if(!b)return;
+  if(!b.user){const nb=await duplicate(b,false);if(nb)return openEditor(nb.id,hl);return}
+  const r=await DB.get(id);if(!r)return toast('이 시안을 불러오지 못했습니다');
+  const inner=[];for(let n=3;n<3+r.inner;n++){const pg=r.pages[pad(n)];if(pg)inner.push({...pg,u:ou(pg.t)})}
+  ED={id,rec:r,cover:{...r.pages.cover,u:ou(r.pages.cover.t)},back:{...r.pages.back,u:ou(r.pages.back.t)},flap:{...r.pages.flap,u:ou(r.pages.flap.t)},inner,dirty:false,hl:hl||[]};
+  /* drop the auto-added blank page at the end so it is not edited as content */
+  $('edName').textContent=r.name;$('fName').value=r.name;$('fMemo').value=r.memo||'';$('fCover').value=r.coverPaper||'';$('fInner').value=r.innerPaper||'';$('fBind').value=r.bind||'';
+  setDirty(false);drawPages();open('ovEdit');
+  const h=$('edPages').querySelector('.hl');if(h)setTimeout(()=>h.scrollIntoView({block:'center',behavior:'smooth'}),120);
+}
+function setDirty(v){if(ED)ED.dirty=v;$('edDirty').classList.toggle('on',v);$('edCancel').textContent='취소';$('edCancel').classList.remove('ask')}
+['fName','fMemo','fCover','fInner','fBind'].forEach(i=>$(i).addEventListener('input',()=>setDirty(true)));
+const OPS={
+  rep:'<svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 8.6-3.5M13 8a5 5 0 0 1-8.6 3.5"/><path d="M12 2v2.6H9.4M4 14v-2.6h2.6"/></svg>',
+  l:'<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>',r:'<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>',
+  ins:'<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>',rm:'<svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>'};
+function drawPages(){
+  const n=ED.inner.length,odd=n%2;
+  const fixed=[['cover','앞표지'],['flap','책날개'],['back','뒤표지']].map(([k,l])=>`<div class="etile ${k==='flap'?'flapt':''} ${ED.hl.includes(k)?'hl':''}" data-k="${k}"><span class="im"><img src="${ED[k].u}" alt=""></span><span class="lbl">${l}</span><span class="ops"><button data-op="rep" title="이 쪽 교체">${OPS.rep}</button></span></div>`).join('');
+  const tiles=ED.inner.map((p,i)=>`<div class="etile ${ED.hl.includes(pad(3+i))?'hl':''} ${p.fresh?'new':''}" draggable="true" data-i="${i}"><span class="grip" title="끌어서 순서 바꾸기"><svg viewBox="0 0 12 12"><circle cx="4" cy="3" r="1"/><circle cx="8" cy="3" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="9" r="1"/><circle cx="8" cy="9" r="1"/></svg></span><span class="im"><img src="${p.u}" alt="" loading="lazy"></span><span class="lbl">${3+i}<small>${(i%2)?'왼쪽':'오른쪽'}</small></span><span class="ops"><button data-op="l" title="앞으로" ${i?'':'disabled'}>${OPS.l}</button><button data-op="rep" title="이 쪽 교체">${OPS.rep}</button><button data-op="ins" title="뒤에 빈 쪽 넣기">${OPS.ins}</button><button data-op="r" title="뒤로" ${i<n-1?'':'disabled'}>${OPS.r}</button><button class="rm" data-op="rm" title="이 쪽 삭제">${OPS.rm}</button></span></div>`).join('')+
+    (odd?`<div class="etile pad"><span class="im"></span><span class="lbl">${3+n}<small>저장 시 빈 쪽</small></span></div>`:'');
+  ED.inner.forEach(p=>p.fresh=false);
+  $('edPages').innerHTML=`<section class="egrp"><p><b>표지</b><span>교체만 할 수 있습니다</span></p><div class="etiles">${fixed}</div></section><section class="egrp"><p><b>내지 ${n}쪽</b><span>끌어서 순서 변경 · 3쪽은 표지를 넘긴 첫 오른쪽 면</span></p><div class="etiles" id="edInner">${tiles}</div></section>`;
+  $('edStat').textContent=`내지 ${n}쪽 · 펼침면 ${Math.ceil(n/2)+1}개${odd?' · 홀수라 저장할 때 끝에 빈 쪽 1장이 붙습니다':''}`;
+}
+let edTarget=null;
+$('edPages').onclick=e=>{
+  const bt=e.target.closest('[data-op]');if(!bt||bt.disabled)return;
+  const t=bt.closest('.etile'),op=bt.dataset.op,k=t.dataset.k,i=t.dataset.i!=null?+t.dataset.i:null;
+  if(op==='rep'){edTarget={type:'rep',k,i};$('edFile').accept=k==='flap'||k?'application/pdf,.pdf,image/*':'application/pdf,.pdf,image/*';$('edFile').click();return}
+  if(op==='l'||op==='r'){const j=i+(op==='l'?-1:1);[ED.inner[i],ED.inner[j]]=[ED.inner[j],ED.inner[i]];ED.inner[j].fresh=true}
+  if(op==='rm'){ED.inner.splice(i,1)}
+  if(op==='ins'){insertBlank(i+1);return}
+  setDirty(true);drawPages();
+};
+async function insertBlank(at){const pg=await pair(whiteC());ED.inner.splice(at,0,{...pg,u:ou(pg.t),fresh:true});setDirty(true);drawPages()}
+$('edAddBlank').onclick=()=>insertBlank(ED.inner.length);
+$('edAddFile').onclick=()=>{edTarget={type:'add'};$('edFile').accept='application/pdf,.pdf,image/*';$('edFile').multiple=true;$('edFile').click()};
+$('edReplaceAll').onclick=()=>{edTarget={type:'all'};$('edFile').accept='application/pdf,.pdf';$('edFile').multiple=false;$('edFile').click()};
+function busy(on,t){const b=$('edBusy');b.classList.toggle('on',on);if(t)b.querySelector('span').textContent=t;if(!on)b.querySelector('u').style.width='0'}
+const prog=(d,n,t)=>{busy(true,`${t} ${d}/${n}`);$('edBusy').querySelector('u').style.width=(d/n*100)+'%'};
+$('edFile').onchange=async e=>{
+  const files=[...e.target.files];e.target.value='';$('edFile').multiple=false;if(!files.length||!ED||!edTarget)return;
+  const tg=edTarget;edTarget=null;
+  try{
+    if(tg.type==='all'){
+      const bk=await pdfToBook(files[0],(d,n)=>prog(d,n,'새 PDF로 만드는 중'));
+      for(const k of ['cover','back','flap'])ED[k]={...bk.pages[k],u:ou(bk.pages[k].t)};
+      ED.inner=[];for(let n=3;n<3+bk.inner;n++)ED.inner.push({...bk.pages[pad(n)],u:ou(bk.pages[pad(n)].t),fresh:true});
+      ED.newPdf=files[0];ED.newSrc=bk.src;
+    }else if(tg.type==='rep'){
+      const cs=await fileCanvases(files[0],tg.k==='flap',(d,n)=>prog(d,n,'불러오는 중'));
+      const pg=await pair(cs[0]);
+      if(tg.k)ED[tg.k]={...pg,u:ou(pg.t)};else ED.inner[tg.i]={...pg,u:ou(pg.t),fresh:true};
+      if(cs.length>1)toast('PDF의 첫 쪽으로 교체했습니다');
+    }else{
+      let added=0;
+      for(const f of files){const cs=await fileCanvases(f,false,(d,n)=>prog(d,n,'쪽을 더하는 중'));for(const c of cs){const pg=await pair(c);ED.inner.push({...pg,u:ou(pg.t),fresh:true});added++}}
+      toast(`${added}쪽을 끝에 더했습니다 · 끌어서 자리를 옮기세요`,3000);
+    }
+    setDirty(true);drawPages();
+  }catch(err){console.error(err);toast('이 파일을 읽지 못했습니다')}
+  busy(false);
+};
+/* drag to reorder inner pages */
+let dragI=null;
+$('edPages').addEventListener('dragstart',e=>{const t=e.target.closest('.etile[draggable]');if(!t)return;dragI=+t.dataset.i;t.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragI))}catch(err){}});
+$('edPages').addEventListener('dragend',()=>{dragI=null;document.querySelectorAll('.etile').forEach(t=>t.classList.remove('dragging','over-l','over-r'))});
+$('edPages').addEventListener('dragover',e=>{if(dragI==null)return;const t=e.target.closest('.etile[draggable]');if(!t)return;e.preventDefault();
+  const r=t.getBoundingClientRect(),after=e.clientX>r.left+r.width/2;document.querySelectorAll('.etile').forEach(x=>x.classList.remove('over-l','over-r'));t.classList.add(after?'over-r':'over-l')});
+$('edPages').addEventListener('drop',e=>{if(dragI==null)return;const t=e.target.closest('.etile[draggable]');if(!t)return;e.preventDefault();e.stopPropagation();
+  const r=t.getBoundingClientRect();let to=+t.dataset.i+(e.clientX>r.left+r.width/2?1:0);const [it]=ED.inner.splice(dragI,1);if(to>dragI)to--;ED.inner.splice(to,0,it);it.fresh=true;dragI=null;setDirty(true);drawPages()});
+function closeEditor(){$('ovEdit').classList.remove('open');ED=null;while(urls.length)URL.revokeObjectURL(urls.pop());if(BK&&!document.body.classList.contains('shelf'))canvas.focus()}
+function askCancel(){const c=$('edCancel');if(!ED||!ED.dirty||c.classList.contains('ask'))return closeEditor();c.classList.add('ask');c.textContent='한 번 더 누르면 변경 버리기';clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove('ask');c.textContent='취소'},2600)}
+$('edCancel').onclick=askCancel;
+$('edSave').onclick=async()=>{
+  if(!ED)return;busy(true,'저장하는 중');
+  try{
+    const r=ED.rec,pages={cover:{p:ED.cover.p,t:ED.cover.t},back:{p:ED.back.p,t:ED.back.t},flap:{p:ED.flap.p,t:ED.flap.t}};
+    const inner=ED.inner.map(x=>({p:x.p,t:x.t}));if(inner.length%2||!inner.length){inner.push(await pair(whiteC()));if(inner.length%2)inner.push(await pair(whiteC()))}
+    inner.forEach((pg,i)=>pages[pad(3+i)]=pg);
+    Object.assign(r,{name:$('fName').value.trim()||r.name,memo:$('fMemo').value.trim(),coverPaper:$('fCover').value.trim(),innerPaper:$('fInner').value.trim(),bind:$('fBind').value,pages,inner:inner.length,updated:Date.now()});
+    if(ED.newPdf){r.pdf=ED.newPdf;r.pdfName=ED.newPdf.name.replace(/\.pdf$/i,'');r.src=ED.newSrc}
+    await DB.put(r);
+    const b=BOOKS.find(x=>x.id===r.id);hydrate(r,b);
+    const reading=BK===b&&!document.body.classList.contains('shelf');
+    closeEditor();renderShelf();storageNote();
+    if(reading){if(b.bind)setBinding(b.bind);loadBook(b.id,true);syncVersionUI()}
+    toast('저장했습니다');
+  }catch(err){console.error(err);toast('저장하지 못했습니다')}
+  busy(false);
+};
+/* edit from inside the reader */
+$('bEdit').onclick=()=>{if(!BK)return;const ks=spread().map(k=>k==='innerF'?'cover':k==='innerB'?'back':imgKey(k));openEditor(BK.id,ks)};
 /* switch versions on the same spread: horizontal trackpad swipe, header label, or V key */
 let slideT=0,slideX=0,switching=false;
 const readyB=()=>BOOKS.filter(b=>b.ready);
@@ -1148,6 +1531,7 @@ addEventListener('wheel',e=>{
 $('edLabel').onclick=()=>switchVersion(neighbour(1)?1:-1);
 function syncVersionUI(){
   if(!BK)return;
+  $('bEdit').dataset.tip=BK.user?'페이지 편집':'사본을 만들어 편집';
   const rb=readyB(),i=rb.indexOf(BK);
   $('vdots').innerHTML=rb.map((b,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
   for(const [id,dir] of [['vtabL',-1],['vtabR',1]]){
@@ -1164,8 +1548,8 @@ function route(){
   if(BOOKS.some(b=>b.id===h&&b.ready))openBook(h,false);else showShelf();
 }
 addEventListener('hashchange',route);
-renderShelf();
-DB.all().then(rs=>{rs.sort((a,b)=>a.created-b.created).forEach(r=>{if(!BOOKS.some(b=>b.id===r.id))BOOKS.push(hydrate(r))});renderShelf();if(location.hash.slice(1).startsWith('u'))route()}).catch(()=>{});
+renderShelf();storageNote();
+DB.all().then(rs=>{rs.sort((a,b)=>a.created-b.created).forEach(r=>{if(!BOOKS.some(b=>b.id===r.id))BOOKS.push(hydrate(r))});renderShelf();storageNote();if(location.hash.slice(1).startsWith('u'))route()}).catch(()=>{});
 mgr.onLoad=()=>{
   frameGoal();camT.copy(camG);camD=camDG;
   $('load').style.opacity=0;setTimeout(()=>$('load').remove(),1200);
