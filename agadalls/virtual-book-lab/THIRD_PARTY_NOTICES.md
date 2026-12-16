@@ -11,6 +11,10 @@
 | PDF.js CMaps (`lib/pdfjs/cmaps/`) | PDF.js 4.10.38 동봉 | Adobe Systems Incorporated | BSD-3-Clause 계열 (Adobe) | `lib/pdfjs/cmaps/LICENSE` |
 | PDF.js 표준 글꼴 Foxit (`lib/pdfjs/standard_fonts/Foxit*.pfb`) | PDF.js 4.10.38 동봉 | PDFium Authors | BSD-3-Clause 계열 | `lib/pdfjs/standard_fonts/LICENSE_FOXIT` |
 | Liberation Sans (`lib/pdfjs/standard_fonts/Liberation*.ttf`) | PDF.js 4.10.38 동봉 | Google, Red Hat | SIL OFL 1.1 | `lib/pdfjs/standard_fonts/LICENSE_LIBERATION` |
+| pdf-lib (`lib/pdf-lib.min.js`) — 사양서 PDF 생성, 원본 PDF 판형·도련 읽기 | 1.17.1 | Andrew Dillon | MIT | `lib/LICENSE-pdf-lib.md` |
+| @pdf-lib/fontkit (`lib/fontkit.umd.min.js`) — PDF 글꼴 임베딩 | 1.1.1 | Devon Govett, Andrew Dillon | MIT (번들 의존성 포함) | `lib/LICENSE-fontkit.txt` |
+| fflate (`lib/fflate.umd.js`) — ZIP 패키지 | 0.8.2 | Arjun Barrett | MIT | `lib/LICENSE-fflate.txt` |
+| VBL Text Regular·Bold (`lib/fonts/pdf/`) — 사양서 PDF 본문 글꼴, Pretendard 1.3.9 변형본 | 2026-12-17 변환 | Kil Hyung-jin (원 저작) | SIL OFL 1.1 | `lib/fonts/pdf/LICENSE.txt`, `README.txt` |
 | Pretendard Variable (`lib/fonts/pretendard/`) | 1.3.9 (npm `pretendard`) | Kil Hyung-jin (Reserved Font Name: Pretendard) | SIL OFL 1.1 | `lib/fonts/pretendard/LICENSE.txt` |
 
 Apache-2.0 구성요소(PDF.js)는 수정하지 않고 원본 배포 파일 그대로 사용합니다.

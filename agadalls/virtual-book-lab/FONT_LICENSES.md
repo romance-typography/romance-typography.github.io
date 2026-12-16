@@ -10,6 +10,7 @@
 | 글꼴 | 파일 | 라이선스 | 데스크톱·상업 | 웹폰트 | 자체 호스팅 | SaaS | 고객 콘텐츠 생성 | 서버 렌더링 | PDF 임베딩 | 재배포 | 비용 | 상태 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Pretendard Variable 1.3.9 | `lib/fonts/pretendard/` | SIL OFL 1.1 | 허용 | 허용 | 허용 | 허용 | 허용 | 허용 | 허용 | 허용 (단독 판매 금지, 수정 시 이름 변경) | 0원 | **사용 가능** |
+| VBL Text Regular·Bold (Pretendard 1.3.9 변형) | `lib/fonts/pdf/` | SIL OFL 1.1 | 허용 | — (PDF 생성 전용) | 허용 | 허용 | 허용 | — | 허용 (사양서 PDF에 전체 임베딩) | 허용 (이름 변경한 변형본) | 0원 | **사용 가능** |
 | Liberation Sans · Foxit 표준 글꼴 | `lib/pdfjs/standard_fonts/` | OFL 1.1 · BSD 계열 | 허용 | PDF.js 내부 렌더링 전용 | 허용 | 허용 | — | — | — | 허용 | 0원 | **사용 가능** |
 | 시스템 대체 글꼴 (Apple SD Gothic Neo, Noto Sans KR, system-ui) | 배포하지 않음 (이름만 지정) | 각 OS | — | — | — | — | — | — | — | — | 0원 | **사용 가능** (배포 안 함) |
 

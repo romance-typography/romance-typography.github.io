@@ -15,6 +15,9 @@
 | PDF.js 4.10.38 | github.com/mozilla/pdf.js | Apache-2.0 (`lib/pdfjs/LICENSE`) | 허용 | 허용 (수정 시 변경 표시) | LICENSE 동봉, NOTICE 유지 | 무료 | **사용 가능** · 수정하지 않음 |
 | PDF.js cmaps · standard_fonts | Adobe / PDFium / Red Hat·Google | BSD 계열 · OFL 1.1 (동봉) | 허용 | 허용 (OFL 글꼴 단독 판매 금지) | 원문 동봉 | 무료 | **사용 가능** |
 | Pretendard 1.3.9 | github.com/orioncactus/pretendard | SIL OFL 1.1 | 웹폰트·상업 사용 허용 | 수정본은 예약 이름 사용 금지, 단독 판매 금지 | 라이선스 동봉 | 무료 · npm 패키지 | **사용 가능** · 자체 호스팅 |
+| pdf-lib 1.17.1 · fflate 0.8.2 | npm 패키지 원본 | MIT (동봉) | 허용 | 허용 | 저작권·허락 문구 포함 | 무료 | **사용 가능** |
+| @pdf-lib/fontkit 1.1.1 | npm 패키지 원본 | MIT (package.json 선언, 동봉 문서) | 허용 | 허용 | 고지 | 무료 | **조건부** · UMD 번들에 들어 있는 하위 모듈(pako 등)의 고지문을 출시 전에 다시 대조 |
+| VBL Text (Pretendard 변형) | 이 프로젝트에서 OTF→TTF 변환·글자 범위 축소 | OFL 1.1 | 허용 | 변형본은 예약 이름 'Pretendard' 사용 금지 → 이름 변경함 | 라이선스 동봉 | 무료 | **사용 가능** · PDF에 전체 임베딩(pdf-lib의 부분 임베딩이 이 글꼴에서 글자를 빠뜨려 사용 안 함) |
 | Instrument Serif · Noto Serif KR (Google Fonts) | Google Fonts | OFL 1.1 | 허용 | — | — | — | **교체·제거** (명세 06에 따라 UI를 산세리프로 통일) |
 | UI 아이콘 (index.html 인라인 SVG) | 이 프로젝트에서 코드로 작성 (Claude 작성, 사용자 지시·검토) | 해당 없음 | — | — | — | — | **조건부**: Lucide나 상용 아이콘 세트를 복사하지 않음. 다만 홈·화살표 같은 보편적 형태는 다른 세트와 비슷할 수 있어 출시 전 육안 대조 권장 |
 | 종이 노멀맵 `tex/paper_n.jpg` | `tools/gen_paper_normal.py`로 시드 고정 절차 생성 | 해당 없음 | — | — | — | — | **사용 가능** · 출처가 기록되지 않은 이전 파일을 교체함 |
@@ -26,6 +29,12 @@
 | 직접·간접 의존성 | 위 표가 전부 (빌드 도구 · npm 런타임 의존성 없음, lockfile 없음) | — | — | — | — | — | **사용 가능** |
 
 GPL / AGPL / LGPL 구성요소는 없습니다.
+
+## 2-1. 내보내기 기능의 데이터 처리
+- 원본 인쇄용 PDF는 브라우저 안에서 읽기만 하고, ZIP에는 받은 바이트 그대로 무압축으로 넣습니다. SHA-256으로 동일성을 표시합니다.
+- 사양서 PDF에는 업로드 PDF의 글꼴을 추출하거나 넣지 않습니다. 사양서 글꼴은 VBL Text뿐입니다.
+- 3D 이미지·인터랙티브 북은 화면 렌더링과 페이지 이미지로 만듭니다. 원본 PDF 그래픽을 바꾸지 않습니다.
+- 모든 처리는 사용자의 브라우저 안에서 이루어지고 서버로 보내지 않습니다.
 
 ## 3. 배포 환경
 GitHub Pages는 온라인 사업이나 상업 SaaS를 돌리는 무료 호스팅으로 쓰는 것을 허용하지 않습니다. 근거는 GitHub Docs의 "GitHub Pages limits"입니다. 따라서 현재 주소는 **포트폴리오·시연용**으로만 유지하고, 유료 운영은 상업 이용이 허용되는 호스팅으로 옮겨야 합니다.
