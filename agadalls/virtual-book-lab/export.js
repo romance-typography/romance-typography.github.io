@@ -196,6 +196,7 @@ async function shoot(view, opt) {
     V.aoMesh.position.x = V.bookG.position.x;
     if (V.selMesh) V.selMesh.material.emissiveIntensity = 0;
     if (opt.bg === 'white') scene.background = new THREE.Color(0xffffff);
+    else if (!scene.background) scene.background = new THREE.Color(V.uiPair().bg);
     renderer.setPixelRatio(1); renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     bookG.updateMatrixWorld(true);

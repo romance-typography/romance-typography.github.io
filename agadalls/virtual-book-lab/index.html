@@ -27,6 +27,11 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 </style>
 </head>
 <body class="shelf">
+<div id="wave" aria-hidden="true"></div>
+<script>(function(){var w=document.getElementById('wave'),L=[{y:'8vh',h:'52vh',a:46,b:22,p:2,q:5,d:46,o:.5,g:1,dir:1,bob:11},{y:'26vh',h:'54vh',a:56,b:26,p:1,q:3,d:62,o:.55,g:2,dir:-1,bob:14},{y:'46vh',h:'56vh',a:50,b:30,p:2,q:4,d:78,o:.6,g:1,dir:1,bob:17},{y:'64vh',h:'50vh',a:44,b:20,p:1,q:6,d:96,o:.7,g:2,dir:-1,bob:13}],html='';
+L.forEach(function(l,i){var W=2880,H=400,pts=[],ph=i*1.3;for(var x=0;x<=W;x+=24){var y=150+l.a*Math.sin(x/W*Math.PI*2*l.p*1+ph)+l.b*Math.sin(x/W*Math.PI*2*l.q+ph*2.1);pts.push(x+' '+y.toFixed(1))}
+ html+='<i class="wv" style="top:'+l.y+';height:'+l.h+';--bob:'+l.bob+'s;opacity:'+l.o+'"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="animation-duration:'+l.d+'s;animation-direction:'+(l.dir>0?'normal':'reverse')+'"><defs><linearGradient id="wg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w'+l.g+')"/><stop offset="1" style="stop-color:var(--w'+l.g+');stop-opacity:0"/></linearGradient></defs><path d="M'+pts.join(' L')+' L'+W+' '+H+' L0 '+H+'Z" fill="url(#wg'+i+')"/></svg></i>'});
+w.innerHTML=html})()</script>
 <canvas id="gl" tabindex="0" aria-label="3D 책. 페이지를 끌거나 눌러서 넘길 수 있습니다"></canvas>
 
 <style>
@@ -467,7 +472,7 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
   <div class="pane lib" id="pLib" hidden>
     <header class="lh">
       <div><em class="eyb">Library</em><h1>라이브러리</h1></div>
-      <button class="addbtn" id="addTop" aria-label="PDF로 새 시안"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>PDF 올리기</span></button>
+      <button class="addbtn" id="addTop" aria-label="새 책 만들기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>새 책</span></button>
     </header>
     <div class="lbar">
       <div class="chips" role="tablist" aria-label="보기 필터" id="libFilter">
@@ -494,7 +499,7 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
     <p class="lead">AGADALLS VIRTUAL BOOK LAB은 책의 내용을 편집하는 도구가 아니라, 디자인한 책이 인쇄·제본된 뒤의 모습을 미리 확인하는 3D 시뮬레이터입니다.</p>
     <dl class="kvs">
       <div><dt>디자인</dt><dd>김태형 Taehyeong Kim</dd></div>
-      <div><dt>판형</dt><dd>A5 · 148 × 210 mm</dd></div>
+      <div><dt>판형</dt><dd>A3 · A4 · A5 · B5 · B6 · 직접 입력 (mm)</dd></div>
       <div><dt>첫 시안</dt><dd>Romance of Typography · 블루 펄 200g 표지 · 미색 모조 100g 내지</dd></div>
       <div><dt>저장</dt><dd>수정한 시안은 이 브라우저에만 저장됩니다 · 서버로 전송하지 않습니다</dd></div>
       <div><dt>한계</dt><dd>화면의 종이·제본·색은 시각 시뮬레이션이며 실제 인쇄 결과를 보증하지 않습니다 · 인쇄소 교정으로 확인해 주세요</dd></div>
@@ -503,6 +508,22 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
   </div>
   <div class="dropzone" id="dropZone" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5"/></svg><b>PDF</b></div></div>
   <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden>
+  <div class="ndlg" id="newDlg" hidden role="dialog" aria-modal="true" aria-labelledby="ndT">
+    <div class="ncard">
+      <header class="nh"><div><em class="eyb">New book</em><b id="ndT">새 책 만들기</b></div><button class="x" id="ndX" aria-label="닫기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <section class="nsec"><h3>PDF로 시작</h3><p>인쇄용 PDF를 올리면 페이지 크기(재단선 기준)를 읽어 판형이 자동으로 정해집니다.</p><button class="sbtn" id="ndPdf" type="button">PDF 고르기</button></section>
+      <div class="nor"><span>또는 빈 책에서 시작</span></div>
+      <section class="nsec">
+        <label class="nl" for="ndName">책 이름</label><input id="ndName" type="text" maxlength="60" placeholder="예: 졸업 작품집" autocomplete="off">
+        <div class="nl">판형 <small id="ndSum">고르거나 직접 입력하세요</small></div>
+        <div class="seg" id="ndOri" role="tablist" aria-label="방향"><button type="button" role="tab" data-o="p" aria-selected="true">세로</button><button type="button" role="tab" data-o="l" aria-selected="false">가로</button></div>
+        <div class="nzs" id="ndSizes" role="radiogroup" aria-label="판형 선택"></div>
+        <div class="nwh"><label><span class="nl">가로 (mm)</span><input id="ndW" type="number" inputmode="decimal" min="50" max="500" step="0.5" placeholder="가로"></label><i>×</i><label><span class="nl">세로 (mm)</span><input id="ndH" type="number" inputmode="decimal" min="50" max="500" step="0.5" placeholder="세로"></label></div>
+        <label class="nl" for="ndP">내지 쪽수 <small>표지·뒤표지 제외, 짝수</small></label><input id="ndP" type="number" inputmode="numeric" min="2" max="200" step="2" value="32">
+        <div class="nact"><button class="cta" id="ndMake" type="button" disabled><span>만들기</span><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
+      </section>
+    </div>
+  </div>
 </section>
 <div class="thpop" id="thPop" role="dialog" aria-label="컬러 테마" hidden>
   <p class="eyb">Colour Theme</p>
@@ -901,6 +922,10 @@ body .xfoot{background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-back
 body :is(.xf input[type=text],.xf input[type=number],.xf select,.xf textarea,.crow input.hex,.crow input.rgb,.xfin select,.xfin input[type=text]){border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent);border-color:var(--gl-ring)}
 body .xview,body .zm{background:color-mix(in srgb,var(--fg) 5%,var(--bg))}
 body .slot .cv,body .fan img{border-radius:6px}
+body .sbtn{border-radius:999px!important}
+.seg button{min-width:64px;height:34px;padding:0 16px;font-weight:700}
+.slot .cv{aspect-ratio:var(--cvar,148/210)}.slot .cv img{object-fit:contain}
+.f2pp img,.f2pp i{aspect-ratio:var(--w2h,.705)}
 .stp output{min-width:46px}
 body .thopt{color:var(--fg)!important}
 body .thopt b{color:var(--fg)}
@@ -937,7 +962,7 @@ html[data-dark="1"] #shelf::before{mix-blend-mode:screen;opacity:.07}
 .ci{--s:0;flex:none;width:var(--w);scroll-snap-align:center;display:grid;gap:14px;justify-items:center;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;padding:0;color:var(--fg);cursor:pointer;
   transform:rotateY(calc(var(--s) * -26deg)) scale(calc(1 - var(--s) * var(--s) * .2 - (var(--s)*var(--s)) * 0));opacity:calc(1 - var(--s) * var(--s) * .45);transition:transform .25s var(--ease),opacity .25s;will-change:transform}
 .ci:hover:not(:disabled){transform:rotateY(calc(var(--s) * -26deg)) scale(calc(1.03 - var(--s) * var(--s) * .2))!important}
-.ci img{width:100%;aspect-ratio:148/210;object-fit:cover;border-radius:8px;display:block;box-shadow:0 1px 1px rgba(0,0,0,.2),0 28px 40px -16px color-mix(in srgb,var(--tv) 70%,transparent),0 12px 18px -8px rgba(0,0,0,.28);pointer-events:none;-webkit-user-drag:none}
+.ci img{width:100%;aspect-ratio:auto;max-height:46vh;object-fit:contain;object-fit:cover;border-radius:8px;display:block;box-shadow:0 1px 1px rgba(0,0,0,.2),0 28px 40px -16px color-mix(in srgb,var(--tv) 70%,transparent),0 12px 18px -8px rgba(0,0,0,.28);pointer-events:none;-webkit-user-drag:none}
 .ci span{font-size:var(--t-btn);font-weight:700;letter-spacing:-.01em}
 .ci.add i{display:grid;place-items:center;width:100%;aspect-ratio:148/210;border-radius:22px;border:1.5px dashed var(--gl-ring);background:linear-gradient(160deg,var(--gl-lo),transparent 55%),color-mix(in srgb,var(--fg) 4%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .ci.add svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
@@ -945,6 +970,61 @@ html[data-dark="1"] #shelf::before{mix-blend-mode:screen;opacity:.07}
 .chint{margin:0;font-size:var(--t-cap);font-weight:600;color:var(--sub)}
 @media(min-width:900px){.car{--w:clamp(150px,min(17vw,27vh),260px)}}
 @media(prefers-reduced-motion:reduce){.ci{transition:none}}
+
+/* ===== One continuous background: calm two-hue waves behind home, library and the 3D book ===== */
+@property --w1{syntax:'<color>';inherits:true;initial-value:#E8C8DC}
+@property --w2{syntax:'<color>';inherits:true;initial-value:#CFC6EE}
+html{--wl:.84;--wc:.11}
+html[data-dark="1"]{--wl:.42;--wc:.12}
+@supports (color:oklch(from red l c h)){html{--w1:oklch(from var(--fg) var(--wl) var(--wc) calc(h + 48));--w2:oklch(from var(--fg) var(--wl) calc(var(--wc) * .9) h)}}
+@supports not (color:oklch(from red l c h)){html{--w1:color-mix(in srgb,var(--fg) 30%,var(--bg));--w2:color-mix(in srgb,var(--fg) 20%,var(--bg))}}
+html.theming{transition:--v1 .35s,--v2 .35s,--v3 .35s,--tv .35s,--w1 .35s,--w2 .35s}
+html,body{background:var(--bg)}
+#wave{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(70% 55% at 12% 0%,color-mix(in srgb,var(--w2) 55%,transparent),transparent 70%),radial-gradient(60% 50% at 100% 100%,color-mix(in srgb,var(--w1) 50%,transparent),transparent 72%),linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--w2) 26%,var(--bg)))}
+#wave::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html[data-dark="1"] #wave::after{mix-blend-mode:screen;opacity:.06}
+#wave .wv{position:absolute;left:0;width:100%;display:block;animation:wbob var(--bob,12s) ease-in-out infinite alternate;will-change:transform}
+#wave .wv svg{position:absolute;left:0;top:0;width:200%;height:100%;display:block;animation:wslide 60s linear infinite;will-change:transform}
+@keyframes wslide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes wbob{from{transform:translate3d(0,-2.2vh,0)}to{transform:translate3d(0,2.6vh,0)}}
+@media (prefers-reduced-motion:reduce){#wave .wv,#wave .wv svg{animation:none}}
+#shelf{background:transparent!important;background-attachment:scroll}#shelf::before{display:none}
+canvas#gl{background:transparent}
+body.nogl #flat2d,body.gllost #flat2d{background:transparent}
+body .ov{background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
+body .xview,body .zm{background:color-mix(in srgb,var(--fg) 4%,transparent)}
+/* title gradient limited to the theme hue + one companion hue */
+html{--tl:.46}html[data-dark="1"]{--tl:.88}
+@supports (color:oklch(from red l c h)){html{--tv:oklch(from var(--fg) var(--tl) .2 calc(h + 48))}}
+.ci img{box-shadow:0 1px 1px rgba(0,0,0,.2),0 28px 40px -16px color-mix(in srgb,var(--w1) 80%,#000),0 12px 18px -8px rgba(0,0,0,.26)}
+
+/* ---- new-book dialog ---- */
+.ndlg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:14px;background:color-mix(in srgb,var(--fg) 22%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ndlg[hidden]{display:none}
+.ncard{width:min(560px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:22px 22px 24px;border-radius:30px;border:1px solid var(--gl-ring);background:linear-gradient(160deg,var(--gl-lo),transparent 50%),color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 1.5px 1.5px 1px -.5px var(--gl-hi),0 30px 70px -24px var(--gl-sh);color:var(--fg)}
+.nh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.nh b{display:block;margin-top:2px;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.nsec{display:grid;gap:10px}
+.nsec h3{margin:0;font-size:15px;font-weight:700}
+.nsec p{margin:0;font-size:var(--t-cap);color:var(--sub);line-height:1.5}
+.nsec .sbtn{justify-self:start;height:40px;padding:0 18px;font-weight:700}
+.nor{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--sub);font-size:var(--t-cap);font-weight:600}
+.nor::before,.nor::after{content:"";flex:1;height:1px;background:var(--gl-ring)}
+.nl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px;font-size:13px;font-weight:700}
+.nl small{font-size:var(--t-cap);font-weight:600;color:var(--sub)}
+.ncard input{width:100%;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--gl-ring);background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--fg);font:600 15px/1 var(--sans)}
+.ncard input::placeholder{color:var(--sub);font-weight:500}
+.ncard input:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.nzs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.nzs .wt{min-width:0;padding:8px 12px;text-align:left}
+.nzs .wt b{font-size:14px}
+.nwh{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px}
+.nwh i{font-style:normal;font-weight:600;padding-bottom:12px;color:var(--sub)}
+.nwh label{display:grid;gap:6px}
+#ndOri.seg{margin:0;justify-self:start}
+.nact{display:flex;justify-content:flex-end;margin-top:8px}
+.nact .cta:disabled{opacity:.4;transform:none}
 </style>
 
 <script type="module">
@@ -957,12 +1037,12 @@ const mobile=Math.min(screen.width,screen.height)<760;
 const DIRS=mobile?['m','p']:['p','h'];
 
 /* ---------- book data ---------- */
-const W=1.48,H=2.10,ROOT=0.0022;let T=0.0055;
+let W=1.48,H=2.10;const ROOT=0.0022;let T=0.0055;
 const pad=n=>String(n).padStart(2,'0');
 /* Each edition lives in books/<id>/ with p,m,h,z,t folders: cover, flap, back, and inner pages first..last */
 const BOOKS=[
-  {id:'v1',tag:'Version 1',short:'Ver. 1',name:'버전 1',ed:'최종본',base:'books/v1/',pdf:'books/v1/book.pdf',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
-  {id:'v2',tag:'Version 2',short:'Ver. 2',name:'버전 2',ed:'수정 디자인',base:'books/v2/',pdf:'books/v2/book.pdf',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
+  {id:'v1',wmm:148,hmm:210,sizeSrc:'pdf',tag:'Version 1',short:'Ver. 1',name:'버전 1',ed:'최종본',base:'books/v1/',pdf:'books/v1/book.pdf',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
+  {id:'v2',wmm:148,hmm:210,sizeSrc:'pdf',tag:'Version 2',short:'Ver. 2',name:'버전 2',ed:'수정 디자인',base:'books/v2/',pdf:'books/v2/book.pdf',first:3,last:34,spec:'A5 · 표지 블루펄 200g · 내지 미색 100g',ready:true},
 ];
 const BUILTIN=BOOKS.map(b=>({...b}));
 let BK=null,L=0;
@@ -999,7 +1079,7 @@ const imgKey=k=>k==='innerF'?'flap':k==='innerB'?null:k;
 const canvas=$('gl');
 let renderer;
 let NOGL=new URLSearchParams(location.search).has('2d'),GLLOST=false;
-try{if(NOGL)throw new Error('2D forced by ?2d');renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){
+try{if(NOGL)throw new Error('2D forced by ?2d');renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});renderer.setClearColor(0x000000,0)}catch(e){
   /* no WebGL: keep every non-3D part of the app running on a stub renderer and show pages in 2D */
   NOGL=true;console.warn('3D unavailable, using 2D mode:',e&&e.message);
   renderer={domElement:canvas,capabilities:{getMaxAnisotropy:()=>1,maxTextureSize:2048},shadowMap:{},setPixelRatio(){},getPixelRatio:()=>1,setSize(){},render(){},dispose(){},outputColorSpace:'',toneMapping:0,toneMappingExposure:1};
@@ -1546,6 +1626,8 @@ function updBlocks(){
 }
 const aoTarget=new THREE.Vector2(W/2,W+.55);
 aoMesh.scale.set(W+.55,H+.5,1);aoMesh.position.x=W/2;
+/* trim size in mm (1 unit = 100 mm): every book carries its own size */
+function setTrim(wm,hm){wm=+wm||148;hm=+hm||210;W=wm/100;H=hm/100;try{A5H=Math.round(BIG*H/W)}catch(e){}aoTarget.set(W/2,W+.55);aoMesh.scale.set(W+.55,H+.5,1);aoMesh.position.x=W/2;try{orbit.maxDistance=Math.max(14,H*4.5)}catch(e){}document.documentElement.style.setProperty('--w2h',(W/H).toFixed(4))}
 
 /* ---------- state ---------- */
 const cur=()=>leaves.filter(l=>l.target===PI).length;
@@ -1948,7 +2030,7 @@ function loadBook(id,keep,soft,forceC){
   for(const k in thumbs)thumbs[k].dispose();thumbs={};
   if(innerFtex)innerFtex.dispose();
   disposeMeshes();
-  BK=nb;loadPaper();leafData();
+  BK=nb;setTrim(nb.wmm,nb.hmm);loadPaper();leafData();
   if(!soft){bookG.visible=false;$('bload').classList.add('on');$('bbar').style.width='0'}
   const m=new THREE.LoadingManager(),ld=new THREE.TextureLoader(m);
   m.onProgress=(u,a,b)=>{$('bbar').style.width=(a/b*100)+'%'};
@@ -2007,7 +2089,7 @@ function hydrate(rec,into){
   const b={id:rec.id,tag:rec.name,short:rec.name,name:rec.orig?rec.origName:'내 시안',
     ed:rec.orig?`${rec.origEd} · 수정됨`:(rec.updated&&rec.updated!==rec.created?`${fmtD(rec.updated)} 수정`:`${fmtD(rec.created)} 추가`),
     first:3,last:2+rec.inner,nmap:Object.fromEntries(Object.entries(rec.pages).filter(([k,v])=>v&&v.n).map(([k,v])=>[k,v.n])),
-    memo:rec.memo||'',bind:rec.bind||'',hasPdf:!!rec.pdf,ready:true,files,user:true,orig:!!rec.orig,created:rec.created,updated:rec.updated||rec.created};
+    wmm:rec.wmm,hmm:rec.hmm,sizeSrc:rec.sizeSrc,memo:rec.memo||'',bind:rec.bind||'',hasPdf:!!rec.pdf,ready:true,files,user:true,orig:!!rec.orig,created:rec.created,updated:rec.updated||rec.created};
   return into?Object.assign(into,b):b;
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -2031,13 +2113,13 @@ function renderShelf(){
     const acts=b.user&&!b.orig?
       `<button class="act pri" data-a="open">${IC.open}열기</button><button class="act" data-a="edit">${IC.edit}편집</button><button class="act" data-a="dup" title="사본 만들기">${IC.dup}복제</button>${b.hasPdf?`<button class="act" data-a="pdf" title="올린 PDF 내려받기">${IC.dl}PDF</button>`:''}<button class="act del" data-a="del" aria-label="${esc(b.tag)} 삭제">${IC.del}삭제</button>`:
       `<button class="act pri" data-a="open">${IC.open}열기</button><button class="act" data-a="edit">${IC.edit}편집</button>${b.orig?`<button class="act del" data-a="reset" title="수정한 내용을 버리고 처음 상태로">${IC.dup}원본 복원</button>`:''}`;
-    return`<div class="slot" data-id="${b.id}"><button class="open" data-a="open" aria-label="${esc(b.tag)} 펼쳐 보기"><span class="pl"><span class="no">${n}</span><span class="kind ${b.user&&!b.orig?'u':''}">${b.user&&!b.orig?'내 시안':'원본'}</span><span class="cv"><img src="${U(b,'p','cover')}" alt="" loading="lazy"></span><span class="peek">펼쳐 보기 ${IC.arrowR.replace('<svg','<svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8"')}</span></span></button><span class="tx"><b>${esc(b.tag)}</b><em>${b.last-b.first+1}p</em><small>${esc(b.user&&!b.orig?b.ed:b.name+' · '+b.ed)} · ${esc(specOf(b.id))}</small>${b.memo?`<small class="memo">${esc(b.memo)}</small>`:''}</span><span class="acts">${acts}</span></div>`};
+    return`<div class="slot" data-id="${b.id}"><button class="open" data-a="open" aria-label="${esc(b.tag)} 펼쳐 보기"><span class="pl"><span class="no">${n}</span><span class="kind ${b.user&&!b.orig?'u':''}">${b.user&&!b.orig?'내 시안':'원본'}</span><span class="cv" style="--cvar:${b.wmm||148}/${b.hmm||210}"><img src="${U(b,'p','cover')}" alt="" loading="lazy"></span><span class="peek">펼쳐 보기 ${IC.arrowR.replace('<svg','<svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8"')}</span></span></button><span class="tx"><b>${esc(b.tag)}</b><em>${b.last-b.first+1}p</em><small>${esc(b.user&&!b.orig?b.ed:b.name+' · '+b.ed)} · ${esc(specOf(b.id))}</small>${b.memo?`<small class="memo">${esc(b.memo)}</small>`:''}</span><span class="acts">${acts}</span></div>`};
   track.innerHTML=(list.length?list.map(slot).join(''):`<p class="empty">아직 내 시안이 없습니다. 오른쪽 위 버튼이나 아래 + 칸으로 PDF를 올려 보세요.</p>`)+
     `<div class="slot add" id="addSlot"><button class="open" data-a="add" aria-label="PDF로 새 시안 만들기"><span class="pl"><span class="cv2"><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="tip">눌러서 고르거나 PDF를 끌어다 놓기</span></span></button><span class="tx"><b>새 시안 추가</b><em>PDF</em><small>올리면 바로 책으로 만들어집니다</small></span></div>`;
 }
 $('libFilter').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;libF=b.dataset.f;document.querySelectorAll('#libFilter [data-f]').forEach(x=>x.setAttribute('aria-selected',x===b));renderShelf()};
 $('libSort').onchange=e=>{libS=e.target.value;try{localStorage.setItem('rot-sort',libS)}catch(err){}renderShelf()};
-$('addTop').onclick=()=>$('pdfIn').click();
+$('addTop').onclick=()=>openNew();
 /* shelf tabs: home · library · binding & paper guide · about */
 let curTab='home',shelfFirst=true;{const _rs=renderShelf;renderShelf=function(){_rs();if(curTab==='home'&&document.body.classList.contains('shelf'))homeFan()}}
 function shelfTab(t){
@@ -2058,7 +2140,7 @@ function carFx(){
   car.querySelectorAll('.ci').forEach(el=>{const r=el.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.left+r.width/2-mid)/(c.width*.42)));el.style.setProperty('--s',d.toFixed(3))});
 }
 {let raf=0;$('homeFan').addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(carFx)},{passive:true});addEventListener('resize',carFx)}
-$('homeFan').addEventListener('click',e=>{const t=e.target.closest('.ci');if(!t)return;if(t.dataset.add){shelfTab('lib');return}openBook(t.dataset.id)});
+$('homeFan').addEventListener('click',e=>{const t=e.target.closest('.ci');if(!t)return;if(t.dataset.add){shelfTab('lib');openNew();return}openBook(t.dataset.id)});
 {const car=$('homeFan');const mv=d=>{const w=car.querySelector('.ci');car.scrollBy({left:d*(w?w.offsetWidth*1.15:240),behavior:'smooth'})};
  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('shelf')||curTab!=='home'||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){mv(1)}else if(e.key==='ArrowLeft'){mv(-1)}});
  car.dataset.ready=1;window.__carMove=mv}
@@ -2082,7 +2164,7 @@ async function storageNote(){
 track.onclick=e=>{
   const a=e.target.closest('[data-a]');if(!a)return;
   const act=a.dataset.a;
-  if(act==='add'){$('pdfIn').click();return}
+  if(act==='add'){openNew();return}
   const sl=a.closest('.slot'),id=sl&&sl.dataset.id,b=BOOKS.find(x=>x.id===id);if(!b)return;
   if(act==='open'){snd.unlock();sl.classList.add('pick');setTimeout(()=>openBook(id,false),360)}
   else if(act==='edit'){openBook(id,false);setTimeout(startEdit,450)}
@@ -2102,6 +2184,33 @@ addEventListener('dragleave',e=>{if(!hasFiles(e))return;if(--dragN<=0){dragN=0;$
 addEventListener('dragover',e=>{if(document.body.classList.contains('shelf')&&hasFiles(e))e.preventDefault()});
 addEventListener('drop',e=>{if(!document.body.classList.contains('shelf')||!hasFiles(e))return;e.preventDefault();dragN=0;$('dropZone').classList.remove('on');
   const f=[...e.dataTransfer.files].find(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));if(f)addPdf(f);else toast('PDF 파일만 올릴 수 있습니다')});
+
+/* ---------- new book: pick a trim size (or let a PDF decide) ---------- */
+const ND={sel:null,land:false,w:'',h:''};
+function ndValid(){const w=+ND.w,h=+ND.h;return w>=50&&w<=500&&h>=50&&h<=500}
+function ndRender(){
+  $('ndSizes').innerHTML=SIZES.map((z,i)=>{const a=ND.land?z[2]:z[1],b=ND.land?z[1]:z[2];return`<button type="button" class="wt" role="radio" data-i="${i}" aria-checked="${ND.sel===i}"><b>${z[0]}</b><small>${a} × ${b}</small></button>`}).join('');
+  $('ndW').value=ND.w;$('ndH').value=ND.h;
+  $('ndOri').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',(b.dataset.o==='l')===ND.land));
+  const ok=ndValid();$('ndMake').disabled=!ok;
+  $('ndSum').textContent=ok?`${trimName(ND.w,ND.h)} · ${fmtMM(ND.w)} × ${fmtMM(ND.h)} mm`:(ND.w||ND.h?'50~500mm 사이로 입력하세요':'판형을 고르거나 직접 입력하세요');
+}
+function openNew(){Object.assign(ND,{sel:null,land:false,w:'',h:''});$('ndName').value='';$('ndP').value=32;$('newDlg').hidden=false;ndRender();setTimeout(()=>$('ndName').focus(),40)}
+function closeNew(){$('newDlg').hidden=true}
+$('ndX').onclick=closeNew;
+$('newDlg').addEventListener('click',e=>{if(e.target.id==='newDlg')closeNew()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('newDlg').hidden){e.stopImmediatePropagation();closeNew()}},true);
+$('ndSizes').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const z=SIZES[+b.dataset.i];ND.sel=+b.dataset.i;ND.w=ND.land?z[2]:z[1];ND.h=ND.land?z[1]:z[2];ndRender()};
+$('ndOri').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const land=b.dataset.o==='l';if(land===ND.land)return;ND.land=land;if(ND.sel!=null){const z=SIZES[ND.sel];ND.w=land?z[2]:z[1];ND.h=land?z[1]:z[2]}else{[ND.w,ND.h]=[ND.h,ND.w]}ndRender()};
+for(const [id,k] of [['ndW','w'],['ndH','h']])$(id).addEventListener('input',e=>{ND[k]=e.target.value;ND.sel=null;const w=+ND.w,h=+ND.h;if(w&&h)ND.land=w>h;const ok=ndValid();$('ndMake').disabled=!ok;$('ndSizes').querySelectorAll('.wt').forEach(x=>x.setAttribute('aria-checked','false'));$('ndOri').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',(b.dataset.o==='l')===ND.land));$('ndSum').textContent=ok?`${trimName(w,h)} · ${fmtMM(w)} × ${fmtMM(h)} mm`:(w||h?'50~500mm 사이로 입력하세요':'판형을 고르거나 직접 입력하세요')});
+$('ndPdf').onclick=()=>{closeNew();$('pdfIn').click()};
+$('ndMake').onclick=async()=>{
+  if(!ndValid())return;const w=+ND.w,h=+ND.h,n=Math.max(2,Math.min(200,Math.round((+$('ndP').value||32)/2)*2)),name=($('ndName').value||'').trim()||'새 책';
+  closeNew();shelfTab('lib');
+  try{const PL=await pdfLib(),doc=await PL.PDFDocument.create(),k=72/25.4;for(let i=0;i<n+2;i++)doc.addPage([w*k,h*k]);doc.setTitle(name);doc.setProducer('VIRTUAL BOOK LAB');
+    const file=new File([await doc.save()],name.replace(/[\\/:*?"<>|]/g,' ')+'.pdf',{type:'application/pdf'});
+    await addPdf(file,{name,wmm:w,hmm:h,keepBlank:true,blankAll:true,sizeSrc:'custom'})}catch(err){console.error(err);toast('새 책을 만들지 못했습니다')}
+};
 $('pdfIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addPdf(f)};
 async function removeBook(id){
   const i=BOOKS.findIndex(b=>b.id===id);if(i<0)return;
@@ -2125,15 +2234,27 @@ async function downloadPdf(id){
   const a=document.createElement('a');a.href=URL.createObjectURL(r.pdf);a.download=(r.pdfName||r.name)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 /* ---------- rendering helpers ---------- */
-const BIG=mobile?1100:1700,A5H=Math.round(BIG*210/148);
+const BIG=mobile?1100:1700;let A5H=Math.round(BIG*210/148);
 let pdfjs=null;
+const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+async function pdfLib(){if(!window.PDFLib)await loadScript('./lib/pdf-lib.min.js');return window.PDFLib}
+/* trim sizes: presets for the new-book dialog, and naming for any size */
+const SIZES=[['A3',297,420],['A4',210,297],['A5',148,210],['A6',105,148],['B5',182,257],['B6',128,182],['신국판',152,225],['46판',128,188],['크라운판',176,248],['정사각',210,210]];
+const fmtMM=v=>{v=Math.round((+v||0)*10)/10;return Number.isInteger(v)?String(v):v.toFixed(1)};
+function trimName(w,h){w=+w||148;h=+h||210;const hit=(a,b)=>SIZES.find(z=>Math.abs(z[1]-a)<=.8&&Math.abs(z[2]-b)<=.8);let z=hit(w,h);if(z)return z[0]+(z[1]===z[2]?'':'');z=hit(h,w);if(z)return z[0]+' 가로';return '사용자 지정'}
+const snapMM=v=>{const r=Math.round(v);return Math.abs(v-r)<.15?r:Math.round(v*10)/10};
 async function openPdf(file){
   if(!pdfjs){pdfjs=await import('./lib/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./lib/pdfjs/pdf.worker.min.mjs',location.href).href}
   const doc=await pdfjs.getDocument({data:await file.arrayBuffer(),cMapUrl:'./lib/pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'./lib/pdfjs/standard_fonts/'}).promise;
-  const pages=[];for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n);const v=pg.getViewport({scale:1});pages.push({n,pg,w:v.width,h:v.height})}
+  const pages=[];for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n);const v=pg.getViewport({scale:1});pages.push({n,pg,w:v.width,h:v.height,ox:0,oy:0})}
+  /* print PDFs carry bleed: the book is the TrimBox, so read it and crop to it */
+  try{const PL=await pdfLib(),d=await PL.PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true,updateMetadata:false});
+    d.getPages().forEach((pp,i)=>{const P=pages[i];if(!P||(P.pg.rotate||0)%360)return;const c=pp.getCropBox(),t=pp.getTrimBox();
+      const l=t.x-c.x,b=t.y-c.y,r=(c.x+c.width)-(t.x+t.width),tp=(c.y+c.height)-(t.y+t.height);
+      if(l>=-.01&&b>=-.01&&r>=-.01&&tp>=-.01&&(l+r+b+tp)>1&&t.width>20&&t.height>20){P.ox=l;P.oy=tp;P.w=t.width;P.h=t.height;P.bleed=true}})}catch(e){console.warn('TrimBox not read',e)}
   const ws=pages.map(p=>p.w).sort((a,b)=>a-b);return{doc,pages,med:ws[Math.floor(ws.length/2)]};
 }
-async function renderPdfPage(p,width){const v=p.pg.getViewport({scale:width/p.w});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.pg.render({canvasContext:x,viewport:v}).promise;return c}
+async function renderPdfPage(p,width){const sc=width/p.w,v=p.pg.getViewport({scale:sc,offsetX:-(p.ox||0)*sc,offsetY:-(p.oy||0)*sc});v.width=Math.round(p.w*sc);v.height=Math.round(p.h*sc);const c=document.createElement('canvas');c.width=v.width;c.height=v.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.pg.render({canvasContext:x,viewport:v}).promise;return c}
 const whiteC=(w=BIG,h=A5H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);return c};
 const toBlob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.9));
 async function pair(c){const t=document.createElement('canvas');t.width=Math.round(240*c.width/BIG);t.height=Math.max(1,Math.round(t.width*c.height/c.width));t.getContext('2d').drawImage(c,0,0,t.width,t.height);return{p:await toBlob(c),t:await toBlob(t)}}
@@ -2153,39 +2274,41 @@ async function fileCanvases(file,flap,onp){
   throw new Error('지원하지 않는 파일');
 }
 /* PDF → book: cover first, back cover last, a narrow page becomes the flap, blank inner-cover pages are dropped */
-async function pdfToBook(file,onp){
+async function pdfToBook(file,onp,opt){opt=opt||{};
   const {pages,med}=await openPdf(file),N=pages.length;
   const flapP=pages.find(p=>p.w<med*.72&&N>2);
   const reg=pages.filter(p=>p!==flapP);
   const blank=async p=>{const c=await renderPdfPage(p,48),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let m=0;for(let i=0;i<d.length;i+=4)m=Math.max(m,255-Math.min(d[i],d[i+1],d[i+2]));return m<14};
   const cover=reg[0],back=reg.length>1?reg[reg.length-1]:null;
   let inner=reg.slice(1,reg.length>1?-1:1);
-  if(inner.length&&await blank(inner[0]))inner.shift();
-  if(inner.length&&await blank(inner[inner.length-1]))inner.pop();
-  const nIn=inner.length+(inner.length%2),out={pages:{},inner:nIn,src:`${N}쪽`};
-  const list=[['cover',cover],['back',back],['flap',flapP]];for(let i=0;i<nIn;i++)list.push([pad(3+i),inner[i]||null]);
+  if(!opt.keepBlank){if(inner.length&&await blank(inner[0]))inner.shift();
+  if(inner.length&&await blank(inner[inner.length-1]))inner.pop()}
+  const med1=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.floor(a.length/2)]},k=25.4/72,
+    nIn=inner.length+(inner.length%2),out={pages:{},inner:nIn,src:`${N}쪽`,wmm:opt.wmm||snapMM(med1(reg.map(p=>p.w))*k),hmm:opt.hmm||snapMM(med1(reg.map(p=>p.h))*k),sizeSrc:opt.sizeSrc||'pdf',bleed:reg.some(p=>p.bleed)};
+  const _ah=Math.round(BIG*out.hmm/out.wmm),wc=(w=BIG,h=_ah)=>whiteC(w,h);let shared=null;const list=[['cover',cover],['back',back],['flap',flapP]];for(let i=0;i<nIn;i++)list.push([pad(3+i),inner[i]||null]);
   let done=0;
   for(const [k,p] of list){onp&&onp(++done,list.length);
     if(k==='flap'&&!p)continue;
-    out.pages[k]=await pair(p?await renderPdfPage(p,k==='flap'?Math.round(BIG*p.w/med):BIG):whiteC());if(p)out.pages[k].n=p.n;
+    if(opt.blankAll&&k!=='flap'){shared=shared||await pair(wc());out.pages[k]={...shared};if(p)out.pages[k].n=p.n;continue}
+    out.pages[k]=await pair(p?await renderPdfPage(p,k==='flap'?Math.round(BIG*p.w/med):BIG):wc());if(p)out.pages[k].n=p.n;
   }
-  if(!out.pages.back)out.pages.back=await pair(whiteC());
+  if(!out.pages.back)out.pages.back=await pair(wc());
   if(!out.pages.flap)out.pages.flap=await pair(Object.assign(whiteC(8,12),{}));
   return out;
 }
-async function addPdf(file){
+async function addPdf(file,opt){opt=opt||{};
   if(libF==='orig'){libF='all';document.querySelectorAll('#libFilter [data-f]').forEach(x=>x.setAttribute('aria-selected',x.dataset.f==='all'));renderShelf()}
   const add=$('addSlot');add.classList.add('busy');add.scrollIntoView({behavior:'smooth',block:'nearest'});
   add.querySelector('.pl').innerHTML=`<span class="prog"><i><u></u></i><span>PDF 여는 중</span></span>`;
   const bar=add.querySelector('u'),msg=add.querySelector('.prog span');
   try{
-    const bk=await pdfToBook(file,(d,n)=>{msg.textContent=`책으로 만드는 중 ${d}/${n}`;bar.style.width=(d/n*100)+'%'});
-    const now=Date.now(),rec={id:'u'+now.toString(36),name:file.name.replace(/\.pdf$/i,'').replace(/_/g,' ').trim()||'새 시안',memo:'',coverPaper:'',innerPaper:'',bind:'',created:now,updated:now,pdf:file,pdfName:file.name.replace(/\.pdf$/i,''),...bk};
+    const bk=await pdfToBook(file,(d,n)=>{msg.textContent=`책으로 만드는 중 ${d}/${n}`;bar.style.width=(d/n*100)+'%'},opt);
+    const now=Date.now(),rec={id:'u'+now.toString(36),name:(opt.name||file.name.replace(/\.pdf$/i,'').replace(/_/g,' ')).trim()||'새 시안',memo:'',coverPaper:'',innerPaper:'',bind:'',created:now,updated:now,pdf:file,pdfName:file.name.replace(/\.pdf$/i,''),...bk};
     try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
     try{await DB.put(rec)}catch(e){console.warn('saving failed',e);toast('저장 공간이 부족해 이번 세션에만 보관됩니다',3600)}
     const nb=hydrate(rec);BOOKS.push(nb);renderShelf();storageNote();
     const el=track.querySelector(`[data-id="${nb.id}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'nearest'});el.classList.add('pick');setTimeout(()=>el.classList.remove('pick'),700)}
-    toast(`‘${nb.tag}’ 책을 만들었습니다 · 표지를 눌러 펼쳐 보세요`,3200);
+    toast(`‘${nb.tag}’ · ${trimName(nb.wmm,nb.hmm)} ${fmtMM(nb.wmm)}×${fmtMM(nb.hmm)}mm${bk.bleed?' (재단선 기준)':''} · 표지를 눌러 펼쳐 보세요`,4200);
   }catch(err){
     console.error(err);msg.textContent='이 PDF를 읽지 못했습니다';msg.classList.add('err');setTimeout(renderShelf,2600);
   }
@@ -2203,7 +2326,7 @@ async function duplicate(b,thenEdit){
       const [p,t]=await Promise.all([fetch(U(b,'p',k)).then(r=>r.blob()),fetch(U(b,'t',k)).then(r=>r.blob())]);pages[k]={p,t};const pn=pdfPage(b,k);if(pn)pages[k].n=pn;
     }
     const now=Date.now(),rec={id:'u'+now.toString(36),name:`${b.tag} 사본`,memo:src?src.memo||'':'',coverPaper:src?src.coverPaper||'':b.user?'':'블루펄 200g',innerPaper:src?src.innerPaper||'':b.user?'':'미색 100g',bind:src?src.bind||'':'',
-      created:now,updated:now,src:src?src.src:'원본',inner:b.last-b.first+1,pages,pdf:src?src.pdf:opdf,pdfName:src?src.pdfName:b.tag};
+      created:now,updated:now,src:src?src.src:'원본',inner:b.last-b.first+1,pages,pdf:src?src.pdf:opdf,pdfName:src?src.pdfName:b.tag,wmm:b.wmm,hmm:b.hmm,sizeSrc:b.sizeSrc};
     await DB.put(rec);const nb=hydrate(rec);BOOKS.push(nb);renderShelf();storageNote();
     toast(thenEdit?'원본은 그대로 두고 사본을 만들었습니다 · 사본을 편집합니다':`‘${nb.tag}’을(를) 만들었습니다`,3000);
     if(thenEdit){openBook(nb.id,false);setTimeout(startEdit,450)}
@@ -2230,7 +2353,7 @@ async function draftFromBuiltin(b){
   await Promise.all(keys.map(async k=>{const [p,t]=await Promise.all([fetch(U(b,'p',k)).then(r=>r.blob()),fetch(U(b,'t',k)).then(r=>r.blob())]);pages[k]={p,t};const pn=pdfPage(b,k);if(pn)pages[k].n=pn}));
   let pdf=null;if(b.pdf){try{pdf=await (await fetch(b.pdf)).blob()}catch(e){}}
   const now=Date.now();
-  return{id:b.id,orig:true,origName:b.name,origEd:b.ed,name:b.tag,memo:'',bind:'',created:now,updated:now,src:'원본',inner:b.last-b.first+1,pages,pdf,pdfName:b.tag};
+  return{id:b.id,orig:true,origName:b.name,origEd:b.ed,name:b.tag,memo:'',bind:'',created:now,updated:now,src:'원본',inner:b.last-b.first+1,pages,pdf,pdfName:b.tag,wmm:b.wmm,hmm:b.hmm,sizeSrc:b.sizeSrc};
 }
 async function startEdit(){
   if(!BK||EDIT)return;
@@ -2401,9 +2524,9 @@ function openZoom(){
 }
 function layoutZoom(){
   const z=$('zm'),pp=$('zpp');if(!pp)return;
-  const cells=[...pp.children],ar=cells.reduce((a,c)=>a+(c.classList.contains('flap')?70:148)/210,0);
+  const cells=[...pp.children],ar=cells.reduce((a,c)=>a+(c.classList.contains('flap')?70/148:1)*W/H,0);
   const fitH=Math.min(z.clientHeight-48,(z.clientWidth-32)/ar),h=fitH*ZM.z;
-  for(const c of cells){c.style.height=h+'px';c.style.width=h*(c.classList.contains('flap')?70:148)/210+'px'}
+  for(const c of cells){c.style.height=h+'px';c.style.width=h*(c.classList.contains('flap')?70/148:1)*W/H+'px'}
   $('zpct').textContent=Math.round(ZM.z*100)+'%';$('zOut').disabled=ZM.z<=1;$('zIn').disabled=ZM.z>=6;
 }
 async function renderZoom(first){
@@ -2550,7 +2673,7 @@ function drawSpec(){
   const sec=(no,ko,en,body)=>`<section class="ss"><header><i>${no}</i><b>${ko}</b><em>${en}</em></header>${body}</section>`;
   const types=[...new Set(INNER_PAPERS.map(p=>p.name))].map(nm=>INNER_PAPERS.find(p=>p.name===nm));
   el.innerHTML=
-    sec('01','판형','Format',`<div class="kv"><b>A5</b><span>148 × 210 mm</span></div><p class="note">판형은 올린 PDF를 따릅니다</p>`)+
+    sec('01','판형','Format',`<div class="kv"><b>${esc(trimName(BK.wmm,BK.hmm))}</b><span>${fmtMM(BK.wmm)} × ${fmtMM(BK.hmm)} mm</span></div><p class="note">${BK.sizeSrc==='custom'?'새 책을 만들 때 직접 정한 크기입니다':'올린 PDF 페이지 크기를 따릅니다'}</p>`)+
     sec('02','페이지','Extent',`<div class="kv"><b>${n}p</b><span>${noSpine?'책 두께':'책등'} ≈ ${thick.toFixed(1)} mm</span></div>`)+
     sec('03','제본 방식','Binding',`<div class="rows">${BINDS.map(b=>`<button class="row" role="radio" data-sb="${b.id}" aria-checked="${b.id===BC.id}"><svg viewBox="0 0 64 52">${BIND_IL[b.id]}</svg><span>${b.name}</span><small>${b.en}</small></button>`).join('')}</div>`)+
     sec('04','표지 재질','Cover',`<div class="rows">${COVER_PAPERS.map(p=>`<button class="row" role="radio" data-sc="${p.id}" aria-checked="${p.id===cp.id}"><i class="sw" style="background:${p.sw}"></i><span>${p.name}</span><small>${p.g}g</small></button>`).join('')}</div>`)+
@@ -2603,7 +2726,7 @@ function applyUI(anim){
 }
 const SHADOW0={desk:desk.material.opacity,ao:aoMesh.material.opacity};
 function apply3D(anim){
-  sceneBg(CS.sp.bg||uiPair().bg,anim);
+  if(CS.sp.bg){if(!scene.background)scene.background=new THREE.Color(uiPair().bg);sceneBg(CS.sp.bg,anim)}else{cancelAnimationFrame(_bgRaf);scene.background=null}
   renderer.toneMappingExposure=.9*CS.sp.exp;
   desk.material.opacity=SHADOW0.desk*CS.sp.shadow;aoMesh.material.opacity=SHADOW0.ao*CS.sp.shadow;
 }
@@ -2699,7 +2822,7 @@ function f2Draw(){
   if(!(NOGL||GLLOST)||!BK)return;
   const ks=spread(),img=k=>k==='innerB'||k==='innerF'||!k?`<i aria-hidden="true"></i>`:`<img src="${U(BK,mobile?'p':'h',k)}" alt="${pageName(k)}" data-k="${k}" draggable="false">`;
   const c=cur(),two=ks.length===2;
-  $('f2pp').style.setProperty('--f2ar',two?(296/210):(148/210));
+  $('f2pp').style.setProperty('--f2ar',two?(2*W/H):(W/H));
   $('f2pp').innerHTML=(c===L&&!two?img(ks[0])+'<i aria-hidden="true" style="visibility:hidden"></i>':'')+ks.map(img).join('');
   $('f2msg').innerHTML=`<span class="f2err">${GLLOST?'3D 화면을 다시 준비하는 중입니다 · 2D로 보여 드립니다':'이 기기·브라우저에서 3D(WebGL)를 쓸 수 없어 2D로 보여 드립니다'}</span>${NOGL?`<button class="tbtn" id="f2retry">${I_RETRY}3D 다시 시도</button>`:''}`;
 }
@@ -2921,7 +3044,7 @@ renderShelf();
 
 /* ---------- the export studio (export.js, loaded on demand) reaches the app only through this object ---------- */
 window.VBL={get BK(){return BK},get L(){return L},get leaves(){return leaves},get BC(){return BC},get PAP(){return PAP},get EDIT(){return EDIT},get selMesh(){return selMesh},get NOGL(){return NOGL},get pdfjs(){return pdfjs},
-  W,H,THREE,renderer,scene,camera,orbit,bookG,aoMesh,HR,ANISO,DB,endpaperColor,
+  get W(){return W},get H(){return H},THREE,renderer,scene,camera,orbit,bookG,aoMesh,HR,ANISO,DB,endpaperColor,
   catC,catI,cur,pdfPage,bookDoc,ensurePdfjs,shape,updBlocks,updSpine,reapply,U,toast,uiPair,frameGoal:()=>frameGoal(),
   innerFtex:()=>innerFtex,bookParts:()=>[hwG,spineG,boards],openOv:id=>open(id),closeAll:()=>closeAll()};
 $('bExport').onclick=()=>import('./export.js').then(m=>m.menu($('bExport'))).catch(e=>{console.error(e);toast('내보내기 기능을 불러오지 못했습니다')});
