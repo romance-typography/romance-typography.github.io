@@ -1,4 +1,4 @@
-# ASSET_PROVENANCE — AGADALLS / VIRTUAL BOOK LAB
+# ASSET_PROVENANCE — AGA DOLLS / VIRTUAL BOOK LAB
 
 - 작성일: 2026-12-16
 - 이 배포본에 들어 있는 모든 비코드 자산의 출처입니다.

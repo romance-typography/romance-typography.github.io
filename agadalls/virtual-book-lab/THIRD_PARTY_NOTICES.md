@@ -1,4 +1,4 @@
-# THIRD_PARTY_NOTICES — AGADALLS / VIRTUAL BOOK LAB
+# THIRD_PARTY_NOTICES — AGA DOLLS / VIRTUAL BOOK LAB
 
 이 웹사이트에 포함되어 배포되는 제3자 구성요소와 그 고지입니다. 라이선스 원문은 표의 경로에 함께 배포됩니다.
 작성일 2026-12-16 · 기준: 이 폴더에 실제로 들어 있는 파일

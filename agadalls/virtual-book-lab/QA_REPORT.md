@@ -1,4 +1,4 @@
-# QA_REPORT — AGADALLS / VIRTUAL BOOK LAB (1차)
+# QA_REPORT — AGA DOLLS / VIRTUAL BOOK LAB (1차)
 
 - 기준 커밋: `948e256` (디자인 기준, 백업 브랜치 `backup/vbl-948e256`)
   - 태그 `baseline-vbl-948e256`는 로컬에만 있습니다. 원격 push가 프록시에서 거부되었습니다.

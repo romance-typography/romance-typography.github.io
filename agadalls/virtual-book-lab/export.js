@@ -1,5 +1,5 @@
 /* =====================================================================
-   AGADALLS / VIRTUAL BOOK LAB — export studio
+   AGA DOLLS / VIRTUAL BOOK LAB — export studio
    spec sheet PDF · 3D reference images · interactive book HTML · print-shop ZIP · print
    Loaded on demand from the header's 내보내기 menu. Talks to the app only through window.VBL.
    ===================================================================== */
@@ -305,7 +305,7 @@ async function buildSpec(F, opt = {}) {
   const doc = await PDFDocument.create(); doc.registerFontkit(fontkit);
   const R = await doc.embedFont(fr, { subset: false }), B = await doc.embedFont(fb, { subset: false });
   const title = `${clean(S.project || V.BK.tag)} — 제작 사양서`;
-  doc.setTitle(title); doc.setAuthor(clean(S.designer || '')); doc.setCreator('AGADALLS VIRTUAL BOOK LAB'); doc.setProducer('AGADALLS VIRTUAL BOOK LAB (pdf-lib)'); doc.setLanguage('ko-KR'); doc.setSubject('인쇄·제본 업체 전달용 제작 사양서 (참고 문서)');
+  doc.setTitle(title); doc.setAuthor(clean(S.designer || '')); doc.setCreator('AGA DOLLS VIRTUAL BOOK LAB'); doc.setProducer('AGA DOLLS VIRTUAL BOOK LAB (pdf-lib)'); doc.setLanguage('ko-KR'); doc.setSubject('인쇄·제본 업체 전달용 제작 사양서 (참고 문서)');
   const accentHex = S.doc.accent === 'black' ? '#1C1C1C' : (V.uiPair().fg || '#1C1C1C');
   const AC = hexRgb(PDFLib, accentHex), INK = rgb(.11, .11, .12), SUB = rgb(.40, .40, .43), LINE = rgb(.80, .80, .82), FAINT = rgb(.955, .955, .96);
   let [PW, PH] = S.doc.size === 'A3' ? [841.89, 1190.55] : [595.28, 841.89]; if (S.doc.orient === 'landscape') [PW, PH] = [PH, PW];
@@ -317,7 +317,7 @@ async function buildSpec(F, opt = {}) {
   const T = (s, x, yy, f, sz, col) => page.drawText(clean(s), { x, y: yy, size: sz, font: f, color: col || INK });
   newPage();
   /* title block */
-  T('AGADALLS · VIRTUAL BOOK LAB', M, y - z(8), B, z(7.5), AC);
+  T('AGA DOLLS · VIRTUAL BOOK LAB', M, y - z(8), B, z(7.5), AC);
   const eyR = '제작 사양서 · Production Specification', eyW = R.widthOfTextAtSize(eyR, z(7.5)); T(eyR, PW - M - eyW, y - z(8), R, z(7.5), SUB);
   y -= z(16);
   for (const ln of wrap(S.project || V.BK.tag, B, z(22), CW)) { y -= z(26); T(ln, M, y, B, z(22)) }
@@ -396,7 +396,7 @@ async function buildSpec(F, opt = {}) {
     page = p;
     if (i > 0) { T(clean(S.project || V.BK.tag), M, PH - M - 8, B, z(8), INK); const t = '제작 사양서'; T(t, PW - M - R.widthOfTextAtSize(t, z(8)), PH - M - 8, R, z(8), SUB); p.drawRectangle({ x: M, y: PH - M - 14, width: CW, height: .4, color: LINE }) }
     p.drawRectangle({ x: M, y: M + 14, width: CW, height: .4, color: LINE });
-    T('AGADALLS VIRTUAL BOOK LAB · 참고 문서 — 최종 사양은 인쇄·제본 업체에서 확인', M, M + 2, R, z(7), SUB);
+    T('AGA DOLLS VIRTUAL BOOK LAB · 참고 문서 — 최종 사양은 인쇄·제본 업체에서 확인', M, M + 2, R, z(7), SUB);
     const pn = `${i + 1} / ${pages.length}`; T(pn, PW - M - R.widthOfTextAtSize(pn, z(7.5)), M + 2, R, z(7.5), SUB);
   });
   return await doc.save();
@@ -431,7 +431,7 @@ async function buildBook(F) {
   return `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(S.project || b.tag)} — 감상용 인터랙티브 북</title>
-<meta name="generator" content="AGADALLS VIRTUAL BOOK LAB">
+<meta name="generator" content="AGA DOLLS VIRTUAL BOOK LAB">
 <style>
 :root{--bg:${ui.bg};--fg:${ui.fg}}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow:hidden}
 header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid color-mix(in srgb,var(--fg) 20%,var(--bg));font-size:13px}
@@ -453,7 +453,7 @@ aside dl{margin:0;display:grid;grid-template-columns:44px 1fr;gap:4px 8px}aside 
 aside p{margin:10px 0 0;opacity:.85;line-height:1.45}
 @media(max-width:900px){aside{display:none}}
 </style></head><body>
-<header><div><b>${esc(S.project || b.tag)}</b> <small>감상 전용 · 인쇄 원고 아님</small></div><small>AGADALLS VIRTUAL BOOK LAB</small></header>
+<header><div><b>${esc(S.project || b.tag)}</b> <small>감상 전용 · 인쇄 원고 아님</small></div><small>AGA DOLLS VIRTUAL BOOK LAB</small></header>
 <div id="st"><div id="bk"></div></div>
 <nav><button id="pv" aria-label="이전">‹</button><span id="pn"></span><button id="nx" aria-label="다음">›</button></nav>
 <aside id="as"></aside>
@@ -479,7 +479,7 @@ addEventListener('resize',size);size();go(0);
 /* ---------- ZIP package for the print shop ---------- */
 function readme(F, list) {
   const L = [];
-  L.push(`${S.project || V.BK.tag} — 인쇄소 전달 패키지`, `만든 날짜: ${today()} · AGADALLS VIRTUAL BOOK LAB`, '');
+  L.push(`${S.project || V.BK.tag} — 인쇄소 전달 패키지`, `만든 날짜: ${today()} · AGA DOLLS VIRTUAL BOOK LAB`, '');
   L.push('[폴더 안내]');
   for (const [p, d] of list) L.push(`${p}  —  ${d}`);
   L.push('', '[실제 인쇄 데이터와 참고자료의 구분]',

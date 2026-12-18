@@ -1,4 +1,4 @@
-# LICENSE_AUDIT — AGADALLS / VIRTUAL BOOK LAB
+# LICENSE_AUDIT — AGA DOLLS / VIRTUAL BOOK LAB
 
 - 작성일: 2026-12-16
 - 대상: `agadalls/virtual-book-lab/` 배포본
@@ -41,7 +41,7 @@ GitHub Pages는 온라인 사업이나 상업 SaaS를 돌리는 무료 호스팅
 
 ## 4. 상업화 전 남은 과제 (전문가 검토 포함)
 1. 샘플 PDF에 포함된 상용 글꼴의 공개 배포 조건 확인. 필요하면 공개 샘플을 OFL 글꼴판으로 교체.
-2. 상표: KIPRIS 및 WIPO Global Brand Database에서 "AGADALLS", "VIRTUAL BOOK LAB"과 로고의 동일·유사 선행권리 조사. 출원 가능성은 변리사 판단 사항.
+2. 상표: KIPRIS 및 WIPO Global Brand Database에서 "AGA DOLLS", "VIRTUAL BOOK LAB"과 로고의 동일·유사 선행권리 조사. 출원 가능성은 변리사 판단 사항.
 3. GUI 디자인권, 3D 후가공 렌더링 방식의 특허 가능성 → 변리사 상담.
 4. 이용약관, 개인정보 처리방침, 업로드 저작권 안내, 침해 신고·삭제 절차. 결제 도입 시 환불·구독 해지·사업자 표시 → 법률 검토.
 5. AI 생성 코드의 권리 관계와 인간 창작 기여 기록 (Git 이력, 대화 기록, 디자인 지시서 보존).

@@ -22,7 +22,7 @@
 
   var mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
   var Q = { sim: mobile ? 80 : 112, dye: mobile ? 224 : 320, scale: mobile ? .38 : .5 };
-  var CFG = { densityDiss: 1.1, velocityDiss: .42, pressure: .8, iters: mobile ? 14 : 18, curl: 24, radius: .34, force: 6000 };
+  var CFG = { densityDiss: 2.6, velocityDiss: 2.4, pressure: .7, iters: mobile ? 14 : 18, curl: 8, radius: .2, force: 2800 };
 
   /* ---------- GL helpers ---------- */
   var VS = '#version 300 es\nprecision highp float;out vec2 vUv,vL,vR,vT,vB;uniform vec2 uTexel;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUv=p;vL=p-vec2(uTexel.x,0.);vR=p+vec2(uTexel.x,0.);vT=p+vec2(0.,uTexel.y);vB=p-vec2(0.,uTexel.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
@@ -61,15 +61,15 @@
       'void main(){',
       '  vec2 uv=vUv;float hl=Hh(vL),hr=Hh(vR),ht=Hh(vT),hb=Hh(vB),hc=Hh(uv);',
       '  vec2 g=clamp(vec2(hr-hl,ht-hb),-.05,.05);vec2 vel=texture(uVel,uv).xy;',
-      '  vec2 ru=uv+g*.35+clamp(vel*.00018,-.018,.018);',
+      '  vec2 ru=uv+g*.35+clamp(vel*.0002,-.012,.012);',
       '  vec2 p=vec2((ru.x-.5)*uAsp,ru.y-.5);',
       '  vec3 col=field(p,uTime);',
       '  vec2 q=p*2.6;float cs=pow(ridge(q,uTime*.32)*ridge(q*1.65+vec2(3.1,-uTime*.03),-uTime*.26),5.);',
-      '  col+=vec3(1.)*cs*mix(.08,.2,smoothstep(0.,.05,hc*3.))*(uDark>.5?.55:1.);',
+      '  col+=vec3(1.)*cs*mix(.025,.19,smoothstep(0.,.04,hc*3.))*(uDark>.5?.55:1.);',
       '  vec3 dye=texture(uDye,uv).rgb;float m=max(dye.r,max(dye.g,dye.b));',
       '  col=mix(col,dye/max(m,1e-3),smoothstep(0.,.5,hc*3.)*.3);',
       '  vec3 n=normalize(vec3(-g*3.2,1.));float sp=pow(max(dot(n,normalize(normalize(vec3(-.4,.55,.7))+vec3(0.,0.,1.))),0.),70.)*min(1.,length(g)*9.);',
-      '  col+=sp*.32;col+=clamp(dot(g,vec2(-.6,.8))*1.4,-.04,.05);',
+      '  col+=sp*.32;col+=clamp(dot(g,vec2(-.6,.8))*1.4,-.01,.05);',
       '  o=vec4(clamp(col,0.,1.),1.);}'
     ].join('\n'))
   };
@@ -104,15 +104,15 @@
   var probe = document.createElement('span'); probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
   var px = document.createElement('canvas'); px.width = px.height = 1; var pc = px.getContext('2d', { willReadFrequently: true });
   function rgb(v) { try { probe.style.color = v; var c = getComputedStyle(probe).color; pc.fillStyle = '#ff00ff'; pc.fillStyle = c; pc.clearRect(0, 0, 1, 1); pc.fillRect(0, 0, 1, 1); var d = pc.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255] } catch (e) { return [.9, .9, .95] } }
-  var tgt = { bg: [.9, .9, .95], c1: [.95, .8, .88], c2: [.82, .8, .96], dark: 0 }, cur = JSON.parse(JSON.stringify(tgt)), first = true;
-  function readTheme() { tgt.bg = rgb('var(--bg)'); tgt.c1 = rgb('var(--w1)'); tgt.c2 = rgb('var(--w2)'); tgt.dark = document.documentElement.dataset.dark === '1' ? 1 : 0; if (first) { cur = JSON.parse(JSON.stringify(tgt)); first = false } }
+  var tgt = { bg: [.9, .9, .95], c1: [.95, .8, .88], c2: [.82, .8, .96], c3: [.72, .78, .94], dark: 0 }, cur = JSON.parse(JSON.stringify(tgt)), first = true;
+  function readTheme() { tgt.bg = rgb('var(--bg)'); tgt.c1 = rgb('var(--w1)'); tgt.c2 = rgb('var(--w2)'); tgt.c3 = rgb('var(--w3)'); tgt.dark = document.documentElement.dataset.dark === '1' ? 1 : 0; if (first) { cur = JSON.parse(JSON.stringify(tgt)); first = false } }
   readTheme();
   new MutationObserver(function () { [0, 120, 400, 800].forEach(function (ms) { setTimeout(readTheme, ms) }) }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-dark', 'style'] });
   function ease(a, b, k) { for (var i = 0; i < 3; i++) a[i] += (b[i] - a[i]) * k }
 
   /* ---------- input: cursor / finger moves through the water ---------- */
   var last = null, pal = 0;
-  function dyeColor() { pal += .37; var m = .5 + .5 * Math.sin(pal), a = tgt.c1, b = tgt.c2, boost = tgt.dark ? .9 : 1.1; return [(a[0] * m + b[0] * (1 - m)) * .05 * boost, (a[1] * m + b[1] * (1 - m)) * .05 * boost, (a[2] * m + b[2] * (1 - m)) * .05 * boost] }
+  function dyeColor() { pal += .37; var m = .5 + .5 * Math.sin(pal), a = tgt.c1, b = tgt.c3, boost = tgt.dark ? .9 : 1.25; return [(a[0] * m + b[0] * (1 - m)) * .05 * boost, (a[1] * m + b[1] * (1 - m)) * .05 * boost, (a[2] * m + b[2] * (1 - m)) * .05 * boost] }
   function radius() { var r = CFG.radius / 100; return aspect > 1 ? r * aspect : r }
   function splat(x, y, dx, dy, col) {
     var u = bind(P.splat); gl.uniform1f(u.uAsp, aspect); gl.uniform2f(u.uPoint, x, y); gl.uniform1f(u.uR, radius());
@@ -135,7 +135,7 @@
 
   /* a slow, unattended current keeps the water alive when nobody is touching it */
   var idleAt = 0;
-  function idle(t) { if (t < idleAt) return; idleAt = t + 2600 + Math.random() * 3200; var x = Math.random(), y = Math.random(), a = Math.random() * 6.283, f = 140 + Math.random() * 140; splat(x, y, Math.cos(a) * f, Math.sin(a) * f, dyeColor()) }
+  function idle(t) { if (t < idleAt) return; idleAt = t + 6000 + Math.random() * 5000; var x = .15 + Math.random() * .7, y = .15 + Math.random() * .7, a = Math.random() * 6.283, f = 30 + Math.random() * 40; splat(x, y, Math.cos(a) * f, Math.sin(a) * f, dyeColor()) }
 
   /* ---------- loop ---------- */
   var t0 = performance.now(), prev = t0, acc = 0, nf = 0, shown = false, lowCount = 0, dead = false;

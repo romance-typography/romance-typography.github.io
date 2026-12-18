@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIRTUAL BOOK LAB — AGADALLS</title>
-<meta name="description" content="AGADALLS VIRTUAL BOOK LAB — 디자인한 책을 인쇄·제본하기 전에 형태와 물성을 3D로 확인하는 편집디자이너용 가상 인쇄물 실험실">
-<meta name="theme-color" content="#E9E6ED">
+<title>VIRTUAL BOOK LAB — AGA DOLLS</title>
+<meta name="description" content="AGA DOLLS VIRTUAL BOOK LAB — 디자인한 책을 인쇄·제본하기 전에 형태와 물성을 3D로 확인하는 편집디자이너용 가상 인쇄물 실험실">
+<meta name="theme-color" content="#EAEEFB">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="AGADALLS">
-<meta property="og:title" content="VIRTUAL BOOK LAB — AGADALLS">
+<meta property="og:site_name" content="AGA DOLLS">
+<meta property="og:title" content="VIRTUAL BOOK LAB — AGA DOLLS">
 <meta property="og:description" content="인쇄·제본 전에 책의 형태와 물성을 3D로 확인하는 가상 인쇄물 실험실">
 <meta property="og:image" content="./og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<script>(function(){var T={lavgray:['#E9E6ED','#5B536D'],butter:['#F8EEB5','#2444C4'],lavdeep:['#E9E3F5','#492478'],ivory:['#F6F1E7','#AC3B16'],lime:['#EAF3B4','#1B1D17'],cotton:['#EAEEFB','#3F4772'],blush:['#FCE9EF','#A8325E'],volt:['#121410','#D5FF40']},r=document.documentElement,c=null;try{c=JSON.parse(localStorage.getItem('aga-colors')||'null')}catch(e){}var k=c&&c.preset||'lavgray',p=k==='custom'&&c.custom?[c.custom.bg,c.custom.fg]:(T[k]||T.lavgray);r.style.setProperty('--bg',p[0]);r.style.setProperty('--fg',p[1]);r.dataset.theme=T[k]||k==='custom'?k:'lavgray';var h=p[0].replace('#',''),L=(parseInt(h.slice(0,2),16)*.299+parseInt(h.slice(2,4),16)*.587+parseInt(h.slice(4,6),16)*.114)/255;r.dataset.dark=L<.4?'1':'0'})()</script>
+<script>(function(){var T={lavgray:['#E9E6ED','#5B536D'],butter:['#F8EEB5','#2444C4'],lavdeep:['#E9E3F5','#492478'],ivory:['#F6F1E7','#AC3B16'],lime:['#EAF3B4','#1B1D17'],cotton:['#EAEEFB','#3F4772'],blush:['#FCE9EF','#A8325E'],volt:['#121410','#D5FF40']},r=document.documentElement,c=null;try{c=JSON.parse(localStorage.getItem('aga-colors')||'null')}catch(e){}try{if(!localStorage.getItem('aga-pal2')){localStorage.setItem('aga-pal2','1');if(c&&(!c.preset||c.preset==='lavgray')){c.preset='cotton';c.base='cotton';localStorage.setItem('aga-colors',JSON.stringify(c))}}}catch(e){}var k=c&&c.preset||'cotton',p=k==='custom'&&c.custom?[c.custom.bg,c.custom.fg]:(T[k]||T.cotton);r.style.setProperty('--bg',p[0]);r.style.setProperty('--fg',p[1]);r.dataset.theme=T[k]||k==='custom'?k:'cotton';var h=p[0].replace('#',''),L=(parseInt(h.slice(0,2),16)*.299+parseInt(h.slice(2,4),16)*.587+parseInt(h.slice(4,6),16)*.114)/255;r.dataset.dark=L<.4?'1':'0'})()</script>
 <link rel="stylesheet" href="./lib/fonts/pretendard/pretendardvariable-dynamic-subset.css">
 <style>
 :root{color-scheme:light;--ink:var(--fg);--sub:var(--sub);--line:var(--line);--bg:var(--bg);--soft:var(--soft)}
@@ -59,7 +59,7 @@ body.shelf .head,body.shelf .foot,body.shelf .hint{visibility:hidden}
 @media(max-width:620px){.mark>b{display:none}.mark{flex-direction:row!important;align-items:center}.back span{display:none}.back{padding:0 8px}.tools .sep{width:4px}#bZoom{display:none}.head{padding:12px 12px}.mark{flex-direction:column;gap:0}.mark button{margin:0 -8px}#bFull,#bSnd{display:none}.tb::after{display:none}}
 </style>
 <header class="head">
-  <div class="mark"><span class="wm" aria-hidden="true">AGADALLS<em>Virtual Book Lab</em></span><button class="back" id="bShelf" aria-label="라이브러리로 돌아가기"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span>라이브러리</span></button><b>Romance of Typography</b><button id="edLabel" title="다른 버전 보기">Version 1</button><span class="vdots" id="vdots" aria-hidden="true"></span></div>
+  <div class="mark"><span class="wm" aria-hidden="true">AGA DOLLS<em>Virtual Book Lab</em></span><button class="back" id="bShelf" aria-label="라이브러리로 돌아가기"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span>라이브러리</span></button><b>Romance of Typography</b><button id="edLabel" title="다른 버전 보기">Version 1</button><span class="vdots" id="vdots" aria-hidden="true"></span></div>
   <nav class="tools">
     <button class="tb" id="bEdit" data-tip="페이지 편집" aria-label="이 시안 페이지 편집"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span class="lb">편집</span></button>
     <button class="tb" id="bBind" data-tip="제작 사양" aria-label="제작 사양 설정" aria-pressed="false" aria-controls="bindPanel"><svg viewBox="0 0 24 24"><path d="M6 3.5h11.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H6"/><path d="M6 3.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2"/><path d="M6 6.5v1M6 11.5v1M6 16.5v1"/></svg><span class="lb">제본·종이</span></button>
@@ -179,7 +179,7 @@ canvas#gl.pan{cursor:grab}canvas#gl.panning{cursor:grabbing}
 .load i{display:block;width:140px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
 .load i u{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
 </style>
-<div class="load" id="load"><b>AGADALLS · VIRTUAL BOOK LAB</b><i><u id="bar"></u></i><span id="loadTxt">불러오는 중</span></div>
+<div class="load" id="load"><b>AGA DOLLS · VIRTUAL BOOK LAB</b><i><u id="bar"></u></i><span id="loadTxt">불러오는 중</span></div>
 
 <style>
 .ov{position:fixed;inset:0;z-index:30;display:none;grid-template-rows:auto minmax(0,1fr);background:var(--bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -449,9 +449,9 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
 #bload.on{opacity:1}
 #bload i{display:block;width:120px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}#bload i u{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
 </style>
-<section id="shelf" aria-label="AGADALLS VIRTUAL BOOK LAB">
+<section id="shelf" aria-label="AGA DOLLS VIRTUAL BOOK LAB">
   <nav class="snav">
-    <button class="logo" data-tab="home" aria-label="AGADALLS VIRTUAL BOOK LAB 홈"><b>AGADALLS<em>Virtual Book Lab</em></b></button>
+    <button class="logo" data-tab="home" aria-label="AGA DOLLS VIRTUAL BOOK LAB 홈"><b>AGA DOLLS<em>Virtual Book Lab</em></b></button>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="home" aria-label="홈" title="홈"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5"/></svg><span>홈</span></button>
       <button role="tab" data-tab="lib" aria-label="라이브러리" title="라이브러리"><svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 5.5l4.5 14"/></svg><span>라이브러리</span></button>
@@ -461,7 +461,7 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
     <button class="tb thb" data-tip="컬러 테마" aria-label="컬러 테마" aria-haspopup="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg><span class="lb">테마</span></button>
   </nav>
   <div class="pane" id="pHome">
-    <p class="kick"><span>AGADALLS — 편집디자이너를 위한 가상 인쇄물 실험실</span></p>
+    <p class="kick"><span>AGA DOLLS — 편집디자이너를 위한 가상 인쇄물 실험실</span></p>
     <h1 class="disp">Virtual<br>Book Lab</h1>
     <div class="car" id="homeFan" role="list" aria-label="책 시안 목록"></div>
     <p class="chint">옆으로 밀어 넘기고, 눌러서 책 만들기</p>
@@ -493,7 +493,7 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
   </div>
   <div class="pane about" id="pAbout" hidden>
     <header class="lh"><div><em class="eyb">About</em><h1>소개</h1></div></header>
-    <p class="lead">AGADALLS VIRTUAL BOOK LAB은 책의 내용을 편집하는 도구가 아니라, 디자인한 책이 인쇄·제본된 뒤의 모습을 미리 확인하는 3D 시뮬레이터입니다.</p>
+    <p class="lead">AGA DOLLS VIRTUAL BOOK LAB은 책의 내용을 편집하는 도구가 아니라, 디자인한 책이 인쇄·제본된 뒤의 모습을 미리 확인하는 3D 시뮬레이터입니다.</p>
     <dl class="kvs">
       <div><dt>디자인</dt><dd>김태형 Taehyeong Kim</dd></div>
       <div><dt>판형</dt><dd>A3 · A4 · A5 · B5 · B6 · 직접 입력 (mm)</dd></div>
@@ -740,7 +740,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:1px solid var(
 
 </style>
 <style id="aga">
-/* ===== AGADALLS / VIRTUAL BOOK LAB — type scale, state system, colour editor (layered over the baseline layout) ===== */
+/* ===== AGA DOLLS / VIRTUAL BOOK LAB — type scale, state system, colour editor (layered over the baseline layout) ===== */
 :root{--sub:var(--sub-ok,color-mix(in srgb,var(--fg) 86%,var(--bg)));--edge:var(--edge-ok,color-mix(in srgb,var(--fg) 55%,var(--bg)));
   --t-hero:clamp(56px,9.2vw,140px);--t-title:32px;--t-sec:19px;--t-body:15px;--t-btn:13px;--t-cap:12px;
   --d-btn:140ms;--d-pnl:220ms;--d-scr:300ms;--ease:cubic-bezier(.2,.7,.2,1)}
@@ -971,11 +971,12 @@ html[data-dark="1"] #shelf::before{mix-blend-mode:screen;opacity:.07}
 /* ===== One continuous background: calm two-hue waves behind home, library and the 3D book ===== */
 @property --w1{syntax:'<color>';inherits:true;initial-value:#E8C8DC}
 @property --w2{syntax:'<color>';inherits:true;initial-value:#CFC6EE}
-html{--wl:.93;--wc:.12}
-html[data-dark="1"]{--wl:.42;--wc:.12}
-@supports (color:oklch(from red l c h)){html{--w1:oklch(from var(--fg) var(--wl) var(--wc) calc(h + 48));--w2:oklch(from var(--fg) var(--wl) calc(var(--wc) * .9) h)}}
-@supports not (color:oklch(from red l c h)){html{--w1:color-mix(in srgb,var(--fg) 30%,var(--bg));--w2:color-mix(in srgb,var(--fg) 20%,var(--bg))}}
-html.theming{transition:--v1 .35s,--v2 .35s,--v3 .35s,--tv .35s,--w1 .35s,--w2 .35s}
+@property --w3{syntax:'<color>';inherits:true;initial-value:#B9C7F0}
+html{--wl:.92;--wc:.058}
+html[data-dark="1"]{--wl:.4;--wc:.1}
+@supports (color:oklch(from red l c h)){html{--w1:oklch(from var(--fg) var(--wl) var(--wc) calc(h + 24));--w2:oklch(from var(--fg) calc(var(--wl) - .01) var(--wc) calc(h - 20));--w3:oklch(from var(--fg) calc(var(--wl) - .11) calc(var(--wc) * 1.6) h)}}
+@supports not (color:oklch(from red l c h)){html{--w1:color-mix(in srgb,var(--fg) 24%,var(--bg));--w2:color-mix(in srgb,var(--fg) 16%,var(--bg));--w3:color-mix(in srgb,var(--fg) 34%,var(--bg))}}
+html.theming{transition:--v1 .35s,--v2 .35s,--v3 .35s,--tv .35s,--w1 .35s,--w2 .35s,--w3 .35s}
 html,body{background:var(--bg)}
 #wave{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
   background:radial-gradient(85% 65% at 8% 0%,color-mix(in srgb,var(--w2) 80%,#fff),transparent 72%),radial-gradient(80% 70% at 100% 100%,color-mix(in srgb,var(--w1) 70%,#fff),transparent 74%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 45%,#fff),color-mix(in srgb,var(--w2) 34%,#fff))}
@@ -986,13 +987,14 @@ html[data-dark="1"] #wave{background:radial-gradient(85% 65% at 8% 0%,color-mix(
 html[data-dark="1"] #wave::after{mix-blend-mode:screen;opacity:.05}
 #shelf{background:transparent!important;background-attachment:scroll}#shelf::before{display:none}
 canvas#gl{background:transparent}
+body.shelf canvas#gl{visibility:hidden}
 body.nogl #flat2d,body.gllost #flat2d{background:transparent}
 body .ov{background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
 body .xview,body .zm{background:color-mix(in srgb,var(--fg) 4%,transparent)}
 /* title gradient limited to the theme hue + one companion hue */
-html{--tl:.46}html[data-dark="1"]{--tl:.88}
-@supports (color:oklch(from red l c h)){html{--tv:oklch(from var(--fg) var(--tl) .2 calc(h + 48))}}
-.ci img{box-shadow:0 1px 1px rgba(0,0,0,.2),0 28px 40px -16px color-mix(in srgb,var(--w1) 80%,#000),0 12px 18px -8px rgba(0,0,0,.26)}
+html{--tl:.6}html[data-dark="1"]{--tl:.88}
+@supports (color:oklch(from red l c h)){html{--tv:oklch(from var(--fg) var(--tl) .13 calc(h - 8))}}
+.ci img{box-shadow:0 1px 1px rgba(0,0,0,.2),0 28px 40px -16px color-mix(in srgb,var(--w3) 85%,#000),0 12px 18px -8px rgba(0,0,0,.26)}
 
 /* ---- new-book dialog ---- */
 .ndlg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:14px;background:color-mix(in srgb,var(--fg) 22%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -2622,15 +2624,15 @@ route();
 loop();
 /* ---------- VIRTUAL BOOK LAB: colour themes — UI only, the book's colours, images, materials and lights stay untouched ---------- */
 const THEMES=[
+  {id:'cotton',name:'Cotton Periwinkle & Navy',bg:'#EAEEFB',fg:'#3F4772'},
   {id:'lavgray',name:'Pale Lavender & Gray Purple',bg:'#E9E6ED',fg:'#5B536D'},
   {id:'butter',name:'Butter Yellow & Cobalt Blue',bg:'#F8EEB5',fg:'#2444C4'},
   {id:'lavdeep',name:'Pale Lavender & Deep Purple',bg:'#E9E3F5',fg:'#492478'},
   {id:'ivory',name:'Ivory & Deep Orange',bg:'#F6F1E7',fg:'#AC3B16'},
   {id:'lime',name:'Lime Cream & Black',bg:'#EAF3B4',fg:'#1B1D17'},
-  {id:'cotton',name:'Cotton Periwinkle & Navy',bg:'#EAEEFB',fg:'#3F4772'},
   {id:'blush',name:'Blush Pink & Rose',bg:'#FCE9EF',fg:'#A8325E'},
   {id:'volt',name:'Night & Volt Lime',bg:'#121410',fg:'#D5FF40'}];
-let themeId=THEMES.some(t=>t.id===document.documentElement.dataset.theme)?document.documentElement.dataset.theme:'lavgray';
+let themeId=THEMES.some(t=>t.id===document.documentElement.dataset.theme)?document.documentElement.dataset.theme:'cotton';
 const _bgA=new THREE.Color(),_bgB=new THREE.Color();let _bgRaf=0,_thTo=0;
 function sceneBg(hex,anim){
   _bgB.set(hex);if(!(scene.background instanceof THREE.Color))scene.background=new THREE.Color();
@@ -2689,7 +2691,7 @@ $('specOpts').addEventListener('click',e=>{
 {const _lb=loadBook;loadBook=function(...a){const r=_lb(...a);drawSpec();return r}}
 
 /* =====================================================================
-   AGADALLS / VIRTUAL BOOK LAB — layer added over the baseline (948e256)
+   AGA DOLLS / VIRTUAL BOOK LAB — layer added over the baseline (948e256)
    colour system · 2D fallback · natural zoom · PDF hi-res · 360° turning · shortcuts · routes
    ===================================================================== */
 const SVGI=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -2705,7 +2707,7 @@ function mixFor(fg,bg,target){if(contrast(fg,bg)<target)return fg;let lo=0,hi_=1
 /* ---------- colour state: UI · 3D space · materials, saved in this browser ---------- */
 const CK='aga-colors';
 const MATDEF={thread:'#B8322B',metal:'#D9DDE2'};
-function freshCS(){return{preset:'lavgray',base:'lavgray',custom:null,sp:{bg:null,exp:1,shadow:1},mat:{paper:null,thread:null,cloth:null,metal:null},recent:[]}}
+function freshCS(){return{preset:'cotton',base:'cotton',custom:null,sp:{bg:null,exp:1,shadow:1},mat:{paper:null,thread:null,cloth:null,metal:null},recent:[]}}
 let CS=(()=>{const d=freshCS();try{const v=JSON.parse(localStorage.getItem(CK)||'null');if(v)return{...d,...v,sp:{...d.sp,...(v.sp||{})},mat:{...d.mat,...(v.mat||{})},recent:v.recent||[]}}catch(e){}return d})();
 let csSaveT=0;
 function saveCS(){clearTimeout(csSaveT);csSaveT=setTimeout(()=>{try{localStorage.setItem(CK,JSON.stringify(CS));const s=$('thSaved');if(s){s.textContent='저장됨 · 이 브라우저';clearTimeout(s._t);s._t=setTimeout(()=>s.textContent='자동 저장',1400)}}catch(e){toast('색 설정을 저장하지 못했습니다 (저장 공간)')}},150)}
