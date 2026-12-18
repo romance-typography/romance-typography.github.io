@@ -28,10 +28,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 </head>
 <body class="shelf">
 <div id="wave" aria-hidden="true"></div>
-<script>(function(){var w=document.getElementById('wave'),L=[{y:'8vh',h:'52vh',a:46,b:22,p:2,q:5,d:46,o:.5,g:1,dir:1,bob:11},{y:'26vh',h:'54vh',a:56,b:26,p:1,q:3,d:62,o:.55,g:2,dir:-1,bob:14},{y:'46vh',h:'56vh',a:50,b:30,p:2,q:4,d:78,o:.6,g:1,dir:1,bob:17},{y:'64vh',h:'50vh',a:44,b:20,p:1,q:6,d:96,o:.7,g:2,dir:-1,bob:13}],html='';
-L.forEach(function(l,i){var W=2880,H=400,pts=[],ph=i*1.3;for(var x=0;x<=W;x+=24){var y=150+l.a*Math.sin(x/W*Math.PI*2*l.p*1+ph)+l.b*Math.sin(x/W*Math.PI*2*l.q+ph*2.1);pts.push(x+' '+y.toFixed(1))}
- html+='<i class="wv" style="top:'+l.y+';height:'+l.h+';--bob:'+l.bob+'s;opacity:'+l.o+'"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="animation-duration:'+l.d+'s;animation-direction:'+(l.dir>0?'normal':'reverse')+'"><defs><linearGradient id="wg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w'+l.g+')"/><stop offset="1" style="stop-color:var(--w'+l.g+');stop-opacity:0"/></linearGradient></defs><path d="M'+pts.join(' L')+' L'+W+' '+H+' L0 '+H+'Z" fill="url(#wg'+i+')"/></svg></i>'});
-w.innerHTML=html})()</script>
+<script src="./fluid.js" defer></script>
 <canvas id="gl" tabindex="0" aria-label="3D 책. 페이지를 끌거나 눌러서 넘길 수 있습니다"></canvas>
 
 <style>
@@ -974,21 +971,19 @@ html[data-dark="1"] #shelf::before{mix-blend-mode:screen;opacity:.07}
 /* ===== One continuous background: calm two-hue waves behind home, library and the 3D book ===== */
 @property --w1{syntax:'<color>';inherits:true;initial-value:#E8C8DC}
 @property --w2{syntax:'<color>';inherits:true;initial-value:#CFC6EE}
-html{--wl:.84;--wc:.11}
+html{--wl:.93;--wc:.12}
 html[data-dark="1"]{--wl:.42;--wc:.12}
 @supports (color:oklch(from red l c h)){html{--w1:oklch(from var(--fg) var(--wl) var(--wc) calc(h + 48));--w2:oklch(from var(--fg) var(--wl) calc(var(--wc) * .9) h)}}
 @supports not (color:oklch(from red l c h)){html{--w1:color-mix(in srgb,var(--fg) 30%,var(--bg));--w2:color-mix(in srgb,var(--fg) 20%,var(--bg))}}
 html.theming{transition:--v1 .35s,--v2 .35s,--v3 .35s,--tv .35s,--w1 .35s,--w2 .35s}
 html,body{background:var(--bg)}
 #wave{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-  background:radial-gradient(70% 55% at 12% 0%,color-mix(in srgb,var(--w2) 55%,transparent),transparent 70%),radial-gradient(60% 50% at 100% 100%,color-mix(in srgb,var(--w1) 50%,transparent),transparent 72%),linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--w2) 26%,var(--bg)))}
-#wave::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-html[data-dark="1"] #wave::after{mix-blend-mode:screen;opacity:.06}
-#wave .wv{position:absolute;left:0;width:100%;display:block;animation:wbob var(--bob,12s) ease-in-out infinite alternate;will-change:transform}
-#wave .wv svg{position:absolute;left:0;top:0;width:200%;height:100%;display:block;animation:wslide 60s linear infinite;will-change:transform}
-@keyframes wslide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@keyframes wbob{from{transform:translate3d(0,-2.2vh,0)}to{transform:translate3d(0,2.6vh,0)}}
-@media (prefers-reduced-motion:reduce){#wave .wv,#wave .wv svg{animation:none}}
+  background:radial-gradient(85% 65% at 8% 0%,color-mix(in srgb,var(--w2) 80%,#fff),transparent 72%),radial-gradient(80% 70% at 100% 100%,color-mix(in srgb,var(--w1) 70%,#fff),transparent 74%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 45%,#fff),color-mix(in srgb,var(--w2) 34%,#fff))}
+html[data-dark="1"] #wave{background:radial-gradient(85% 65% at 8% 0%,color-mix(in srgb,var(--w2) 60%,transparent),transparent 72%),radial-gradient(80% 70% at 100% 100%,color-mix(in srgb,var(--w1) 50%,transparent),transparent 74%),var(--bg)}
+#wave #fluid{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
+#wave #fluid.on{opacity:1}
+#wave::after{content:"";position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html[data-dark="1"] #wave::after{mix-blend-mode:screen;opacity:.05}
 #shelf{background:transparent!important;background-attachment:scroll}#shelf::before{display:none}
 canvas#gl{background:transparent}
 body.nogl #flat2d,body.gllost #flat2d{background:transparent}

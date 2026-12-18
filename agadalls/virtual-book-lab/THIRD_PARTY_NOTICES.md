@@ -19,3 +19,6 @@
 
 Apache-2.0 구성요소(PDF.js)는 수정하지 않고 원본 배포 파일 그대로 사용합니다.
 이 프로젝트 자체에는 오픈소스 라이선스를 부여하지 않았습니다. 위 구성요소를 뺀 코드·디자인·이미지의 권리는 권리자에게 있습니다.
+
+## fluid.js (background water simulation)
+Original code written for this project. The technique is the public "Stable Fluids" method (Jos Stam, 1999) in the GPU pass structure also used by Pavel Dobryakov's WebGL-Fluid-Simulation (MIT licence, https://github.com/PavelDoGreat/WebGL-Fluid-Simulation). No code or shader text was copied from it; the caustic and refraction shading are our own. No external files are loaded.
