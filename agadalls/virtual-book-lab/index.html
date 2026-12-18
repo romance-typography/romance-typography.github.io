@@ -464,7 +464,7 @@ body.editing .foot,body.editing .vtab,body.editing .hint,body.editing #ctip{disp
     <p class="kick"><span>AGA DOLLS — 편집디자이너를 위한 가상 인쇄물 실험실</span></p>
     <h1 class="disp">Virtual<br>Book Lab</h1>
     <div class="car" id="homeFan" role="list" aria-label="책 시안 목록"></div>
-    <p class="chint">옆으로 밀어 넘기고, 눌러서 책 만들기</p>
+    <p class="chint">옆으로 밀어 돌리고, 가운데 책을 눌러 책 만들기</p>
   </div>
   <div class="pane lib" id="pLib" hidden>
     <header class="lh">
@@ -953,12 +953,8 @@ html[data-dark="1"] #shelf::before{mix-blend-mode:screen;opacity:.07}
 #pHome .kick{display:block;border:0;padding:0;margin:0;font-size:var(--t-cap);font-weight:600;color:var(--sub);letter-spacing:0}
 #pHome .disp{margin:clamp(14px,3vh,28px) 0 clamp(18px,4vh,40px);font-size:clamp(48px,min(11vw,14vh),112px);font-weight:800;line-height:.95;letter-spacing:-.05em;
   background:linear-gradient(100deg,var(--fg) 8%,var(--tv) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
-.car{display:flex;align-items:center;gap:clamp(8px,3vw,36px);width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   --w:clamp(130px,min(40vw,27vh),250px);padding:24px calc(50% - var(--w)/2) 44px;perspective:1100px;touch-action:pan-x pan-y}
-.car::-webkit-scrollbar{display:none}
-.ci{--s:0;flex:none;width:var(--w);scroll-snap-align:center;display:grid;gap:14px;justify-items:center;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;padding:0;color:var(--fg);cursor:pointer;
   transform:rotateY(calc(var(--s) * -26deg)) scale(calc(1 - var(--s) * var(--s) * .2 - (var(--s)*var(--s)) * 0));opacity:calc(1 - var(--s) * var(--s) * .45);transition:transform .25s var(--ease),opacity .25s;will-change:transform}
-.ci:hover:not(:disabled){transform:rotateY(calc(var(--s) * -26deg)) scale(calc(1.03 - var(--s) * var(--s) * .2))!important}
 .ci img{width:100%;aspect-ratio:auto;max-height:46vh;object-fit:contain;object-fit:cover;border-radius:8px;display:block;box-shadow:0 1px 1px rgba(0,0,0,.2),0 28px 40px -16px color-mix(in srgb,var(--tv) 70%,transparent),0 12px 18px -8px rgba(0,0,0,.28);pointer-events:none;-webkit-user-drag:none}
 .ci span{font-size:var(--t-btn);font-weight:700;letter-spacing:-.01em}
 .ci.add i{display:grid;place-items:center;width:100%;aspect-ratio:148/210;border-radius:22px;border:1.5px dashed var(--gl-ring);background:linear-gradient(160deg,var(--gl-lo),transparent 55%),color-mix(in srgb,var(--fg) 4%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -966,7 +962,6 @@ html[data-dark="1"] #shelf::before{mix-blend-mode:screen;opacity:.07}
 .ci:focus-visible{outline:2px solid var(--fg)!important;outline-offset:6px;border-radius:10px!important}
 .chint{margin:0;font-size:var(--t-cap);font-weight:600;color:var(--sub)}
 @media(min-width:900px){.car{--w:clamp(150px,min(17vw,27vh),260px)}}
-@media(prefers-reduced-motion:reduce){.ci{transition:none}}
 
 /* ===== One continuous background: calm two-hue waves behind home, library and the 3D book ===== */
 @property --w1{syntax:'<color>';inherits:true;initial-value:#E8C8DC}
@@ -1022,6 +1017,16 @@ html{--tl:.6}html[data-dark="1"]{--tl:.88}
 #ndOri.seg{margin:0;justify-self:start}
 .nact{display:flex;justify-content:flex-end;margin-top:8px}
 .nact .cta:disabled{opacity:.4;transform:none}
+
+/* ---- cylinder carousel ---- */
+.car{position:relative;display:grid;place-items:center;width:100%;--w:clamp(130px,min(40vw,27vh),250px);height:calc(var(--w)*1.5 + 74px);margin:4px 0 8px;perspective:1100px;perspective-origin:50% 40%;overflow-x:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.car.drag{cursor:grabbing}
+.ci{grid-area:1/1;width:var(--w);display:grid;grid-template-columns:minmax(0,1fr);gap:14px;justify-items:stretch;text-align:center;align-self:center;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;padding:0;color:var(--fg);cursor:inherit;transform-origin:50% 45%;will-change:transform,opacity;transition:none!important}
+.carb{position:absolute;top:calc(50% - 26px);z-index:2000;width:48px;height:48px;border-radius:999px;display:none;place-items:center;color:var(--fg);cursor:pointer;border:1px solid var(--gl-ring);background:linear-gradient(160deg,var(--gl-lo),transparent 55%),color-mix(in srgb,var(--fg) 6%,transparent);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 1.5px 1.5px 1px -.5px var(--gl-hi),0 8px 18px -8px var(--gl-sh);transition:transform .35s var(--spring)}
+.carb:hover{transform:scale(1.08)}.carb:active{transform:scale(.94)}
+.carb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carb.prev{left:max(12px,4vw)}.carb.next{right:max(12px,4vw)}
+@media (hover:hover) and (pointer:fine){.carb{display:grid}}
 </style>
 
 <script type="module">
@@ -2126,21 +2131,54 @@ function shelfTab(t){
   $('shelf').scrollTop=0;
   if(t==='home')homeFan();if(t==='guide')drawGuide();
 }
+/* ---- home: books on a cylinder, seen from the front. pos = fractional index of the book facing you ---- */
+const CAR={pos:0,target:0,vel:0,drag:null,raf:0,last:0,n:0,w:200,suppress:0,acc:0,wl:0},CSTEP=38*Math.PI/180;
 function homeFan(){
   const rb=BOOKS.filter(b=>b.ready),car=$('homeFan');
   car.innerHTML=rb.map(b=>`<button class="ci" role="listitem" data-id="${b.id}" aria-label="${esc(b.tag)} — 눌러서 책 만들기"><img src="${U(b,'p','cover')}" alt="" draggable="false"><span>${esc(b.tag)}</span></button>`).join('')+
-   `<button class="ci add" role="listitem" data-add="1" aria-label="PDF로 새 시안 만들기"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>새 시안</span></button>`;
-  car.scrollLeft=0;carFx();
+   `<button class="ci add" role="listitem" data-add="1" aria-label="새 책 만들기"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>새 책</span></button>`+
+   `<button class="carb prev" type="button" aria-label="이전 책"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="carb next" type="button" aria-label="다음 책"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  CAR.n=rb.length+1;CAR.pos=CAR.target=Math.max(0,Math.min(CAR.pos,CAR.n-1));carMeasure();carRender();
 }
-function carFx(){
-  const car=$('homeFan');if(!car||!car.clientWidth)return;const c=car.getBoundingClientRect(),mid=c.left+c.width/2;
-  car.querySelectorAll('.ci').forEach(el=>{const r=el.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.left+r.width/2-mid)/(c.width*.42)));el.style.setProperty('--s',d.toFixed(3))});
+function carMeasure(){const it=$('homeFan').querySelector('.ci');CAR.w=it&&it.offsetWidth||200}
+function carRender(){
+  const items=$('homeFan').querySelectorAll('.ci'),R=CAR.w*1.45,deg=180/Math.PI;
+  items.forEach((el,i)=>{
+    const d=i-CAR.pos,th=d*CSTEP,ad=Math.abs(d),t=Math.min(ad,1),e=t*t*(3-2*t),ang=Math.abs(th)*deg;
+    const x=R*Math.sin(th),z=R*(Math.cos(th)-1),sc=1-.26*e;
+    let op=(1-.2*Math.min(ad,2))*Math.max(0,Math.min(1,(110-ang)/30));
+    el.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${(th*deg).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    el.style.opacity=op.toFixed(3);el.style.zIndex=Math.round(1000+z);el.style.visibility=op<.01?'hidden':'visible';el.style.pointerEvents=op<.15?'none':'auto';
+  });
 }
-{let raf=0;$('homeFan').addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(carFx)},{passive:true});addEventListener('resize',carFx)}
-$('homeFan').addEventListener('click',e=>{const t=e.target.closest('.ci');if(!t)return;if(t.dataset.add){shelfTab('lib');openNew();return}openBook(t.dataset.id)});
-{const car=$('homeFan');const mv=d=>{const w=car.querySelector('.ci');car.scrollBy({left:d*(w?w.offsetWidth*1.15:240),behavior:'smooth'})};
- document.addEventListener('keydown',e=>{if(!document.body.classList.contains('shelf')||curTab!=='home'||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){mv(1)}else if(e.key==='ArrowLeft'){mv(-1)}});
- car.dataset.ready=1;window.__carMove=mv}
+function carTick(t){
+  CAR.raf=0;const dt=Math.min(.05,(t-CAR.last)/1000||.016);CAR.last=t;
+  if(!CAR.drag){const k=110,c=2*Math.sqrt(k);CAR.vel+=(-k*(CAR.pos-CAR.target)-c*CAR.vel)*dt;CAR.pos+=CAR.vel*dt;
+    if(Math.abs(CAR.pos-CAR.target)<.0008&&Math.abs(CAR.vel)<.01){CAR.pos=CAR.target;CAR.vel=0;carRender();return}}
+  carRender();CAR.raf=requestAnimationFrame(carTick);
+}
+function carGo(){if(!CAR.raf){CAR.last=performance.now();CAR.raf=requestAnimationFrame(carTick)}}
+function carTo(i){CAR.target=Math.max(0,Math.min(CAR.n-1,Math.round(i)));carGo()}
+{const car=$('homeFan'),per=()=>CAR.w*.62,cl=v=>Math.max(-12,Math.min(12,v));
+ car.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('.carb'))return;CAR.drag={x:e.clientX,p:CAR.pos,id:e.pointerId,moved:0,lx:e.clientX,lt:performance.now(),v:0}});
+ car.addEventListener('pointermove',e=>{const d=CAR.drag;if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x;
+   if(!d.moved&&Math.abs(dx)>6){d.moved=1;try{car.setPointerCapture(e.pointerId)}catch(_){}car.classList.add('drag')}
+   if(!d.moved)return;let p=d.p-dx/per();const hi=CAR.n-1;if(p<0)p*=.35;if(p>hi)p=hi+(p-hi)*.35;CAR.pos=p;
+   const now=performance.now(),dm=now-d.lt;if(dm>0){d.v=.75*d.v+.25*(-(e.clientX-d.lx)/per())/(dm/1000)}d.lx=e.clientX;d.lt=now;CAR.vel=cl(d.v);carRender()});
+ const up=e=>{const d=CAR.drag;if(!d||e.pointerId!==d.id)return;CAR.drag=null;car.classList.remove('drag');
+   if(d.moved){CAR.vel=cl(d.v);CAR.target=Math.max(0,Math.min(CAR.n-1,Math.round(CAR.pos+CAR.vel*.16)));CAR.suppress=performance.now()+280;carGo()}};
+ car.addEventListener('pointerup',up);car.addEventListener('pointercancel',up);
+ car.addEventListener('click',e=>{
+   const b=e.target.closest('.carb');if(b){carTo(CAR.target+(b.classList.contains('next')?1:-1));return}
+   if(performance.now()<CAR.suppress)return;const t=e.target.closest('.ci');if(!t)return;
+   const idx=[...car.querySelectorAll('.ci')].indexOf(t);
+   if(Math.abs(idx-CAR.pos)>.5){carTo(idx);return}
+   if(t.dataset.add){openNew();return}openBook(t.dataset.id)});
+ car.addEventListener('wheel',e=>{const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!dx)return;e.preventDefault();
+   const now=performance.now();if(now<CAR.wl)return;CAR.acc+=dx;if(Math.abs(CAR.acc)>36){carTo(CAR.target+Math.sign(CAR.acc));CAR.acc=0;CAR.wl=now+260}},{passive:false});
+ document.addEventListener('keydown',e=>{if(!document.body.classList.contains('shelf')||curTab!=='home'||e.target.closest('input,textarea,select'))return;
+   if(e.key==='ArrowRight')carTo(CAR.target+1);else if(e.key==='ArrowLeft')carTo(CAR.target-1)});
+ addEventListener('resize',()=>{carMeasure();carRender()});window.__car=CAR}
 function drawGuide(){
   $('gbN').textContent=BINDS.length;$('gcN').textContent=COVER_PAPERS.length;$('giN').textContent=INNER_PAPERS.length;
   $('gBind').innerHTML=BINDS.map(b=>`<button class="gi" data-bind="${b.id}" aria-label="${b.name}"><svg viewBox="0 0 64 52">${BIND_IL[b.id]}</svg><b>${b.name}<small>${b.en}</small></b><span>${b.desc}</span></button>`).join('');

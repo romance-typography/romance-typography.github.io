@@ -22,7 +22,7 @@
 
   var mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
   var Q = { sim: mobile ? 80 : 112, dye: mobile ? 224 : 320, scale: mobile ? .38 : .5 };
-  var CFG = { densityDiss: 2.6, velocityDiss: 2.4, pressure: .7, iters: mobile ? 14 : 18, curl: 8, radius: .2, force: 2800 };
+  var CFG = { densityDiss: 2.6, velocityDiss: 2.4, pressure: .7, iters: mobile ? 10 : 12, curl: 8, radius: .2, force: 2800 };
 
   /* ---------- GL helpers ---------- */
   var VS = '#version 300 es\nprecision highp float;out vec2 vUv,vL,vR,vT,vB;uniform vec2 uTexel;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUv=p;vL=p-vec2(uTexel.x,0.);vR=p+vec2(uTexel.x,0.);vT=p+vec2(0.,uTexel.y);vB=p-vec2(0.,uTexel.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
@@ -57,19 +57,13 @@
       '  col=mix(col,uC1,smoothstep(.15,.95,b)*smoothstep(-.45,.45,p.y*-1.+.05)*.85);',
       '  col=mix(col,vec3(1.),(uDark>.5?.0:.3)*smoothstep(.5,1.,a*.6+b*.5));',
       '  return col;}',
-      'float ridge(vec2 p,float t){float a=sin(p.x*3.1+t+sin(p.y*2.3-t*.7)*1.7),b=sin(p.y*3.7-t*.8+sin(p.x*2.9+t*.6)*1.5);return 1.-abs(a*b);}',
       'void main(){',
       '  vec2 uv=vUv;float hl=Hh(vL),hr=Hh(vR),ht=Hh(vT),hb=Hh(vB),hc=Hh(uv);',
-      '  vec2 g=clamp(vec2(hr-hl,ht-hb),-.05,.05);vec2 vel=texture(uVel,uv).xy;',
-      '  vec2 ru=uv+g*.35+clamp(vel*.0002,-.012,.012);',
-      '  vec2 p=vec2((ru.x-.5)*uAsp,ru.y-.5);',
+      '  vec2 g=clamp(vec2(hr-hl,ht-hb),-.05,.05);',
+      '  vec2 ru=uv+g*.22;vec2 p=vec2((ru.x-.5)*uAsp,ru.y-.5);',
       '  vec3 col=field(p,uTime);',
-      '  vec2 q=p*2.6;float cs=pow(ridge(q,uTime*.32)*ridge(q*1.65+vec2(3.1,-uTime*.03),-uTime*.26),5.);',
-      '  col+=vec3(1.)*cs*mix(.025,.19,smoothstep(0.,.04,hc*3.))*(uDark>.5?.55:1.);',
       '  vec3 dye=texture(uDye,uv).rgb;float m=max(dye.r,max(dye.g,dye.b));',
-      '  col=mix(col,dye/max(m,1e-3),smoothstep(0.,.5,hc*3.)*.3);',
-      '  vec3 n=normalize(vec3(-g*3.2,1.));float sp=pow(max(dot(n,normalize(normalize(vec3(-.4,.55,.7))+vec3(0.,0.,1.))),0.),70.)*min(1.,length(g)*9.);',
-      '  col+=sp*.32;col+=clamp(dot(g,vec2(-.6,.8))*1.4,-.01,.05);',
+      '  col=mix(col,dye/max(m,1e-3),smoothstep(0.,.5,hc*3.)*.34);',
       '  o=vec4(clamp(col,0.,1.),1.);}'
     ].join('\n'))
   };
@@ -161,7 +155,7 @@
     if (document.hidden) { prev = now; return }
     var raw = now - prev; prev = now; var dt = Math.min(raw / 1000, 1 / 30);
     var k = 1 - Math.exp(-dt * 5); ease(cur.bg, tgt.bg, k); ease(cur.c1, tgt.c1, k); ease(cur.c2, tgt.c2, k); cur.dark += (tgt.dark - cur.dark) * k;
-    idle(now); step(dt); draw(now);
+    step(dt); draw(now);
     if (!shown) { shown = true; cv.classList.add('on') }
     /* adapt: if the device cannot keep ~30fps, shrink the simulation once, then give up gracefully */
     acc += raw; nf++;
